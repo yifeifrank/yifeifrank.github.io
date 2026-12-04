@@ -293,6 +293,26 @@ progress {
     p:first-of-type {
       font-size: 1.06rem;
     }
+
+    p.research-interests {
+      margin-top: 1.2rem;
+      margin-bottom: 0;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--global-divider-color);
+      font-size: 0.9rem;
+      line-height: 1.62;
+      color: var(--global-text-color-light);
+
+      .interests-label {
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--global-warm-accent);
+        margin-right: 0.55rem;
+      }
+    }
   }
 
   .about-portrait-col {

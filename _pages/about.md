@@ -20,11 +20,16 @@ selected_papers: false # includes a list of papers marked as "selected={true}"
 social: true # includes social icons in the profile card
 ---
 
-I am a Ph.D. candidate in the Department of Politics and Public Administration at **The University of Hong Kong**.
+I am a PhD candidate in the Department of Politics and Public Administration at **The University of Hong Kong**.
 
-My research develops **AI for transparent, scalable social science**. I build and evaluate language-model systems that turn fragmented sources into structured evidence, and study how these tools can support surveys and experiments.
+My research focuses on **AI for transparent, scalable social science**. I build and evaluate AI agents that search and extract information for downstream use in research. I also study how large language model systems can improve survey estimates and help researchers predict the results of experiments.
 
-These methods serve substantive questions in **Chinese politics**: how political elites are selected, how their careers develop, and how institutions organize political power.
+My dissertation examines how China’s Party institutions select officials and shape their careers. Using career data I built with my own tools, I study the organizations that manage appointments, promotions, and discipline, looking beyond top leaders to the officials who carry out these responsibilities.
+
+<p class="research-interests">
+  <span class="interests-label">Research interests</span>
+  AI for Social Science &middot; Search Agents &middot; Information Extraction &middot; LLM Evaluation &middot; Behavioral Simulation &middot; Chinese Politics
+</p>
 
 <p class="profile-links">
   <a href="{{ '/projects/' | relative_url }}">Explore my research</a>
