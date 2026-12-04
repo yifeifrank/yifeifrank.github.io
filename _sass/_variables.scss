@@ -6,36 +6,53 @@
 @use "sass:color";
 
 // Colors
-$red-color: #ff3636 !default;
-$red-color-dark: #b71c1c !default;
-$orange-color: #f29105 !default;
-$blue-color: #0076df !default;
-$blue-color-dark: #00369f !default;
-$cyan-color: #2698ba !default;
-$light-cyan-color: color.adjust($cyan-color, $lightness: 25%);
-$green-color: #00ab37 !default;
+$red-color: #c53030 !default;
+$red-color-dark: #9b2c2c !default;
+$orange-color: #d97706 !default;
+$blue-color: #1e3a5f !default;
+$blue-color-dark: #142842 !default;
+$cyan-color: #7da8d6 !default;
+$light-cyan-color: color.adjust($cyan-color, $lightness: 18%);
+$green-color: #1f7a4d !default;
 $green-color-lime: #b7d12a !default;
-$green-color-dark: #009f06 !default;
-$green-color-light: #ddffdd !default;
-$green-color-bright: #11d68b !default;
-$purple-color: #b509ac !default;
+$green-color-dark: #166534 !default;
+$green-color-light: #e6f4ec !default;
+$green-color-bright: #10b981 !default;
+$purple-color: #1e3a5f !default;
 $light-purple-color: color.adjust($purple-color, $lightness: 25%);
-$pink-color: #f92080 !default;
-$pink-color-light: #ffdddd !default;
-$yellow-color: #efcc00 !default;
+$pink-color: #be185d !default;
+$pink-color-light: #fce7f3 !default;
+$yellow-color: #ca8a04 !default;
 
-$grey-color: #828282 !default;
-$grey-color-light: color.adjust($grey-color, $lightness: 40%);
-$grey-color-dark: #1c1c1d;
-$grey-900: #212529;
+// Editorial scholarly palette
+$navy-ink: #18202c !default;
+$navy-accent: #1e3a5f !default;
+$navy-accent-hover: #132844 !default;
+$warm-brass: #9a6b2f !default;
+$warm-brass-dark: #d4a96a !default;
+$paper-bg: #fafaf8 !default;
+$surface-subtle-light: #f1f3f6 !default;
+$slate-muted: #556274 !default;
+
+$obsidian-bg: #11151c !default;
+$obsidian-card: #181e28 !default;
+$obsidian-subtle: #1f2735 !default;
+$dark-ink: #e8ecf2 !default;
+$dark-muted: #9aa6b8 !default;
+$sky-accent-dark: #7da8d6 !default;
+$sky-accent-dark-hover: #a6c7ea !default;
+
+$grey-color: #556274 !default;
+$grey-color-light: #d7dde6 !default;
+$grey-color-dark: #11151c !default;
+$grey-900: #181e28 !default;
 
 $white-color: #ffffff !default;
-$black-color: #000000 !default;
+$black-color: #18202c !default;
 
 // Theme colors
-
-$code-bg-color-light: rgba($purple-color, 0.05);
-$code-bg-color-dark: #2c3237 !default;
+$code-bg-color-light: rgba($navy-accent, 0.06);
+$code-bg-color-dark: #1f2735 !default;
 
 // Font awesome location
 $fa-font-path: "../webfonts";
@@ -45,8 +62,8 @@ $ti-font-path: "../fonts";
 
 // Back To Top button config
 $back-to-top-z-index: 10;
-$back-to-top-bottom: 30px;
-$back-to-top-right: 30px;
+$back-to-top-bottom: 28px;
+$back-to-top-right: 28px;
 $back-to-top-diameter: 40px;
 $back-to-top-height: $back-to-top-diameter;
 $back-to-top-width: $back-to-top-diameter;

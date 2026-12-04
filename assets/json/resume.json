@@ -1,11 +1,11 @@
 {
   "basics": {
-    "name": "Frank Yifei Zhu",
+    "name": "Yifei Zhu",
     "label": "Ph.D. Candidate",
     "image": "",
     "email": "frankyifei@connect.hku.hk",
     "url": "https://yifeifrank.github.io",
-    "summary": "Ph.D. candidate in the Department of Politics and Public Administration at the University of Hong Kong. Primary field is political methodology, focusing on transparent and credible use of language models to accelerate social science research. Secondary field is Chinese politics, applying language models to study elite politics at scale.",
+    "summary": "Ph.D. candidate in political science at The University of Hong Kong. Develops AI for transparent, scalable social science, including evidence-backed data building and language-model evaluation for surveys and experiments. Substantive research examines political elites and institutions in China.",
     "location": {
       "city": "Hong Kong",
       "countryCode": "HK"
@@ -47,21 +47,12 @@
     {
       "name": "Political Methodology",
       "icon": "fa-solid fa-hashtag",
-      "keywords": [
-        "Large Language Models",
-        "Text Analysis",
-        "Survey Experiments",
-        "Transparent and Credible AI for Social Science"
-      ]
+      "keywords": ["Large Language Models", "Text Analysis", "Survey Experiments", "Transparent and Credible AI for Social Science"]
     },
     {
       "name": "Chinese Politics",
       "icon": "fa-solid fa-tag",
-      "keywords": [
-        "Elite Politics",
-        "Personnel Management",
-        "Party Organization"
-      ]
+      "keywords": ["Elite Politics", "Personnel Management", "Party Organization"]
     }
   ],
   "languages": [

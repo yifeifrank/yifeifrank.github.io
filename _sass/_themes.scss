@@ -6,47 +6,53 @@
 
 :root {
   color-scheme: light;
-  --global-bg-color: #{$white-color};
+  --global-bg-color: #{$paper-bg};
+  --global-surface-subtle: #{$surface-subtle-light};
+  --global-nav-bg-color: rgba(250, 250, 248, 0.86);
   --global-code-bg-color: #{$code-bg-color-light};
-  --global-text-color: #{$black-color};
-  --global-text-color-light: #{$grey-color};
-  --global-theme-color: #{$purple-color};
-  --global-hover-color: #{$purple-color};
+  --global-text-color: #{$navy-ink};
+  --global-text-color-light: #{$slate-muted};
+  --global-theme-color: #{$navy-accent};
+  --global-hover-color: #{$navy-accent-hover};
   --global-hover-text-color: #{$white-color};
-  --global-footer-bg-color: #{$grey-color-dark};
-  --global-footer-text-color: #{$grey-color-light};
-  --global-footer-link-color: #{$white-color};
-  --global-distill-app-color: #{$grey-color};
-  --global-divider-color: rgba(0, 0, 0, 0.1);
+  --global-accent-soft: rgba(30, 58, 95, 0.08);
+  --global-accent-border: rgba(30, 58, 95, 0.22);
+  --global-warm-accent: #{$warm-brass};
+  --global-warm-soft: rgba(154, 107, 47, 0.1);
+  --global-footer-bg-color: #{$paper-bg};
+  --global-footer-text-color: #{$slate-muted};
+  --global-footer-link-color: #{$navy-accent};
+  --global-distill-app-color: #{$slate-muted};
+  --global-divider-color: rgba(24, 32, 44, 0.11);
   --global-card-bg-color: #{$white-color};
+  --global-card-shadow: 0 1px 2px rgba(24, 32, 44, 0.04), 0 8px 24px rgba(24, 32, 44, 0.045);
   --global-highlight-color: #{$red-color-dark};
-  --global-back-to-top-bg-color: rgba(
-    #{color.channel($black-color, "red", $space: rgb)},
-    #{color.channel($black-color, "green", $space: rgb)},
-    #{color.channel($black-color, "blue", $space: rgb)},
-    0.4
-  );
+  --global-back-to-top-bg-color: rgba(30, 58, 95, 0.72);
   --global-back-to-top-text-color: #{$white-color};
   --global-newsletter-bg-color: #{$white-color};
-  --global-newsletter-text-color: #{$black-color};
+  --global-newsletter-text-color: #{$navy-ink};
 
-  --global-tip-block: #42b983;
-  --global-tip-block-bg: #e2f5ec;
-  --global-tip-block-text: #215d42;
-  --global-tip-block-title: #359469;
-  --global-warning-block: #e7c000;
-  --global-warning-block-bg: #fff8d8;
-  --global-warning-block-text: #6b5900;
-  --global-warning-block-title: #b29400;
-  --global-danger-block: #c00;
-  --global-danger-block-bg: #ffe0e0;
-  --global-danger-block-text: #600;
-  --global-danger-block-title: #c00;
+  --font-serif: "Newsreader", Georgia, "Noto Serif SC", "Songti SC", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --global-tip-block: #1f7a4d;
+  --global-tip-block-bg: #e8f5ee;
+  --global-tip-block-text: #1b4332;
+  --global-tip-block-title: #1f7a4d;
+  --global-warning-block: #c98a1c;
+  --global-warning-block-bg: #fdf6e3;
+  --global-warning-block-text: #6b4e16;
+  --global-warning-block-title: #9a6b2f;
+  --global-danger-block: #b91c1c;
+  --global-danger-block-bg: #fef2f2;
+  --global-danger-block-text: #7f1d1d;
+  --global-danger-block-title: #b91c1c;
 
   #light-toggle-system {
-    padding-left: 10px;
-    padding-top: 12px;
-    display: block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
   #light-toggle-dark {
@@ -78,41 +84,43 @@
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --global-bg-color: #{$grey-color-dark};
+  --global-bg-color: #{$obsidian-bg};
+  --global-surface-subtle: #{$obsidian-subtle};
+  --global-nav-bg-color: rgba(17, 21, 28, 0.86);
   --global-code-bg-color: #{$code-bg-color-dark};
-  --global-text-color: #{$grey-color-light};
-  --global-text-color-light: #{$grey-color};
-  --global-theme-color: #{$cyan-color};
-  --global-hover-color: #{$cyan-color};
-  --global-hover-text-color: #{$white-color};
-  --global-footer-bg-color: #{$grey-color-light};
-  --global-footer-text-color: #{$grey-color-dark};
-  --global-footer-link-color: #{$black-color};
-  --global-distill-app-color: #{$grey-color-light};
-  --global-divider-color: #424246;
-  --global-card-bg-color: #{$grey-900};
-  --global-back-to-top-bg-color: rgba(
-    #{color.channel($white-color, "red", $space: rgb)},
-    #{color.channel($white-color, "green", $space: rgb)},
-    #{color.channel($white-color, "blue", $space: rgb)},
-    0.5
-  );
-  --global-back-to-top-text-color: #{$black-color};
-  --global-newsletter-bg-color: #{$grey-color-light};
-  --global-newsletter-text-color: #{$grey-color-dark};
+  --global-text-color: #{$dark-ink};
+  --global-text-color-light: #{$dark-muted};
+  --global-theme-color: #{$sky-accent-dark};
+  --global-hover-color: #{$sky-accent-dark-hover};
+  --global-hover-text-color: #{$obsidian-bg};
+  --global-accent-soft: rgba(125, 168, 214, 0.13);
+  --global-accent-border: rgba(125, 168, 214, 0.3);
+  --global-warm-accent: #{$warm-brass-dark};
+  --global-warm-soft: rgba(212, 169, 106, 0.13);
+  --global-footer-bg-color: #{$obsidian-bg};
+  --global-footer-text-color: #{$dark-muted};
+  --global-footer-link-color: #{$sky-accent-dark};
+  --global-distill-app-color: #{$dark-muted};
+  --global-divider-color: rgba(232, 236, 242, 0.12);
+  --global-card-bg-color: #{$obsidian-card};
+  --global-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 10px 26px rgba(0, 0, 0, 0.28);
+  --global-back-to-top-bg-color: rgba(125, 168, 214, 0.78);
+  --global-back-to-top-text-color: #{$obsidian-bg};
+  --global-newsletter-bg-color: #{$obsidian-card};
+  --global-newsletter-text-color: #{$dark-ink};
 
-  --global-tip-block: #42b983;
-  --global-tip-block-bg: #e2f5ec;
-  --global-tip-block-text: #215d42;
-  --global-tip-block-title: #359469;
-  --global-warning-block: #e7c000;
-  --global-warning-block-bg: #fff8d8;
-  --global-warning-block-text: #6b5900;
-  --global-warning-block-title: #b29400;
-  --global-danger-block: #c00;
-  --global-danger-block-bg: #ffe0e0;
-  --global-danger-block-text: #600;
-  --global-danger-block-title: #c00;
+  --global-tip-block: #34d399;
+  --global-tip-block-bg: rgba(52, 211, 153, 0.12);
+  --global-tip-block-text: #d1fae5;
+  --global-tip-block-title: #6ee7b7;
+  --global-warning-block: #fbbf24;
+  --global-warning-block-bg: rgba(251, 191, 36, 0.12);
+  --global-warning-block-text: #fef3c7;
+  --global-warning-block-title: #fcd34d;
+  --global-danger-block: #f87171;
+  --global-danger-block-bg: rgba(248, 113, 113, 0.12);
+  --global-danger-block-text: #fee2e2;
+  --global-danger-block-title: #fca5a5;
 
   .only-light {
     display: none;
@@ -129,9 +137,9 @@ html[data-theme-setting="dark"] {
   }
 
   #light-toggle-dark {
-    padding-left: 10px;
-    padding-top: 12px;
-    display: block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
   #light-toggle-light {
@@ -154,8 +162,8 @@ html[data-theme-setting="light"] {
   }
 
   #light-toggle-light {
-    padding-left: 10px;
-    padding-top: 12px;
-    display: block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 }

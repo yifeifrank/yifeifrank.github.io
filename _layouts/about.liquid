@@ -1,45 +1,68 @@
 ---
 layout: default
 ---
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
-      {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
-  </header>
+{% assign about_sections = content | split: '<!-- hero-end -->' %}
+<div class="post post-about">
+  <section class="about-hero" aria-label="Introduction">
+    <div class="about-hero-main">
+      <header class="about-hero-header">
+        {% if page.kicker %}
+          <span class="about-kicker">{{ page.kicker }}</span>
+        {% endif %}
+        <h1 class="about-title">
+          {% if site.title == 'blank' %}
+            {{ site.first_name }}
+            {% if site.middle_name %}{{ site.middle_name }} {% endif %}
+            {{- site.last_name -}}
+          {% else %}
+            {{ site.title }}
+          {% endif %}
+        </h1>
+        {% if page.subtitle %}
+          <p class="about-subtitle">{{ page.subtitle }}</p>
+        {% endif %}
+      </header>
+
+      <div class="about-bio">
+        {{ about_sections[0] }}
+      </div>
+    </div>
+
+    {% if page.profile %}
+      <aside class="about-portrait-col" aria-label="Profile details">
+        <div class="profile-card">
+          {% if page.profile.image %}
+            {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+            {% if page.profile.image_circular %}
+              {% assign profile_image_class = 'img-fluid rounded-circle' %}
+            {% else %}
+              {% assign profile_image_class = 'img-fluid' %}
+            {% endif %}
+            {% capture sizes %}(min-width: {{ site.max_width }}) 232px, (min-width: 768px) 220px, 210px{% endcapture %}
+            {% assign avoid_profile_scaling = page.profile.avoid_scaling | default: false %}
+            {% assign profile_alt = site.first_name | append: ' ' | append: site.last_name %}
+            {%
+              include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=profile_alt
+              cache_bust=true avoid_scaling=avoid_profile_scaling
+            %}
+          {% endif %}
+          {% if page.profile.more_info %}
+            <div class="more-info">{{ page.profile.more_info }}</div>
+          {% endif %}
+          {% if page.social %}
+            <div class="profile-socials" aria-label="Contact and social links">
+              {% include social.liquid %}
+            </div>
+          {% endif %}
+        </div>
+      </aside>
+    {% endif %}
+  </section>
 
   <article>
-    {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
-          {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
-          {% assign avoid_profile_scaling = page.profile.avoid_scaling | default: false %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true avoid_scaling=avoid_profile_scaling
-          %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
-      </div>
+    {% if about_sections.size > 1 %}
+      {{ about_sections[1] }}
     {% endif %}
-
-    <div class="clearfix">{{ content }}</div>
 
     <!-- News -->
     {% if page.announcements and page.announcements.enabled %}
@@ -65,8 +88,8 @@ layout: default
       {% include selected_papers.liquid %}
     {% endif %}
 
-    <!-- Social -->
-    {% if page.social %}
+    <!-- Social fallback when no profile card is present -->
+    {% if page.social and page.profile == null %}
       <div class="social">
         <div class="contact-icons">{% include social.liquid %}</div>
 

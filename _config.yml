@@ -8,13 +8,13 @@ middle_name:
 last_name: Zhu
 contact_note: >
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Frank Yifei Zhu's personal academic website.
+  Yifei Zhu — AI for transparent, scalable social science and Chinese politics.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
-keywords: Frank Yifei Zhu, political science, comparative politics, political methodology, HKU
+keywords: Yifei Zhu, AI for social science, political methodology, Chinese politics, language models, HKU
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
-icon: ⚛️ # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
+icon: favicon.svg # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 
 url: https://yifeifrank.github.io # the base hostname & protocol for your site
 baseurl: "" # the subpath of your site, e.g. /blog/. Leave blank for root
@@ -45,7 +45,7 @@ repo_trophies:
 # -----------------------------------------------------------------------------
 
 navbar_fixed: true
-footer_fixed: true
+footer_fixed: false
 search_enabled: false
 socials_in_search: true
 posts_in_search: true
@@ -165,6 +165,10 @@ kramdown:
 # Includes & excludes
 include: ["_pages", "_scripts"]
 exclude:
+  - private/
+  - website_prepared_materials/
+  - AGENTS.md
+  - PROJECT.md
   - bin/
   - CONTRIBUTING.md
   - CUSTOMIZE.md
@@ -257,7 +261,7 @@ display_categories: [] # these categories will be displayed on the front page of
 
 scholar:
   last_name: [Zhu]
-  first_name: [Frank, Yifei, F., Y.]
+  first_name: [Yifei, Y.]
 
   style: apa
   locale: en
@@ -433,7 +437,7 @@ third_party_libraries:
     version: "5.5.0"
   google_fonts:
     url:
-      fonts: "https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&display=swap"
+      fonts: "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
   highlightjs:
     integrity:
       css:

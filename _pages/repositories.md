@@ -2,7 +2,7 @@
 layout: page
 permalink: /repositories/
 title: repositories
-description: Code repositories by Frank Yifei Zhu.
+description: Code repositories by Yifei Zhu.
 nav: false
 hide_header: true
 sitemap: false

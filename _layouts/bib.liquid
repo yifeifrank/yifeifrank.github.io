@@ -164,6 +164,8 @@
       {% capture entrytype %}<em>{{ entry.journal }}</em>{% endcapture %}
     {% elsif proceedings contains entry.type %}
       {% capture entrytype %}<em>In {{ entry.booktitle }}</em>{% endcapture %}
+    {% elsif entry.type == 'book' and entry.publisher %}
+      {% capture entrytype %}<em>{{ entry.publisher }}</em>{% endcapture %}
     {% elsif thesis contains entry.type %}
       {% capture entrytype %}<em>{{ entry.school }}</em>{% endcapture %}
     {% else %}
@@ -187,15 +189,20 @@
     {% endif %}
     {% assign entrytype_text = entrytype | strip_html | strip %}
     {% capture periodical %}{{ entrytype }}{% if entrytype_text != "" and entryyear != "" %}, {% endif %}{{ entrymonth }}{{ entryyear }}{% endcapture %}
-    <div class="periodical">
-      {{ periodical | strip }}
-    </div>
-    {% assign entry_note = entry.note | strip %}
-    {% unless page.hide_working_paper_note and entry_note == 'Working paper' %}
+    {% assign periodical_clean = periodical | strip %}
+    {% if periodical_clean != '' %}
       <div class="periodical">
-        {{ entry_note }}
+        {{ periodical_clean }}
       </div>
-    {% endunless %}
+    {% endif %}
+    {% assign entry_note = entry.note | strip %}
+    {% if entry_note != '' %}
+      {% unless page.hide_working_paper_note and entry_note == 'Working paper' %}
+        <div class="periodical">
+          <span class="periodical-note">{{ entry_note }}</span>
+        </div>
+      {% endunless %}
+    {% endif %}
 
     <!-- Links/Buttons -->
     <div class="links">
@@ -205,18 +212,22 @@
         </a>
       {% endif %}
       {% if entry.abstract %}
-        <a class="abstract btn btn-sm z-depth-0" role="button">Abs</a>
+        <a class="abstract btn btn-sm z-depth-0" role="button">Abstract</a>
       {% endif %}
       {% if entry.arxiv %}
-        <a href="http://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0" role="button">arXiv</a>
+        <a href="https://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0" role="button">arXiv</a>
       {% endif %}
       {% if entry.bibtex_show %}
-        <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a>
+        <a class="bibtex btn btn-sm z-depth-0" role="button">BibTeX</a>
       {% endif %}
       {% if entry.html %}
         {% assign html_label = 'HTML' %}
         {% if entry.html contains 'ssrn.com' %}
           {% assign html_label = 'SSRN' %}
+        {% elsif entry.html contains 'aclanthology.org' %}
+          {% assign html_label = 'ACL Anthology' %}
+        {% elsif entry.html contains 'wiley.com' %}
+          {% assign html_label = 'Journal' %}
         {% endif %}
         {% if entry.html contains '://' %}
           <a href="{{ entry.html }}" class="btn btn-sm z-depth-0" role="button">{{ html_label }}</a>
