@@ -609,7 +609,7 @@ progress {
 
     li {
       display: grid;
-      grid-template-columns: 112px minmax(0, 1fr);
+      grid-template-columns: 136px minmax(0, 1fr);
       gap: 1rem;
       align-items: baseline;
       font-size: 0.95rem;
@@ -892,6 +892,19 @@ progress {
 }
 
 // Presentations timeline
+.presentations-section {
+  padding-top: 2rem;
+  border-top: 1px solid var(--global-divider-color);
+  margin-top: 2rem;
+  margin-bottom: 1.5rem;
+  scroll-margin-top: 84px;
+
+  h2 {
+    margin-top: 0;
+    margin-bottom: 1.1rem;
+  }
+}
+
 .presentation-subheading {
   font-family: var(--font-mono);
   font-size: 0.78rem;
@@ -911,12 +924,12 @@ progress {
 
   li {
     display: grid;
-    grid-template-columns: 122px minmax(0, 1fr);
+    grid-template-columns: 136px minmax(0, 1fr);
     gap: 1rem;
     align-items: baseline;
-    padding: 0.85rem 0.25rem;
+    padding: 0.72rem 0.25rem;
     border-bottom: 1px solid var(--global-divider-color);
-    font-size: 0.95rem;
+    font-size: 0.94rem;
     line-height: 1.58;
   }
 
