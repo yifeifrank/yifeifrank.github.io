@@ -2801,6 +2801,7 @@ details[open] > summary .drawer-chevron {
 
 .report-prose {
   font-family: "STIX Two Text", Georgia, serif;
+  white-space: normal;
   font-size: clamp(1.0625rem, 1rem + .27vw, 1.2rem);
   line-height: 1.65;
   color: var(--ink-primary);
@@ -3864,7 +3865,7 @@ body.is-archive-mode .custom-drawer {
                 <span class="eyebrow" id="judgment-section-eyebrow">Judgment</span>
                 <span id="citation-hint" class="meta-mono" hidden>Click any [ID] tag to jump to its cited study below</span>
               </div>
-              <p id="ask-judgment-text" class="judgment-text"></p>
+              <div id="ask-judgment-text" class="judgment-text report-prose"></div>
             </div>
 
             <div id="ask-report-section" class="report-section" hidden>
@@ -7136,7 +7137,11 @@ if(__exports != exports)module.exports = exports;return module.exports}));
 
     const judgmentEl = $('ask-judgment-text');
     clearNode(judgmentEl);
-    let anyCitationLinked = appendCitedText(judgmentEl, judgment || '', citeMap);
+    let anyCitationLinked = false;
+    function appendReportText(node, text) {
+      if (appendCitedText(node, text, citeMap)) anyCitationLinked = true;
+    }
+    renderReportMarkdown(judgmentEl, judgment || '', appendReportText);
 
     const reportWrap = $('ask-report-section');
     const reportList = $('ask-report-list');
@@ -7157,11 +7162,9 @@ if(__exports != exports)module.exports = exports;return module.exports}));
         if (typeof sec.heading === 'string' && sec.heading.trim()) {
           block.appendChild(el('h4', 'report-block-heading', sec.heading.trim()));
         }
-        const p = el('p', 'report-block-text');
-        if (appendCitedText(p, sec.text.trim(), citeMap)) {
-          anyCitationLinked = true;
-        }
-        block.appendChild(p);
+        const prose = el('div', 'report-block-text report-prose');
+        renderReportMarkdown(prose, sec.text.trim(), appendReportText);
+        block.appendChild(prose);
         reportList.appendChild(block);
       });
       reportWrap.hidden = false;
