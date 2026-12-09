@@ -3312,10 +3312,12 @@ body.is-archive-mode .custom-drawer {
   .nav-tabs {
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1.3fr 1.2fr 0.85fr;
   }
 
   .nav-tab {
+    white-space: normal;
+    padding-inline: 4px;
     justify-content: center;
   }
 
@@ -3329,6 +3331,11 @@ body.is-archive-mode .custom-drawer {
 }
 
 @media (max-width: 640px) {
+  .header-controls {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
   .container {
     padding: 0 16px;
   }
@@ -3411,6 +3418,624 @@ body.is-archive-mode .custom-drawer {
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+}
+/* Workflow tab designed by Gemini. */
+/* ==========================================================================
+   Workflow Tab — Scoped to #panel-workflow
+   ========================================================================== */
+
+#panel-workflow .wf-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+#panel-workflow .wf-card {
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+#panel-workflow .wf-case-card {
+  border-top: 2px solid var(--teal);
+}
+
+#panel-workflow .wf-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 18px;
+}
+
+#panel-workflow .wf-card-title {
+  font-size: 1.2rem;
+  line-height: 1.26;
+}
+
+/* Diagram Color Legend */
+#panel-workflow .wf-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding-top: 4px;
+}
+
+#panel-workflow .wf-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: var(--ink-secondary);
+}
+
+#panel-workflow .wf-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+#panel-workflow .wf-swatch--indigo { background: var(--teal); }
+#panel-workflow .wf-swatch--sage   { background: var(--sage); }
+#panel-workflow .wf-swatch--amber  { background: var(--amber); }
+#panel-workflow .wf-swatch--terra  { background: var(--terracotta); }
+
+/* Drawn SVG Figures */
+#panel-workflow .wf-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#panel-workflow .wf-diagram-scroll {
+  width: 100%;
+  overflow-x: auto;
+  padding: 12px 10px;
+  border-radius: var(--radius-md);
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+}
+
+#panel-workflow .wf-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#panel-workflow .wf-svg--arch {
+  min-width: 760px;
+}
+
+#panel-workflow .wf-svg--funnel,
+#panel-workflow .wf-svg--live {
+  min-width: 680px;
+}
+
+#panel-workflow .wf-caption {
+  font-size: 0.83rem;
+  color: var(--ink-secondary);
+  line-height: 1.52;
+  padding: 9px 13px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-inset);
+  border-left: 3px solid var(--border-strong);
+}
+
+/* Inline SVG Typography Classes */
+#panel-workflow .wf-svg-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  fill: var(--teal);
+}
+
+#panel-workflow .wf-svg-eyebrow--terra { fill: var(--terracotta); }
+#panel-workflow .wf-svg-eyebrow--sage  { fill: var(--sage); }
+
+#panel-workflow .wf-svg-title {
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  font-weight: 700;
+  fill: var(--ink-primary);
+}
+
+#panel-workflow .wf-svg-title--indigo { fill: var(--teal); }
+#panel-workflow .wf-svg-title--sage   { fill: var(--sage); }
+#panel-workflow .wf-svg-title--terra  { fill: var(--terracotta); }
+
+#panel-workflow .wf-svg-label {
+  font-family: var(--font-sans);
+  font-size: 11.8px;
+  font-weight: 700;
+  fill: var(--ink-primary);
+}
+
+#panel-workflow .wf-svg-label--indigo { fill: var(--teal); }
+#panel-workflow .wf-svg-label--sage   { fill: var(--sage); }
+#panel-workflow .wf-svg-label--terra  { fill: var(--terracotta); }
+
+#panel-workflow .wf-svg-body {
+  font-family: var(--font-sans);
+  font-size: 11.2px;
+  fill: var(--ink-secondary);
+}
+
+#panel-workflow .wf-svg-sub {
+  font-family: var(--font-sans);
+  font-size: 10.6px;
+  fill: var(--ink-muted);
+}
+
+#panel-workflow .wf-svg-mono {
+  font-family: var(--font-mono);
+  font-size: 9.8px;
+  font-weight: 700;
+  fill: var(--ink-secondary);
+}
+
+#panel-workflow .wf-svg-mono--indigo { fill: var(--teal); }
+#panel-workflow .wf-svg-mono--sage   { fill: var(--sage); }
+#panel-workflow .wf-svg-mono--amber  { fill: var(--amber); }
+#panel-workflow .wf-svg-mono--terra  { fill: var(--terracotta); }
+#panel-workflow .wf-svg-mono--muted  { fill: var(--ink-muted); font-weight: 600; }
+
+#panel-workflow .wf-svg-code {
+  font-family: var(--font-mono);
+  font-size: 9.4px;
+  font-weight: 600;
+  fill: var(--teal);
+}
+
+#panel-workflow .wf-svg-kpi {
+  font-family: var(--font-mono);
+  font-size: 32px;
+  font-weight: 700;
+  fill: var(--ink-primary);
+}
+
+#panel-workflow .wf-svg-kpi--sage {
+  fill: var(--sage);
+}
+
+#panel-workflow .wf-svg-kpi-unit {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--ink-muted);
+}
+
+/* Saved Canadian Case Blockquote & Three-Beat Notes */
+#panel-workflow .wf-question-quote {
+  margin: 0;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--terracotta);
+}
+
+#panel-workflow .wf-question-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+#panel-workflow .wf-question-quote p {
+  font-family: var(--font-serif);
+  font-size: 1.04rem;
+  line-height: 1.5;
+  color: var(--ink-primary);
+}
+
+#panel-workflow .wf-trace-notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#panel-workflow .wf-trace-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 14px;
+  border-radius: var(--radius-md);
+  background: #fdfcf9;
+  border: 1px solid var(--border-subtle);
+}
+
+#panel-workflow .wf-step-num {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--teal);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+#panel-workflow .wf-step-num--sage {
+  background: var(--sage);
+}
+
+#panel-workflow .wf-trace-note h3 {
+  font-family: var(--font-sans);
+  font-size: 0.87rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin-bottom: 3px;
+}
+
+#panel-workflow .wf-trace-note p {
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+/* Two-Column Section: Tools & Prompt Summaries */
+#panel-workflow .wf-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+#panel-workflow .wf-tool-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+#panel-workflow .wf-tool-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#panel-workflow .wf-group-label {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-muted);
+}
+
+#panel-workflow .wf-tool-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-page);
+}
+
+#panel-workflow .wf-tool-row {
+  display: grid;
+  grid-template-columns: minmax(126px, auto) 1fr;
+  align-items: baseline;
+  gap: 8px 12px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+#panel-workflow .wf-tool-row:last-child {
+  border-bottom: none;
+}
+
+#panel-workflow .wf-tool-row dt {
+  margin: 0;
+}
+
+#panel-workflow .wf-tool-row code {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--teal-soft);
+  border: 1px solid var(--teal-border);
+  color: var(--teal);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+#panel-workflow .wf-tool-row code.wf-code--sage {
+  background: var(--sage-soft);
+  border-color: var(--sage-border);
+  color: var(--sage);
+}
+
+#panel-workflow .wf-tool-row dd {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.46;
+  color: var(--ink-secondary);
+}
+
+/* Prompt Summaries */
+#panel-workflow .wf-prompt-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  flex: 1;
+}
+
+#panel-workflow .wf-prompt-block {
+  padding: 13px 15px;
+  border-radius: var(--radius-md);
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--teal);
+}
+
+#panel-workflow .wf-prompt-block--terra {
+  border-left-color: var(--terracotta);
+}
+
+#panel-workflow .wf-prompt-block--sage {
+  border-left-color: var(--sage);
+}
+
+#panel-workflow .wf-prompt-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+#panel-workflow .wf-prompt-block h3 {
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+#panel-workflow .wf-prompt-block p {
+  font-size: 0.85rem;
+  line-height: 1.56;
+  color: var(--ink-secondary);
+}
+
+#panel-workflow .wf-summary-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--amber);
+}
+
+#panel-workflow .wf-summary-note svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Four Parallel Conditions Grid */
+#panel-workflow .wf-conditions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#panel-workflow .wf-cond-card {
+  padding: 15px 17px;
+  border-radius: var(--radius-md);
+  background: #fdfcf9;
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+#panel-workflow .wf-cond-card--sage   { border-top-color: var(--sage); }
+#panel-workflow .wf-cond-card--indigo { border-top-color: var(--teal); }
+#panel-workflow .wf-cond-card--both   { border-top-color: var(--terracotta); }
+
+#panel-workflow .wf-cond-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+#panel-workflow .wf-cond-index {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+#panel-workflow .wf-cond-title {
+  font-size: 1.03rem;
+  line-height: 1.25;
+}
+
+#panel-workflow .wf-input-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#panel-workflow .wf-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+}
+
+#panel-workflow .wf-pill--on {
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  border-color: var(--border-strong);
+}
+
+#panel-workflow .wf-pill--off {
+  background: transparent;
+  color: var(--ink-muted);
+  border-style: dashed;
+  opacity: 0.65;
+  text-decoration: line-through;
+}
+
+#panel-workflow .wf-pill--sage {
+  background: var(--sage-soft);
+  border-color: var(--sage-border);
+  color: var(--sage);
+}
+
+#panel-workflow .wf-pill--indigo {
+  background: var(--teal-soft);
+  border-color: var(--teal-border);
+  color: var(--teal);
+}
+
+#panel-workflow .wf-cond-desc {
+  font-size: 0.85rem;
+  line-height: 1.54;
+  color: var(--ink-secondary);
+}
+
+#panel-workflow .wf-cond-desc code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--bg-inset);
+  color: var(--teal);
+}
+
+/* Draws Anatomy Strip */
+#panel-workflow .wf-draws-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, #fdf8f5 0%, #faf9f5 100%);
+  border: 1px solid var(--terracotta-border);
+  border-left: 3px solid var(--terracotta);
+}
+
+#panel-workflow .wf-draws-copy {
+  flex: 1 1 320px;
+}
+
+#panel-workflow .wf-draws-copy p {
+  font-size: 0.87rem;
+  line-height: 1.56;
+  color: var(--ink-secondary);
+}
+
+#panel-workflow .wf-draws-glyph {
+  flex-shrink: 0;
+}
+
+#panel-workflow .wf-draws-glyph svg {
+  display: block;
+}
+
+/* Live Pathways Explanation Boxes */
+#panel-workflow .wf-live-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#panel-workflow .wf-live-box {
+  padding: 15px 17px;
+  border-radius: var(--radius-md);
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--teal);
+}
+
+#panel-workflow .wf-live-box--direct {
+  border-left-color: var(--terracotta);
+}
+
+#panel-workflow .wf-live-box-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--teal);
+  margin-bottom: 6px;
+}
+
+#panel-workflow .wf-live-box--direct .wf-live-box-head {
+  color: var(--terracotta);
+}
+
+#panel-workflow .wf-live-box h3 {
+  font-family: var(--font-serif);
+  font-size: 0.99rem;
+  font-weight: 700;
+}
+
+#panel-workflow .wf-live-box p {
+  font-size: 0.86rem;
+  line-height: 1.56;
+  color: var(--ink-secondary);
+}
+
+/* Responsive Breakpoints (matching workbench 920px / 640px) */
+@media (max-width: 920px) {
+  #panel-workflow .wf-two-col,
+  #panel-workflow .wf-trace-notes,
+  #panel-workflow .wf-conditions-grid,
+  #panel-workflow .wf-live-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  #panel-workflow .wf-card {
+    padding: 16px;
+  }
+
+  #panel-workflow .wf-tool-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  #panel-workflow .wf-draws-bar {
+    padding: 13px 14px;
+  }
+
+  #panel-workflow .wf-draws-glyph,
+  #panel-workflow .wf-draws-glyph svg {
+    width: 100%;
+    height: auto;
   }
 }
 </style>
@@ -3549,6 +4174,10 @@ body.is-archive-mode .custom-drawer {
           >
             <svg class="nav-tab-icon" width="16" height="16" aria-hidden="true"><use href="#icon-doc"/></svg>
             <span class="nav-tab-title">2. Paper Extraction</span>
+          </button>
+          <button type="button" role="tab" id="tab-workflow" class="nav-tab"
+            aria-selected="false" aria-controls="panel-workflow" data-tab="workflow" tabindex="-1">
+            <span class="nav-tab-title">3. Workflow</span>
           </button>
         </div>
       </nav>
@@ -4296,6 +4925,709 @@ body.is-archive-mode .custom-drawer {
         </div>
       </div>
     </section>
+<section
+  id="panel-workflow"
+  class="workspace-panel"
+  role="tabpanel"
+  aria-labelledby="tab-workflow"
+  hidden
+>
+  <div class="panel-intro">
+    <div>
+      <p class="eyebrow">Workflow &amp; Evaluation Design</p>
+      <h1 class="panel-title">How literature search, evidence, and forecasting fit together</h1>
+      <p class="panel-desc">
+        Inspect the iterative search agent and its seven tools, how saved passages and forecast-stripped reports feed four parallel judging conditions, and how live requests run on <strong>Ask the Literature</strong>.
+      </p>
+    </div>
+  </div>
+
+  <div class="wf-stack">
+    <!-- ================================================================ -->
+    <!-- 1. END-TO-END ARCHITECTURE SCHEMATIC                             -->
+    <!-- ================================================================ -->
+    <article class="card wf-card" aria-labelledby="wf-arch-heading">
+      <div class="wf-card-head">
+        <div>
+          <span class="eyebrow">End-to-End Architecture · Saved Runs</span>
+          <h2 id="wf-arch-heading" class="wf-card-title">From target question to independent forecasts</h2>
+        </div>
+        <div class="wf-legend" aria-label="Diagram color key">
+          <span class="wf-legend-item"><span class="wf-swatch wf-swatch--indigo" aria-hidden="true"></span>Search &amp; report</span>
+          <span class="wf-legend-item"><span class="wf-swatch wf-swatch--sage" aria-hidden="true"></span>Saved passages</span>
+          <span class="wf-legend-item"><span class="wf-swatch wf-swatch--amber" aria-hidden="true"></span>Forecast removed</span>
+          <span class="wf-legend-item"><span class="wf-swatch wf-swatch--terra" aria-hidden="true"></span>Judgments</span>
+        </div>
+      </div>
+
+      <figure class="wf-figure">
+        <div class="wf-diagram-scroll" tabindex="0" role="region" aria-label="Scrollable workflow figure">
+          <svg
+            class="wf-svg wf-svg--arch"
+            viewBox="0 0 1080 396"
+            role="img"
+            aria-labelledby="wf-arch-svg-title wf-arch-svg-desc"
+          >
+            <title id="wf-arch-svg-title">Political Experiment Evidence workflow from target question through iterative search to four parallel judging conditions</title>
+            <desc id="wf-arch-svg-desc">A target question enters both the iterative Terra search agent and all four parallel judging conditions. Terra uses seven tools to produce two separate outputs: verbatim saved passages and a cited report whose searcher forecast is removed before reaching judges. Four parallel conditions pair the question with nothing (writing a design synopsis first), passages, the forecast-stripped report, or both. Independent Terra High and Astra High judges run two draws each per condition, returning a signed mean forecast and central 80 percent prediction interval.</desc>
+
+            <defs>
+              <marker id="wf-arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1d4469"/>
+              </marker>
+              <marker id="wf-arr-sage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1e6b54"/>
+              </marker>
+              <marker id="wf-arr-terra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#b84a27"/>
+              </marker>
+              <marker id="wf-arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6e7480"/>
+              </marker>
+            </defs>
+
+            <!-- Stage Column Eyebrows -->
+            <text x="16" y="24" class="wf-svg-eyebrow">01 · QUESTION</text>
+            <text x="190" y="24" class="wf-svg-eyebrow">02 · SEARCHER</text>
+            <text x="438" y="24" class="wf-svg-eyebrow">03 · SEPARATE INPUTS</text>
+            <text x="650" y="24" class="wf-svg-eyebrow">04 · PARALLEL CONDITIONS</text>
+            <text x="882" y="24" class="wf-svg-eyebrow wf-svg-eyebrow--terra">05 · JUDGES &amp; DRAWS</text>
+
+            <!-- Top Question Rail feeding all 4 conditions -->
+            <path d="M 90 132 V 48 H 753 V 60" fill="none" stroke="#6e7480" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#wf-arr-muted)"/>
+            <rect x="352" y="37" width="196" height="22" rx="11" fill="#ffffff" stroke="#e2dfd7"/>
+            <text x="450" y="51.5" text-anchor="middle" class="wf-svg-mono wf-svg-mono--muted">Question enters all 4 conditions</text>
+
+            <!-- COLUMN 1: Target Question -->
+            <g>
+              <rect x="16" y="132" width="148" height="132" rx="10" fill="#ffffff" stroke="#e2dfd7" stroke-width="1.2"/>
+              <path d="M 16 142 Q 16 132 26 132 H 154 Q 164 132 164 142 V 136 H 16 Z" fill="#1d4469"/>
+              <rect x="16" y="132" width="148" height="4" rx="2" fill="#1d4469"/>
+              <text x="90" y="160" text-anchor="middle" class="wf-svg-title">Target Question</text>
+              <text x="90" y="182" text-anchor="middle" class="wf-svg-body">Population</text>
+              <text x="90" y="198" text-anchor="middle" class="wf-svg-body">Signed comparison</text>
+              <text x="90" y="214" text-anchor="middle" class="wf-svg-body">Outcome &amp; units</text>
+              <rect x="38" y="229" width="104" height="22" rx="11" fill="#eef3f9" stroke="#c5d6e8"/>
+              <text x="90" y="243.5" text-anchor="middle" class="wf-svg-mono wf-svg-mono--indigo">XTYC target</text>
+            </g>
+
+            <!-- Arrow Col 1 -> Col 2 -->
+            <line x1="164" y1="198" x2="188" y2="198" stroke="#1d4469" stroke-width="1.75" marker-end="url(#wf-arr-indigo)"/>
+
+            <!-- COLUMN 2: Iterative Search Agent (Terra) -->
+            <g>
+              <rect x="190" y="76" width="216" height="284" rx="12" fill="#f7f9fc" stroke="#c5d6e8" stroke-width="1.3" stroke-dasharray="5 3"/>
+              <text x="298" y="100" text-anchor="middle" class="wf-svg-title wf-svg-title--indigo">Terra Search Agent</text>
+              <text x="298" y="116" text-anchor="middle" class="wf-svg-sub">Iterative exploration &amp; synthesis</text>
+
+              <!-- Step 2a -->
+              <rect x="202" y="130" width="174" height="50" rx="8" fill="#ffffff" stroke="#c5d6e8"/>
+              <text x="289" y="150" text-anchor="middle" class="wf-svg-label">1. Explore &amp; refine</text>
+              <text x="289" y="167" text-anchor="middle" class="wf-svg-code">searchPapers</text>
+
+              <!-- Down arrow 2a -> 2b -->
+              <line x1="289" y1="180" x2="289" y2="193" stroke="#1d4469" stroke-width="1.4" marker-end="url(#wf-arr-indigo)"/>
+
+              <!-- Step 2b -->
+              <rect x="202" y="195" width="174" height="60" rx="8" fill="#ffffff" stroke="#c5d6e8"/>
+              <text x="289" y="214" text-anchor="middle" class="wf-svg-label">2. Read &amp; trace links</text>
+              <text x="289" y="230" text-anchor="middle" class="wf-svg-code">getArticle · readRange</text>
+              <text x="289" y="244" text-anchor="middle" class="wf-svg-code">getReferences · getCitations</text>
+
+              <!-- Loop-back arrow showing iteration -->
+              <path d="M 376 225 H 394 V 155 H 379" fill="none" stroke="#1d4469" stroke-width="1.4" stroke-dasharray="3 2" marker-end="url(#wf-arr-indigo)"/>
+
+              <!-- Down arrow 2b -> 2c -->
+              <line x1="289" y1="255" x2="289" y2="268" stroke="#1d4469" stroke-width="1.4" marker-end="url(#wf-arr-indigo)"/>
+
+              <!-- Step 2c -->
+              <rect x="202" y="270" width="174" height="52" rx="8" fill="#ffffff" stroke="#c5d6e8"/>
+              <text x="289" y="290" text-anchor="middle" class="wf-svg-label">3. Save &amp; report</text>
+              <text x="289" y="307" text-anchor="middle" class="wf-svg-code">saveEvidence · submitReport</text>
+
+              <text x="298" y="344" text-anchor="middle" class="wf-svg-sub">Checks pop., contrast, outcome, units</text>
+            </g>
+
+            <!-- Connectors Col 2 -> Col 3 -->
+            <path d="M 406 286 H 420 V 154 H 436" fill="none" stroke="#1e6b54" stroke-width="1.75" marker-end="url(#wf-arr-sage)"/>
+            <path d="M 406 306 H 436" fill="none" stroke="#1d4469" stroke-width="1.75" marker-end="url(#wf-arr-indigo)"/>
+
+            <!-- COLUMN 3: Separate Inputs -->
+            <!-- 3a: Saved Passages -->
+            <g>
+              <rect x="438" y="108" width="182" height="90" rx="10" fill="#eef7f3" stroke="#bfe0d3" stroke-width="1.3"/>
+              <rect x="438" y="108" width="182" height="4" rx="2" fill="#1e6b54"/>
+              <text x="529" y="135" text-anchor="middle" class="wf-svg-title wf-svg-title--sage">Saved Passages</text>
+              <text x="529" y="156" text-anchor="middle" class="wf-svg-body">Verbatim excerpts</text>
+              <text x="529" y="176" text-anchor="middle" class="wf-svg-mono wf-svg-mono--sage">via saveEvidence</text>
+            </g>
+
+            <!-- 3b: Cited Report with Forecast Removed -->
+            <g>
+              <rect x="438" y="226" width="182" height="134" rx="10" fill="#ffffff" stroke="#c5d6e8" stroke-width="1.3"/>
+              <rect x="438" y="226" width="182" height="4" rx="2" fill="#1d4469"/>
+              <rect x="450" y="240" width="158" height="26" rx="6" fill="#fdf7eb" stroke="#e7d1a0"/>
+              <text x="529" y="256.5" text-anchor="middle" class="wf-svg-mono wf-svg-mono--amber">Searcher forecast removed</text>
+              <text x="529" y="290" text-anchor="middle" class="wf-svg-title">Cited Report</text>
+              <text x="529" y="311" text-anchor="middle" class="wf-svg-body">Explains relevance &amp; gaps</text>
+              <text x="529" y="334" text-anchor="middle" class="wf-svg-mono wf-svg-mono--muted">Separate judge input</text>
+            </g>
+
+            <!-- Connectors Col 3 -> Col 4 -->
+            <!-- Passages -> Cond 2 & Cond 4 -->
+            <path d="M 620 154 H 634 V 183 H 658" fill="none" stroke="#1e6b54" stroke-width="1.75" marker-end="url(#wf-arr-sage)"/>
+            <path d="M 634 183 V 326 H 658" fill="none" stroke="#1e6b54" stroke-width="1.75" marker-end="url(#wf-arr-sage)"/>
+            <!-- Report -> Cond 3 & Cond 4 -->
+            <path d="M 620 298 H 643 V 259 H 658" fill="none" stroke="#1d4469" stroke-width="1.75" marker-end="url(#wf-arr-indigo)"/>
+            <path d="M 643 298 V 344 H 658" fill="none" stroke="#1d4469" stroke-width="1.75" marker-end="url(#wf-arr-indigo)"/>
+
+            <!-- COLUMN 4: Four Parallel Conditions -->
+            <g>
+              <rect x="650" y="62" width="206" height="316" rx="12" fill="#faf9f5" stroke="#e2dfd7" stroke-width="1.2"/>
+
+              <!-- Condition 1 -->
+              <rect x="660" y="76" width="186" height="62" rx="8" fill="#ffffff" stroke="#e2dfd7"/>
+              <text x="672" y="99" class="wf-svg-label">1. Question alone</text>
+              <text x="672" y="119" class="wf-svg-sub">Writes design synopsis first</text>
+
+              <!-- Condition 2 -->
+              <rect x="660" y="152" width="186" height="62" rx="8" fill="#ffffff" stroke="#bfe0d3"/>
+              <text x="672" y="175" class="wf-svg-label">2. Question + passages</text>
+              <text x="672" y="195" class="wf-svg-sub">Saved excerpts only</text>
+
+              <!-- Condition 3 -->
+              <rect x="660" y="228" width="186" height="62" rx="8" fill="#ffffff" stroke="#c5d6e8"/>
+              <text x="672" y="251" class="wf-svg-label">3. Question + report</text>
+              <text x="672" y="271" class="wf-svg-sub">Forecast-stripped report</text>
+
+              <!-- Condition 4 -->
+              <rect x="660" y="304" width="186" height="62" rx="8" fill="#ffffff" stroke="#1d4469" stroke-width="1.25"/>
+              <text x="672" y="327" class="wf-svg-label">4. Question + both</text>
+              <text x="672" y="347" class="wf-svg-sub">Passages + stripped report</text>
+            </g>
+
+            <!-- Collector Bracket Col 4 -> Col 5 -->
+            <path d="M 846 107 H 864 M 846 183 H 864 M 846 259 H 864 M 846 335 H 864 M 864 107 V 335 M 864 221 H 880" fill="none" stroke="#b84a27" stroke-width="1.65" marker-end="url(#wf-arr-terra)"/>
+
+            <!-- COLUMN 5: Independent Judges & Draws -->
+            <g>
+              <rect x="882" y="76" width="182" height="290" rx="12" fill="#ffffff" stroke="#e8cab9" stroke-width="1.3"/>
+              <rect x="882" y="76" width="182" height="4" rx="2" fill="#b84a27"/>
+              <text x="973" y="102" text-anchor="middle" class="wf-svg-title wf-svg-title--terra">Independent Judges</text>
+
+              <!-- Judge 1 -->
+              <rect x="894" y="114" width="158" height="42" rx="7" fill="#fcf3ee" stroke="#e8cab9"/>
+              <text x="973" y="132" text-anchor="middle" class="wf-svg-label wf-svg-label--terra">Terra High</text>
+              <text x="973" y="147" text-anchor="middle" class="wf-svg-mono wf-svg-mono--muted">2 draws per condition</text>
+
+              <!-- Judge 2 -->
+              <rect x="894" y="164" width="158" height="42" rx="7" fill="#fcf3ee" stroke="#e8cab9"/>
+              <text x="973" y="182" text-anchor="middle" class="wf-svg-label wf-svg-label--terra">Astra High</text>
+              <text x="973" y="197" text-anchor="middle" class="wf-svg-mono wf-svg-mono--muted">2 draws per condition</text>
+
+              <line x1="896" y1="220" x2="1050" y2="220" stroke="#ece9e2" stroke-width="1"/>
+
+              <text x="973" y="239" text-anchor="middle" class="wf-svg-mono wf-svg-mono--muted">EACH DRAW RETURNS</text>
+
+              <!-- Symbolic Forecast Whisker Diagram (no fabricated numbers) -->
+              <rect x="894" y="250" width="158" height="76" rx="8" fill="#faf9f5" stroke="#ece9e2"/>
+              <!-- Dashed zero line -->
+              <line x1="952" y1="260" x2="952" y2="306" stroke="#cbc6ba" stroke-width="1.2" stroke-dasharray="2.5 2.5"/>
+              <text x="952" y="317" text-anchor="middle" class="wf-svg-mono wf-svg-mono--muted">0</text>
+              <!-- Interval whisker -->
+              <line x1="922" y1="284" x2="1032" y2="284" stroke="#b84a27" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="922" y1="278" x2="922" y2="290" stroke="#b84a27" stroke-width="2" stroke-linecap="round"/>
+              <line x1="1032" y1="278" x2="1032" y2="290" stroke="#b84a27" stroke-width="2" stroke-linecap="round"/>
+              <!-- Mean point -->
+              <circle cx="984" cy="284" r="5" fill="#b84a27" stroke="#ffffff" stroke-width="1.5"/>
+              <text x="922" y="272" text-anchor="middle" class="wf-svg-mono wf-svg-mono--muted">p10</text>
+              <text x="984" y="272" text-anchor="middle" class="wf-svg-mono wf-svg-mono--terra">mean</text>
+              <text x="1032" y="272" text-anchor="middle" class="wf-svg-mono wf-svg-mono--muted">p90</text>
+              <text x="973" y="346" text-anchor="middle" class="wf-svg-sub">Signed mean + central 80% PI</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption class="wf-caption">
+          Saved passages and the cited report (with the searcher’s own forecast removed) are passed to judges as separate inputs so each condition can be evaluated independently.
+        </figcaption>
+      </figure>
+    </article>
+
+    <!-- ================================================================ -->
+    <!-- 2. SAVED CANADIAN CASE: WHAT THE AGENT DID                       -->
+    <!-- ================================================================ -->
+    <article class="card wf-card wf-case-card" aria-labelledby="wf-case-heading">
+      <div class="wf-card-head">
+        <div>
+          <span class="eyebrow eyebrow--accent">Saved Case Walkthrough · What Terra Did</span>
+          <h2 id="wf-case-heading" class="wf-card-title">Iterative narrowing on the Canadian driver case</h2>
+        </div>
+        <span class="badge badge--teal">Terra searcher trace</span>
+      </div>
+
+      <blockquote class="wf-question-quote">
+        <span class="wf-question-label">Saved target question</span>
+        <p>“Does requiring an immigrant driver to speak the local language change Canadians’ choice of the driver over an automated vehicle?”</p>
+      </blockquote>
+
+      <figure class="wf-figure">
+        <div class="wf-diagram-scroll" tabindex="0" role="region" aria-label="Scrollable workflow figure">
+          <svg
+            class="wf-svg wf-svg--funnel"
+            viewBox="0 0 960 184"
+            role="img"
+            aria-labelledby="wf-funnel-title wf-funnel-desc"
+          >
+            <title id="wf-funnel-title">Search attrition funnel for the saved Canadian case</title>
+            <desc id="wf-funnel-desc">Terra ran 10 queries in total, with 7 issued before opening the first article. Those searches discovered 51 distinct papers, of which 4 articles were opened, 3 papers were selected, and 4 passages were saved as verbatim evidence.</desc>
+
+            <defs>
+              <marker id="wf-f-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6e7480"/>
+              </marker>
+              <marker id="wf-f-arr-sage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1e6b54"/>
+              </marker>
+            </defs>
+
+            <!-- Subtle narrowing funnel polygons behind gaps 2->3 and 3->4 -->
+            <polygon points="370,38 396,68 396,116 370,146" fill="#eef3f9"/>
+            <polygon points="560,68 586,74 586,110 560,116" fill="#eef3f9"/>
+
+            <!-- Stage 1: Queries -->
+            <g>
+              <rect x="16" y="14" width="164" height="156" rx="10" fill="#ffffff" stroke="#e2dfd7"/>
+              <rect x="16" y="14" width="164" height="3.5" rx="1.75" fill="#1d4469"/>
+              <text x="30" y="37" class="wf-svg-eyebrow">01 · QUERIES</text>
+              <text x="30" y="80" class="wf-svg-kpi">10</text>
+              <text x="72" y="76" class="wf-svg-kpi-unit">total</text>
+              <!-- Segmented bar: 7 before first open + 3 iterative -->
+              <rect x="30" y="94" width="136" height="10" rx="5" fill="#edeae2"/>
+              <rect x="30" y="94" width="95" height="10" rx="5" fill="#1d4469"/>
+              <rect x="128" y="94" width="38" height="10" rx="5" fill="#7c9ec2"/>
+              <text x="30" y="128" class="wf-svg-label">7 before 1st open</text>
+              <text x="30" y="146" class="wf-svg-sub">3 iterative follow-ups</text>
+            </g>
+
+            <line x1="180" y1="92" x2="203" y2="92" stroke="#6e7480" stroke-width="1.5" marker-end="url(#wf-f-arr)"/>
+
+            <!-- Stage 2: Discovered -->
+            <g>
+              <rect x="206" y="14" width="164" height="156" rx="10" fill="#ffffff" stroke="#e2dfd7"/>
+              <rect x="206" y="14" width="164" height="3.5" rx="1.75" fill="#1d4469"/>
+              <text x="220" y="37" class="wf-svg-eyebrow">02 · DISCOVERED</text>
+              <text x="220" y="80" class="wf-svg-kpi">51</text>
+              <text x="262" y="76" class="wf-svg-kpi-unit">papers</text>
+              <rect x="220" y="94" width="136" height="10" rx="5" fill="#1d4469"/>
+              <text x="220" y="128" class="wf-svg-label">Distinct papers</text>
+              <text x="220" y="146" class="wf-svg-sub">Candidate pool mapped</text>
+            </g>
+
+            <line x1="370" y1="92" x2="393" y2="92" stroke="#6e7480" stroke-width="1.5" marker-end="url(#wf-f-arr)"/>
+
+            <!-- Stage 3: Opened -->
+            <g>
+              <rect x="396" y="14" width="164" height="156" rx="10" fill="#ffffff" stroke="#e2dfd7"/>
+              <rect x="396" y="14" width="164" height="3.5" rx="1.75" fill="#1d4469"/>
+              <text x="410" y="37" class="wf-svg-eyebrow">03 · OPENED</text>
+              <text x="410" y="80" class="wf-svg-kpi">4</text>
+              <text x="436" y="76" class="wf-svg-kpi-unit">of 51</text>
+              <!-- Proportional bar: 4 / 51 -->
+              <rect x="410" y="94" width="136" height="10" rx="5" fill="#edeae2"/>
+              <rect x="410" y="94" width="11" height="10" rx="5" fill="#1d4469"/>
+              <text x="410" y="128" class="wf-svg-label">Articles opened</text>
+              <text x="410" y="146" class="wf-svg-sub">Checked design &amp; units</text>
+            </g>
+
+            <line x1="560" y1="92" x2="583" y2="92" stroke="#6e7480" stroke-width="1.5" marker-end="url(#wf-f-arr)"/>
+
+            <!-- Stage 4: Selected -->
+            <g>
+              <rect x="586" y="14" width="164" height="156" rx="10" fill="#ffffff" stroke="#e2dfd7"/>
+              <rect x="586" y="14" width="164" height="3.5" rx="1.75" fill="#1d4469"/>
+              <text x="600" y="37" class="wf-svg-eyebrow">04 · SELECTED</text>
+              <text x="600" y="80" class="wf-svg-kpi">3</text>
+              <text x="626" y="76" class="wf-svg-kpi-unit">of 4</text>
+              <!-- Proportional bar: 3 / 51 -->
+              <rect x="600" y="94" width="136" height="10" rx="5" fill="#edeae2"/>
+              <rect x="600" y="94" width="8" height="10" rx="4" fill="#1d4469"/>
+              <text x="600" y="128" class="wf-svg-label">Papers selected</text>
+              <text x="600" y="146" class="wf-svg-sub">Retained for evidence</text>
+            </g>
+
+            <line x1="750" y1="92" x2="773" y2="92" stroke="#1e6b54" stroke-width="1.5" marker-end="url(#wf-f-arr-sage)"/>
+
+            <!-- Stage 5: Saved Passages -->
+            <g>
+              <rect x="776" y="14" width="168" height="156" rx="10" fill="#eef7f3" stroke="#bfe0d3"/>
+              <rect x="776" y="14" width="168" height="3.5" rx="1.75" fill="#1e6b54"/>
+              <text x="790" y="37" class="wf-svg-eyebrow wf-svg-eyebrow--sage">05 · EVIDENCE</text>
+              <text x="790" y="80" class="wf-svg-kpi wf-svg-kpi--sage">4</text>
+              <text x="818" y="76" class="wf-svg-kpi-unit">passages</text>
+              <!-- Four discrete saved-passage blocks -->
+              <rect x="790" y="94" width="30" height="10" rx="3" fill="#1e6b54"/>
+              <rect x="825" y="94" width="30" height="10" rx="3" fill="#1e6b54"/>
+              <rect x="860" y="94" width="30" height="10" rx="3" fill="#1e6b54"/>
+              <rect x="895" y="94" width="30" height="10" rx="3" fill="#1e6b54"/>
+              <text x="790" y="128" class="wf-svg-label wf-svg-label--sage">Passages saved</text>
+              <text x="790" y="146" class="wf-svg-sub">Fed into judge inputs</text>
+            </g>
+          </svg>
+        </div>
+      </figure>
+
+      <div class="wf-trace-notes">
+        <div class="wf-trace-note">
+          <span class="wf-step-num">1</span>
+          <div>
+            <h3>Broad mapping before reading</h3>
+            <p>Terra ran 7 of its 10 queries before opening the first article. Across the full search, it discovered 51 distinct papers.</p>
+          </div>
+        </div>
+        <div class="wf-trace-note">
+          <span class="wf-step-num">2</span>
+          <div>
+            <h3>Selective inspection &amp; refinement</h3>
+            <p>Only 4 discovered papers were opened for closer reading alongside follow-up queries checking population, comparison, outcome, and units.</p>
+          </div>
+        </div>
+        <div class="wf-trace-note">
+          <span class="wf-step-num wf-step-num--sage">3</span>
+          <div>
+            <h3>Tight evidence selection</h3>
+            <p>From 3 selected papers, Terra saved 4 passages and submitted its cited report explaining both relevance and gaps.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ================================================================ -->
+    <!-- 3. SEARCHER TOOLS & PROMPT SUMMARIES                             -->
+    <!-- ================================================================ -->
+    <div class="wf-two-col">
+      <!-- Left: Seven Tools -->
+      <article class="card wf-card" aria-labelledby="wf-tools-heading">
+        <div class="wf-card-head">
+          <div>
+            <span class="eyebrow">Searcher Instrument Set</span>
+            <h2 id="wf-tools-heading" class="wf-card-title">Seven tools available to the searcher</h2>
+          </div>
+          <span class="badge">7 tools</span>
+        </div>
+
+        <div class="wf-tool-groups">
+          <div class="wf-tool-group">
+            <span class="wf-group-label">Discovery</span>
+            <dl class="wf-tool-list">
+              <div class="wf-tool-row">
+                <dt><code>searchPapers</code></dt>
+                <dd>Runs and refines literature queries to discover candidate studies.</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="wf-tool-group">
+            <span class="wf-group-label">Reading &amp; citation graph</span>
+            <dl class="wf-tool-list">
+              <div class="wf-tool-row">
+                <dt><code>getArticle</code></dt>
+                <dd>Opens a candidate article for full inspection.</dd>
+              </div>
+              <div class="wf-tool-row">
+                <dt><code>readRange</code></dt>
+                <dd>Reads targeted sections or ranges inside an opened article.</dd>
+              </div>
+              <div class="wf-tool-row">
+                <dt><code>getReferences</code></dt>
+                <dd>Follows backward references cited by a paper.</dd>
+              </div>
+              <div class="wf-tool-row">
+                <dt><code>getCitations</code></dt>
+                <dd>Follows forward citations to find newer related work.</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="wf-tool-group">
+            <span class="wf-group-label">Sealing &amp; reporting</span>
+            <dl class="wf-tool-list">
+              <div class="wf-tool-row">
+                <dt><code class="wf-code--sage">saveEvidence</code></dt>
+                <dd>Saves verbatim passages that become the evidence-passage input.</dd>
+              </div>
+              <div class="wf-tool-row">
+                <dt><code class="wf-code--sage">submitReport</code></dt>
+                <dd>Seals the selected passages, cited findings, and evidence gaps before the researcher writes the report.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </article>
+
+      <!-- Right: Prompt Summaries -->
+      <article class="card wf-card" aria-labelledby="wf-prompts-heading">
+        <div class="wf-card-head">
+          <div>
+            <span class="eyebrow">Prompt Design</span>
+            <h2 id="wf-prompts-heading" class="wf-card-title">What the prompts ask agents to do</h2>
+          </div>
+          <span class="badge badge--amber">Summaries · not verbatim</span>
+        </div>
+
+        <div class="wf-prompt-stack">
+          <section class="wf-prompt-block wf-prompt-block--indigo">
+            <div class="wf-prompt-top">
+              <h3>Searcher prompt</h3>
+              <span class="meta-mono">Summary</span>
+            </div>
+            <p>
+              Asks the searcher to explore leads iteratively, refine queries, and check related experiments against the target <strong>population</strong>, <strong>comparison</strong>, <strong>outcome</strong>, and <strong>units</strong>. The agent saves key passages and writes a cited report explaining both relevance and gaps.
+            </p>
+          </section>
+
+          <section class="wf-prompt-block wf-prompt-block--terra">
+            <div class="wf-prompt-top">
+              <h3>Judge prompts (archived conditions)</h3>
+              <span class="meta-mono">Summary</span>
+            </div>
+            <p>
+              Separates saved passages from the cited report (with the searcher’s forecast removed). In the <strong>question-alone</strong> condition, the judge writes a brief design synopsis before forecasting. Every independent draw returns a signed mean forecast and central 80% prediction interval.
+            </p>
+          </section>
+
+          <section class="wf-prompt-block wf-prompt-block--sage">
+            <div class="wf-prompt-top">
+              <h3>Live literature search prompt</h3>
+              <span class="meta-mono">Summary</span>
+            </div>
+            <p>
+              Uses an adapted prompt for a single live researcher that iteratively searches, seals its evidence selection, and produces its cited report and quantitative estimate in one run.
+            </p>
+          </section>
+        </div>
+
+        <p class="wf-summary-note">
+          <svg width="15" height="15" aria-hidden="true"><use href="#icon-info"/></svg>
+          <span>The descriptions above are high-level summaries of the prompts rather than verbatim prompt templates.</span>
+        </p>
+      </article>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- 4. FOUR PARALLEL JUDGING CONDITIONS & INDEPENDENT DRAWS          -->
+    <!-- ================================================================ -->
+    <article class="card wf-card" aria-labelledby="wf-conditions-heading">
+      <div class="wf-card-head">
+        <div>
+          <span class="eyebrow eyebrow--accent">Judging Variations</span>
+          <h2 id="wf-conditions-heading" class="wf-card-title">Four parallel conditions &amp; independent draws</h2>
+        </div>
+        <span class="meta-mono">Terra High (×2) + Astra High (×2) per condition</span>
+      </div>
+
+      <div class="wf-conditions-grid">
+        <section class="wf-cond-card">
+          <div class="wf-cond-top">
+            <span class="wf-cond-index">Condition 1</span>
+            <span class="badge badge--muted">Design synopsis first</span>
+          </div>
+          <h3 class="wf-cond-title">Question alone</h3>
+          <div class="wf-input-pills" aria-label="Inputs included">
+            <span class="wf-pill wf-pill--on">Question</span>
+            <span class="wf-pill wf-pill--off">Passages</span>
+            <span class="wf-pill wf-pill--off">Report</span>
+          </div>
+          <p class="wf-cond-desc">
+            No literature inputs are supplied. Each judge writes a design synopsis before submitting its signed mean and central 80% interval.
+          </p>
+        </section>
+
+        <section class="wf-cond-card wf-cond-card--sage">
+          <div class="wf-cond-top">
+            <span class="wf-cond-index">Condition 2</span>
+            <span class="badge badge--sage">Passages only</span>
+          </div>
+          <h3 class="wf-cond-title">Question + passages</h3>
+          <div class="wf-input-pills" aria-label="Inputs included">
+            <span class="wf-pill wf-pill--on">Question</span>
+            <span class="wf-pill wf-pill--sage">Passages</span>
+            <span class="wf-pill wf-pill--off">Report</span>
+          </div>
+          <p class="wf-cond-desc">
+            Judges see the target question and the verbatim passages saved via <code>saveEvidence</code>, without the searcher’s written report.
+          </p>
+        </section>
+
+        <section class="wf-cond-card wf-cond-card--indigo">
+          <div class="wf-cond-top">
+            <span class="wf-cond-index">Condition 3</span>
+            <span class="badge badge--amber">Forecast removed</span>
+          </div>
+          <h3 class="wf-cond-title">Question + report</h3>
+          <div class="wf-input-pills" aria-label="Inputs included">
+            <span class="wf-pill wf-pill--on">Question</span>
+            <span class="wf-pill wf-pill--off">Passages</span>
+            <span class="wf-pill wf-pill--indigo">Report (stripped)</span>
+          </div>
+          <p class="wf-cond-desc">
+            Judges see the target question and the cited report after the searcher’s forecast has been removed, without raw saved passages.
+          </p>
+        </section>
+
+        <section class="wf-cond-card wf-cond-card--both">
+          <div class="wf-cond-top">
+            <span class="wf-cond-index">Condition 4</span>
+            <span class="badge badge--teal">Combined inputs</span>
+          </div>
+          <h3 class="wf-cond-title">Question + both</h3>
+          <div class="wf-input-pills" aria-label="Inputs included">
+            <span class="wf-pill wf-pill--on">Question</span>
+            <span class="wf-pill wf-pill--sage">Passages</span>
+            <span class="wf-pill wf-pill--indigo">Report (stripped)</span>
+          </div>
+          <p class="wf-cond-desc">
+            Judges receive both separate inputs together: the saved passages and the forecast-stripped cited report alongside the question.
+          </p>
+        </section>
+      </div>
+
+      <!-- Anatomy of independent draws -->
+      <div class="wf-draws-bar">
+        <div class="wf-draws-copy">
+          <span class="eyebrow eyebrow--accent">Independent Judge Draws</span>
+          <p>
+            Across each of the four conditions, <strong>Terra High</strong> and <strong>Astra High</strong> run independently with <strong>2 draws each</strong>. Every draw returns its own <strong>signed mean forecast</strong> and <strong>central 80% prediction interval</strong>.
+          </p>
+        </div>
+
+        <div class="wf-draws-glyph" aria-hidden="true"><small>Illustrative draws</small>
+          <svg viewBox="0 0 264 60" width="264" height="60">
+            <rect x="1" y="1" width="262" height="58" rx="8" fill="#ffffff" stroke="#e2dfd7"/>
+            <line x1="108" y1="10" x2="108" y2="44" stroke="#cbc6ba" stroke-width="1.2" stroke-dasharray="2.5 2.5"/>
+            <text x="108" y="54" text-anchor="middle" class="wf-svg-mono wf-svg-mono--muted">0</text>
+            <!-- Draw 1 -->
+            <line x1="68" y1="22" x2="196" y2="22" stroke="#b84a27" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="144" cy="22" r="4" fill="#b84a27"/>
+            <!-- Draw 2 -->
+            <line x1="84" y1="36" x2="212" y2="36" stroke="#1d4469" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="158" cy="36" r="4" fill="#1d4469"/>
+            <text x="18" y="25" class="wf-svg-mono wf-svg-mono--terra">Draw</text>
+            <text x="18" y="39" class="wf-svg-mono wf-svg-mono--indigo">Draw</text>
+            <text x="248" y="32" text-anchor="end" class="wf-svg-mono wf-svg-mono--muted">80% PI</text>
+          </svg>
+        </div>
+      </div>
+    </article>
+
+    <!-- ================================================================ -->
+    <!-- 5. LIVE WORKBENCH PATHWAYS (ASK THE LITERATURE)                  -->
+    <!-- ================================================================ -->
+    <article class="card wf-card" aria-labelledby="wf-live-heading">
+      <div class="wf-card-head">
+        <div>
+          <span class="eyebrow">Live Requests · Ask the Literature</span>
+          <h2 id="wf-live-heading" class="wf-card-title">How live submissions differ from archived multi-condition runs</h2>
+        </div>
+        <span class="badge badge--teal">Single-run live paths</span>
+      </div>
+
+      <figure class="wf-figure">
+        <div class="wf-diagram-scroll" tabindex="0" role="region" aria-label="Scrollable workflow figure">
+          <svg
+            class="wf-svg wf-svg--live"
+            viewBox="0 0 960 226"
+            role="img"
+            aria-labelledby="wf-live-title wf-live-desc"
+          >
+            <title id="wf-live-title">Live workbench request pathways on Ask the Literature</title>
+            <desc id="wf-live-desc">Live requests on Ask the Literature follow one of two paths. Literature search uses an adapted prompt with a single researcher that searches iteratively, seals its evidence selection, and writes its report and estimate, with completed actions inspectable on Ask the Literature. Question-only or supplied-study-plan requests bypass search and go directly to judgment.</desc>
+
+            <defs>
+              <marker id="wf-l-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1d4469"/>
+              </marker>
+              <marker id="wf-l-sage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1e6b54"/>
+              </marker>
+              <marker id="wf-l-terra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#b84a27"/>
+              </marker>
+            </defs>
+
+            <!-- Entry Node -->
+            <rect x="16" y="72" width="178" height="82" rx="10" fill="#ffffff" stroke="#e2dfd7" stroke-width="1.2"/>
+            <rect x="16" y="72" width="178" height="3.5" rx="1.75" fill="#1d4469"/>
+            <text x="105" y="103" text-anchor="middle" class="wf-svg-title">Live Request</text>
+            <text x="105" y="123" text-anchor="middle" class="wf-svg-sub">Submitted on</text>
+            <text x="105" y="139" text-anchor="middle" class="wf-svg-mono wf-svg-mono--indigo">Ask the Literature</text>
+
+            <!-- Branching Connectors -->
+            <path d="M 194 98 H 216 V 58 H 238" fill="none" stroke="#1d4469" stroke-width="1.75" marker-end="url(#wf-l-indigo)"/>
+            <path d="M 194 128 H 216 V 174 H 238" fill="none" stroke="#b84a27" stroke-width="1.75" marker-end="url(#wf-l-terra)"/>
+
+            <!-- UPPER TRACK: Live Literature Search -->
+            <rect x="240" y="24" width="156" height="68" rx="9" fill="#eef3f9" stroke="#c5d6e8"/>
+            <text x="318" y="51" text-anchor="middle" class="wf-svg-label wf-svg-label--indigo">Literature search</text>
+            <text x="318" y="70" text-anchor="middle" class="wf-svg-sub">Adapted prompt · 1 agent</text>
+
+            <line x1="396" y1="58" x2="421" y2="58" stroke="#1d4469" stroke-width="1.65" marker-end="url(#wf-l-indigo)"/>
+
+            <rect x="424" y="24" width="156" height="68" rx="9" fill="#ffffff" stroke="#c5d6e8"/>
+            <text x="502" y="51" text-anchor="middle" class="wf-svg-label">Iterative search</text>
+            <text x="502" y="70" text-anchor="middle" class="wf-svg-sub">Inspectable live trace</text>
+
+            <line x1="580" y1="58" x2="605" y2="58" stroke="#1e6b54" stroke-width="1.65" marker-end="url(#wf-l-sage)"/>
+
+            <rect x="608" y="24" width="152" height="68" rx="9" fill="#eef7f3" stroke="#bfe0d3"/>
+            <text x="684" y="51" text-anchor="middle" class="wf-svg-label wf-svg-label--sage">Seals evidence</text>
+            <text x="684" y="70" text-anchor="middle" class="wf-svg-sub">Locks selected passages</text>
+
+            <line x1="760" y1="58" x2="785" y2="58" stroke="#b84a27" stroke-width="1.65" marker-end="url(#wf-l-terra)"/>
+
+            <rect x="788" y="24" width="156" height="68" rx="9" fill="#fcf3ee" stroke="#e8cab9"/>
+            <text x="866" y="51" text-anchor="middle" class="wf-svg-label wf-svg-label--terra">Report &amp; estimate</text>
+            <text x="866" y="70" text-anchor="middle" class="wf-svg-sub">Mean + 80% interval</text>
+
+            <!-- LOWER TRACK: Question-only or Study Plan -->
+            <rect x="240" y="140" width="230" height="68" rx="9" fill="#ffffff" stroke="#e2dfd7"/>
+            <text x="355" y="167" text-anchor="middle" class="wf-svg-label">Question-only or study plan</text>
+            <text x="355" y="186" text-anchor="middle" class="wf-svg-sub">No literature search step</text>
+
+            <line x1="470" y1="174" x2="785" y2="174" stroke="#b84a27" stroke-width="1.65" stroke-dasharray="5 3" marker-end="url(#wf-l-terra)"/>
+            <rect x="554" y="162" width="150" height="24" rx="12" fill="#ffffff" stroke="#e8cab9"/>
+            <text x="629" y="177.5" text-anchor="middle" class="wf-svg-mono wf-svg-mono--terra">Direct to judgment</text>
+
+            <rect x="788" y="140" width="156" height="68" rx="9" fill="#fcf3ee" stroke="#e8cab9"/>
+            <text x="866" y="167" text-anchor="middle" class="wf-svg-label wf-svg-label--terra">Direct judgment</text>
+            <text x="866" y="186" text-anchor="middle" class="wf-svg-sub">Mean + 80% interval</text>
+          </svg>
+        </div>
+      </figure>
+
+      <div class="wf-live-grid">
+        <div class="wf-live-box">
+          <div class="wf-live-box-head">
+            <svg width="16" height="16" aria-hidden="true"><use href="#icon-search"/></svg>
+            <h3>Live literature search</h3>
+          </div>
+          <p>
+            Runs an adapted prompt with a <strong>single researcher</strong> that searches iteratively, <strong>seals its evidence selection</strong>, and writes its cited report and estimate. Completed search actions can already be inspected directly in the activity trace on <strong>Ask the Literature</strong>.
+          </p>
+        </div>
+
+        <div class="wf-live-box wf-live-box--direct">
+          <div class="wf-live-box-head">
+            <svg width="16" height="16" aria-hidden="true"><use href="#icon-chart"/></svg>
+            <h3>Question-only &amp; supplied study plan</h3>
+          </div>
+          <p>
+            Live requests submitted as a standalone question or with a supplied study plan bypass the search agent and go <strong>directly to judgment</strong>, without running the four-condition archived evaluation matrix.
+          </p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
   </main>
 
   <footer class="site-footer">
@@ -4844,21 +6176,18 @@ if(__exports != exports)module.exports = exports;return module.exports}));
      ---------------------------------------------------------------------- */
 
   function switchTab(tabName, options = {}) {
-    if (tabName !== 'extract' && tabName !== 'ask') return;
+    const tabs = document.querySelectorAll('.header-nav [data-tab]');
+    if (![...tabs].some(tab => tab.dataset.tab === tabName)) return;
     state.activeTab = tabName;
 
-    const tabs = [
-      { name: 'extract', tab: $('tab-extract'), panel: $('panel-extract') },
-      { name: 'ask', tab: $('tab-ask'), panel: $('panel-ask') }
-    ];
-
-    tabs.forEach((item) => {
-      const active = item.name === tabName;
-      item.tab.classList.toggle('is-active', active);
-      item.tab.setAttribute('aria-selected', active ? 'true' : 'false');
-      item.tab.setAttribute('tabindex', active ? '0' : '-1');
-      item.panel.hidden = !active;
-      item.panel.classList.toggle('is-active', active);
+    tabs.forEach(tab => {
+      const active = tab.dataset.tab === tabName;
+      const panel = $(tab.getAttribute('aria-controls'));
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      panel.hidden = !active;
+      panel.classList.toggle('is-active', active);
     });
 
     if (options.scrollToMain) {
@@ -7866,21 +9195,19 @@ if(__exports != exports)module.exports = exports;return module.exports}));
 
   function bindEvents() {
     // Tabs & WAI-ARIA keyboard switching
-    const tabExtract = $('tab-extract');
-    const tabAsk = $('tab-ask');
-    tabExtract.addEventListener('click', () => switchTab('extract'));
-    tabAsk.addEventListener('click', () => switchTab('ask'));
-
-    [tabExtract, tabAsk].forEach((tab) => {
-      tab.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-          e.preventDefault();
-          const next = tab === tabExtract ? tabAsk : tabExtract;
-          switchTab(next.getAttribute('data-tab'));
-          next.focus();
-        }
+    const tabs = [...document.querySelectorAll('.header-nav [data-tab]')];
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => switchTab(tab.dataset.tab));
+      tab.addEventListener('keydown', event => {
+        const offset = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+        if (!offset) return;
+        event.preventDefault();
+        const next = tabs[(index + offset + tabs.length) % tabs.length];
+        switchTab(next.dataset.tab);
+        next.focus();
       });
     });
+    if (new URLSearchParams(location.search).get('tab') === 'workflow') switchTab('workflow');
 
     // Quick shortcuts
     $('btn-inspect-synthetic').addEventListener('click', () =>
