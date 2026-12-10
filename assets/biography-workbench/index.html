@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Research Workflow Workbench · Poli Searcher</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <a href="/examples" class="brand" data-nav="/examples">
+            <span class="brand-mark" aria-hidden="true">RW</span>
+            <span class="brand-copy">
+              <span class="brand-title">Research Workflow Workbench</span>
+              <span class="brand-sub">Public biographies and source records</span>
+            </span>
+          </a>
+
+          <nav class="primary-nav" aria-label="Main navigation">
+            <a href="/examples" class="nav-link" data-nav="/examples" data-section="examples">
+              Explore Examples
+            </a>
+            <a href="/chat" class="nav-link" data-nav="/chat" data-section="chat">
+              New biography
+            </a>
+            <a href="/runs" class="nav-link" data-nav="/runs" data-section="runs">
+              My searches
+              <span id="nav-run-count" class="nav-count" aria-label="Saved runs count">0</span>
+            </a>
+          </nav>
+
+          <div class="topbar-right">
+            <button
+              id="runtime-status-btn"
+              class="runtime-pill runtime-demo"
+              type="button"
+              title="Inspect local execution capabilities"
+            >
+              <span class="dot"></span>
+              <span id="runtime-status-label">Checking runtime…</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content" tabindex="-1">
+        <div class="loading-state">Loading Research Workflow Workbench…</div>
+      </main>
+    </div>
+
+    <div id="modal-root" class="modal-backdrop hidden" role="dialog" aria-modal="true"></div>
+    <div id="toast-root" class="toast-stack" aria-live="polite"></div>
+
+    <script type="module" src="./js/tab.js"></script>
+  </body>
+</html>
