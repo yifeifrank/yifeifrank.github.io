@@ -22,6 +22,8 @@ social: true # includes social icons in the profile card
 
 I am a PhD candidate in the Department of Politics and Public Administration at **The University of Hong Kong**.
 
+**I am currently on the 2026–2027 job market.**
+
 My research focuses on **AI for transparent, scalable social science**. I build and evaluate AI agents that search and extract information for downstream use in research. I also study how large language model systems can improve survey estimates and help researchers predict the results of experiments.
 
 My dissertation examines how China’s Party institutions select officials and shape their careers. Using career data I built with my own tools, I study the organizations that manage appointments, promotions, and discipline, looking beyond top leaders to the officials who carry out these responsibilities.
