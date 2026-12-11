@@ -1,0 +1,1913 @@
+---
+layout: page
+title: Historical Fact-Check
+permalink: /historical-fact-check/
+description: A preliminary AI-assisted review of historical claims in economic history research.
+nav: true
+nav_order: 4
+---
+
+{% assign papers = site.data.historical_cases %}
+{% assign total_papers = papers | size %}
+{% assign total_cases = 0 %}
+{% assign outcome_pipe = "" %}
+
+{% if papers and papers.size > 0 %}
+  {% for paper in papers %}
+    {% if paper.cases %}
+      {% assign total_cases = total_cases | plus: paper.cases.size %}
+      {% for item in paper.cases %}
+        {% assign raw_outcome = item.outcome | default: "Unresolved" | strip %}
+        {% if raw_outcome == "" %}
+          {% assign raw_outcome = "Unresolved" %}
+        {% endif %}
+        {% if outcome_pipe == "" %}
+          {% assign outcome_pipe = raw_outcome %}
+        {% else %}
+          {% assign outcome_pipe = outcome_pipe | append: "|||" | append: raw_outcome %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+
+{% assign all_outcomes = outcome_pipe | split: "|||" %}
+{% assign unique_outcomes = all_outcomes | uniq %}
+
+<style>
+  /* ==========================================================================
+     Historical Fact-Check — Editorial Archival Ledger
+     Scoped strictly to .hfc-page to integrate cleanly with existing Jekyll
+     layouts, navigation, and light/dark themes.
+     If your site has a fixed top navbar, set --hfc-sticky-top to its height.
+     ========================================================================== */
+  .hfc-page {
+    --hfc-sticky-top: 3.75rem;
+
+    --hfc-font-serif: "Newsreader", "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --hfc-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+    --hfc-font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+
+    --hfc-ink: #1c1b18;
+    --hfc-ink-muted: #57534e;
+    --hfc-ink-subtle: #78716c;
+    --hfc-surface: #ffffff;
+    --hfc-surface-alt: #f8f7f3;
+    --hfc-surface-hover: #f3f1eb;
+    --hfc-border: #e5e1d8;
+    --hfc-border-strong: #cfc9bc;
+    --hfc-link: #244b7a;
+    --hfc-link-hover: #163254;
+    --hfc-accent-bg: #1c1b18;
+    --hfc-accent-ink: #faf9f6;
+    --hfc-focus: #244b7a;
+    --hfc-shadow-sm: 0 1px 2px rgba(28, 27, 24, 0.05);
+    --hfc-shadow-md: 0 6px 18px rgba(28, 27, 24, 0.06);
+
+    /* Outcome tones — light mode */
+    --hfc-supported-ink: #1b5e3c;
+    --hfc-supported-bg: #edf7f1;
+    --hfc-supported-border: #bddfcc;
+    --hfc-supported-dot: #237a4e;
+
+    --hfc-partial-ink: #7c4a0a;
+    --hfc-partial-bg: #fcf5e8;
+    --hfc-partial-border: #ebd19e;
+    --hfc-partial-dot: #b56d12;
+
+    --hfc-unsupported-ink: #8e2424;
+    --hfc-unsupported-bg: #fdf1f1;
+    --hfc-unsupported-border: #ebc1c1;
+    --hfc-unsupported-dot: #b93232;
+
+    --hfc-unresolved-ink: #364973;
+    --hfc-unresolved-bg: #f0f4fa;
+    --hfc-unresolved-border: #c5d2e8;
+    --hfc-unresolved-dot: #4b659e;
+
+    --hfc-neutral-ink: #44403c;
+    --hfc-neutral-bg: #f4f3ef;
+    --hfc-neutral-border: #d6d3cb;
+    --hfc-neutral-dot: #78716c;
+
+    font-family: var(--hfc-font-sans);
+    color: var(--hfc-ink);
+    line-height: 1.6;
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 0.25rem 0 3.5rem;
+    background: transparent;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .hfc-page *,
+  .hfc-page *::before,
+  .hfc-page *::after {
+    box-sizing: border-box;
+  }
+
+  /* Automatic system dark mode unless host site explicitly enforces light mode */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]):not([data-mode="light"]):not(.light):not(.light-mode) .hfc-page {
+      --hfc-ink: #eceae4;
+      --hfc-ink-muted: #aba8a0;
+      --hfc-ink-subtle: #88857d;
+      --hfc-surface: #1f2227;
+      --hfc-surface-alt: #181a1e;
+      --hfc-surface-hover: #262a30;
+      --hfc-border: #31363f;
+      --hfc-border-strong: #464c58;
+      --hfc-link: #8bb4e6;
+      --hfc-link-hover: #b4d0f2;
+      --hfc-accent-bg: #eceae4;
+      --hfc-accent-ink: #181a1e;
+      --hfc-focus: #8bb4e6;
+      --hfc-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+      --hfc-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.34);
+
+      --hfc-supported-ink: #8ad6ad;
+      --hfc-supported-bg: rgba(45, 138, 90, 0.16);
+      --hfc-supported-border: rgba(105, 198, 148, 0.32);
+      --hfc-supported-dot: #5cc48e;
+
+      --hfc-partial-ink: #ecc277;
+      --hfc-partial-bg: rgba(196, 132, 34, 0.16);
+      --hfc-partial-border: rgba(232, 184, 98, 0.32);
+      --hfc-partial-dot: #dfa646;
+
+      --hfc-unsupported-ink: #f19a9a;
+      --hfc-unsupported-bg: rgba(196, 62, 62, 0.16);
+      --hfc-unsupported-border: rgba(235, 132, 132, 0.32);
+      --hfc-unsupported-dot: #e06c6c;
+
+      --hfc-unresolved-ink: #a8bee8;
+      --hfc-unresolved-bg: rgba(84, 114, 178, 0.18);
+      --hfc-unresolved-border: rgba(152, 178, 228, 0.32);
+      --hfc-unresolved-dot: #7c9cd8;
+
+      --hfc-neutral-ink: #c9c6be;
+      --hfc-neutral-bg: rgba(160, 156, 146, 0.14);
+      --hfc-neutral-border: rgba(180, 176, 166, 0.28);
+      --hfc-neutral-dot: #9e9b93;
+    }
+  }
+
+  /* Explicit theme toggles used by common Jekyll themes (al-folio, AcademicPages, Chirpy, etc.) */
+  :is(html, body):is([data-theme="dark"], [data-mode="dark"], .dark, .dark-mode, .theme-dark) .hfc-page {
+    --hfc-ink: #eceae4;
+    --hfc-ink-muted: #aba8a0;
+    --hfc-ink-subtle: #88857d;
+    --hfc-surface: #1f2227;
+    --hfc-surface-alt: #181a1e;
+    --hfc-surface-hover: #262a30;
+    --hfc-border: #31363f;
+    --hfc-border-strong: #464c58;
+    --hfc-link: #8bb4e6;
+    --hfc-link-hover: #b4d0f2;
+    --hfc-accent-bg: #eceae4;
+    --hfc-accent-ink: #181a1e;
+    --hfc-focus: #8bb4e6;
+    --hfc-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+    --hfc-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.34);
+
+    --hfc-supported-ink: #8ad6ad;
+    --hfc-supported-bg: rgba(45, 138, 90, 0.16);
+    --hfc-supported-border: rgba(105, 198, 148, 0.32);
+    --hfc-supported-dot: #5cc48e;
+
+    --hfc-partial-ink: #ecc277;
+    --hfc-partial-bg: rgba(196, 132, 34, 0.16);
+    --hfc-partial-border: rgba(232, 184, 98, 0.32);
+    --hfc-partial-dot: #dfa646;
+
+    --hfc-unsupported-ink: #f19a9a;
+    --hfc-unsupported-bg: rgba(196, 62, 62, 0.16);
+    --hfc-unsupported-border: rgba(235, 132, 132, 0.32);
+    --hfc-unsupported-dot: #e06c6c;
+
+    --hfc-unresolved-ink: #a8bee8;
+    --hfc-unresolved-bg: rgba(84, 114, 178, 0.18);
+    --hfc-unresolved-border: rgba(152, 178, 228, 0.32);
+    --hfc-unresolved-dot: #7c9cd8;
+
+    --hfc-neutral-ink: #c9c6be;
+    --hfc-neutral-bg: rgba(160, 156, 146, 0.14);
+    --hfc-neutral-border: rgba(180, 176, 166, 0.28);
+    --hfc-neutral-dot: #9e9b93;
+  }
+
+  .hfc-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .hfc-page :focus-visible {
+    outline: 2px solid var(--hfc-focus);
+    outline-offset: 2px;
+  }
+
+  /* --------------------------------------------------------------------------
+     Header / Editorial Overview
+     -------------------------------------------------------------------------- */
+  .hfc-intro {
+    border-top: 2px solid var(--hfc-ink);
+    padding-top: 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .hfc-eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.85rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--hfc-ink-subtle);
+    margin: 0 0 0.75rem;
+  }
+
+  .hfc-eyebrow-sep {
+    opacity: 0.5;
+  }
+
+  .hfc-lead {
+    font-family: var(--hfc-font-serif);
+    font-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.32rem);
+    line-height: 1.55;
+    color: var(--hfc-ink);
+    max-width: 48rem;
+    margin: 0 0 1.5rem;
+  }
+
+  /* Quantitative Summary Ledger */
+  .hfc-ledger {
+    background: var(--hfc-surface-alt);
+    border: 1px solid var(--hfc-border);
+    border-radius: 6px;
+    padding: 1.1rem 1.25rem;
+  }
+
+  .hfc-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 1rem 1.5rem;
+    margin: 0;
+  }
+
+  .hfc-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .hfc-stat-value {
+    font-family: var(--hfc-font-serif);
+    font-size: 1.65rem;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    font-variant-numeric: tabular-nums;
+    color: var(--hfc-ink);
+  }
+
+  .hfc-stat-value--text {
+    font-family: var(--hfc-font-sans);
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 0;
+    margin-top: 0.25rem;
+  }
+
+  .hfc-stat-label {
+    font-size: 0.78rem;
+    color: var(--hfc-ink-muted);
+  }
+
+  /* Outcome Distribution Strip */
+  .hfc-dist-wrap {
+    margin-top: 1.15rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--hfc-border);
+  }
+
+  .hfc-dist-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .hfc-dist-title {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--hfc-ink-subtle);
+  }
+
+  .hfc-dist-hint {
+    font-size: 0.75rem;
+    color: var(--hfc-ink-subtle);
+  }
+
+  .hfc-dist-bar {
+    display: flex;
+    width: 100%;
+    height: 10px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--hfc-border);
+    gap: 2px;
+  }
+
+  .hfc-dist-seg {
+    appearance: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    height: 100%;
+    cursor: pointer;
+    transition: opacity 0.15s ease, filter 0.15s ease;
+    background: var(--hfc-neutral-dot);
+  }
+
+  .hfc-dist-seg:hover {
+    filter: brightness(1.08);
+  }
+
+  .hfc-dist-seg[data-tone="supported"] { background: var(--hfc-supported-dot); }
+  .hfc-dist-seg[data-tone="partial"] { background: var(--hfc-partial-dot); }
+  .hfc-dist-seg[data-tone="unsupported"] { background: var(--hfc-unsupported-dot); }
+  .hfc-dist-seg[data-tone="unresolved"] { background: var(--hfc-unresolved-dot); }
+  .hfc-dist-seg[data-tone="neutral"] { background: var(--hfc-neutral-dot); }
+
+  .hfc-dist-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1.15rem;
+    list-style: none;
+    padding: 0;
+    margin: 0.65rem 0 0;
+  }
+
+  .hfc-dist-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    color: var(--hfc-ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hfc-dot {
+    width: 0.52rem;
+    height: 0.52rem;
+    border-radius: 999px;
+    flex: 0 0 auto;
+    background: var(--hfc-neutral-dot);
+  }
+
+  [data-tone="supported"] > .hfc-dot,
+  .hfc-dot[data-tone="supported"] { background: var(--hfc-supported-dot); }
+  [data-tone="partial"] > .hfc-dot,
+  .hfc-dot[data-tone="partial"] { background: var(--hfc-partial-dot); }
+  [data-tone="unsupported"] > .hfc-dot,
+  .hfc-dot[data-tone="unsupported"] { background: var(--hfc-unsupported-dot); }
+  [data-tone="unresolved"] > .hfc-dot,
+  .hfc-dot[data-tone="unresolved"] { background: var(--hfc-unresolved-dot); }
+  [data-tone="neutral"] > .hfc-dot,
+  .hfc-dot[data-tone="neutral"] { background: var(--hfc-neutral-dot); }
+
+  /* --------------------------------------------------------------------------
+     Review Protocol Section
+     -------------------------------------------------------------------------- */
+  .hfc-section-heading {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--hfc-ink-subtle);
+    margin: 0 0 0.85rem;
+  }
+
+  .hfc-protocol {
+    margin-bottom: 2rem;
+  }
+
+  .hfc-steps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  @media (max-width: 700px) {
+    .hfc-steps {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .hfc-step {
+    background: var(--hfc-surface);
+    border: 1px solid var(--hfc-border);
+    border-radius: 6px;
+    padding: 1rem 1.15rem;
+    box-shadow: var(--hfc-shadow-sm);
+  }
+
+  .hfc-step-kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .hfc-step-num {
+    font-family: var(--hfc-font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--hfc-ink-subtle);
+    background: var(--hfc-surface-alt);
+    border: 1px solid var(--hfc-border);
+    border-radius: 4px;
+    padding: 0.1rem 0.38rem;
+  }
+
+  .hfc-step-title {
+    font-family: var(--hfc-font-serif);
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--hfc-ink);
+    margin: 0;
+  }
+
+  .hfc-step p {
+    font-size: 0.88rem;
+    color: var(--hfc-ink-muted);
+    margin: 0;
+    line-height: 1.55;
+  }
+
+  .hfc-protocol-note {
+    font-size: 0.84rem;
+    color: var(--hfc-ink-muted);
+    margin: 0.85rem 0 0;
+    padding-left: 0.85rem;
+    border-left: 2px solid var(--hfc-border-strong);
+  }
+
+  /* --------------------------------------------------------------------------
+     Paper Jump Directory
+     -------------------------------------------------------------------------- */
+  .hfc-toc {
+    background: var(--hfc-surface-alt);
+    border: 1px solid var(--hfc-border);
+    border-radius: 6px;
+    margin-bottom: 1.75rem;
+  }
+
+  .hfc-toc-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1.05rem;
+    cursor: pointer;
+    list-style: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--hfc-ink);
+    user-select: none;
+  }
+
+  .hfc-toc-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .hfc-toc-summary-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .hfc-toc-count {
+    font-family: var(--hfc-font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--hfc-ink-subtle);
+  }
+
+  .hfc-toc[open] .hfc-toc-chevron {
+    transform: rotate(180deg);
+  }
+
+  .hfc-toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0.25rem 1.05rem 0.9rem;
+    border-top: 1px solid var(--hfc-border);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+    gap: 0.35rem 1.25rem;
+  }
+
+  .hfc-toc-link {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    padding: 0.35rem 0.25rem;
+    text-decoration: none;
+    color: var(--hfc-ink);
+    font-size: 0.84rem;
+    line-height: 1.4;
+    border-radius: 4px;
+    transition: color 0.12s ease;
+  }
+
+  .hfc-toc-link:hover {
+    color: var(--hfc-link);
+  }
+
+  .hfc-toc-num {
+    font-family: var(--hfc-font-mono);
+    font-size: 0.74rem;
+    color: var(--hfc-ink-subtle);
+    flex: 0 0 auto;
+  }
+
+  .hfc-toc-paper-title {
+    flex: 1 1 auto;
+  }
+
+  .hfc-toc-badge {
+    font-family: var(--hfc-font-mono);
+    font-size: 0.72rem;
+    color: var(--hfc-ink-subtle);
+    flex: 0 0 auto;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* --------------------------------------------------------------------------
+     Sticky Filter & Search Toolbar
+     -------------------------------------------------------------------------- */
+  .hfc-toolbar {
+    position: sticky;
+    top: var(--hfc-sticky-top);
+    z-index: 20;
+    background: var(--hfc-surface);
+    border: 1px solid var(--hfc-border);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--hfc-shadow-md);
+  }
+
+  .hfc-toolbar-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(11rem, 15rem) auto;
+    gap: 0.65rem;
+    align-items: center;
+  }
+
+  @media (max-width: 760px) {
+    .hfc-toolbar-top {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .hfc-search-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .hfc-search-icon {
+    position: absolute;
+    left: 0.75rem;
+    color: var(--hfc-ink-subtle);
+    pointer-events: none;
+  }
+
+  .hfc-search-input {
+    width: 100%;
+    height: 2.35rem;
+    padding: 0 2.3rem 0 2.2rem;
+    font-family: var(--hfc-font-sans);
+    font-size: 0.88rem;
+    color: var(--hfc-ink);
+    background: var(--hfc-surface-alt);
+    border: 1px solid var(--hfc-border);
+    border-radius: 6px;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .hfc-search-input::placeholder {
+    color: var(--hfc-ink-subtle);
+  }
+
+  .hfc-search-input:focus {
+    background: var(--hfc-surface);
+    border-color: var(--hfc-focus);
+  }
+
+  .hfc-search-clear {
+    position: absolute;
+    right: 0.45rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.55rem;
+    height: 1.55rem;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--hfc-ink-subtle);
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  .hfc-search-clear:hover {
+    background: var(--hfc-surface-hover);
+    color: var(--hfc-ink);
+  }
+
+  .hfc-search-clear[hidden] {
+    display: none;
+  }
+
+  .hfc-select {
+    width: 100%;
+    height: 2.35rem;
+    padding: 0 0.7rem;
+    font-family: var(--hfc-font-sans);
+    font-size: 0.84rem;
+    color: var(--hfc-ink);
+    background: var(--hfc-surface-alt);
+    border: 1px solid var(--hfc-border);
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .hfc-btn-subtle {
+    height: 2.35rem;
+    padding: 0 0.8rem;
+    font-family: var(--hfc-font-sans);
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--hfc-ink);
+    background: var(--hfc-surface-alt);
+    border: 1px solid var(--hfc-border);
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.12s ease, border-color 0.12s ease;
+  }
+
+  .hfc-btn-subtle:hover {
+    background: var(--hfc-surface-hover);
+    border-color: var(--hfc-border-strong);
+  }
+
+  .hfc-toolbar-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem 1rem;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--hfc-border);
+  }
+
+  .hfc-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .hfc-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.28rem 0.65rem;
+    font-family: var(--hfc-font-sans);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--hfc-ink-muted);
+    background: var(--hfc-surface-alt);
+    border: 1px solid var(--hfc-border);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+  }
+
+  .hfc-pill:hover {
+    color: var(--hfc-ink);
+    border-color: var(--hfc-border-strong);
+  }
+
+  .hfc-pill[aria-pressed="true"] {
+    background: var(--hfc-accent-bg);
+    color: var(--hfc-accent-ink);
+    border-color: var(--hfc-accent-bg);
+  }
+
+  .hfc-pill[aria-pressed="true"] .hfc-pill-count {
+    color: inherit;
+    opacity: 0.78;
+  }
+
+  .hfc-pill-count {
+    font-family: var(--hfc-font-mono);
+    font-size: 0.72rem;
+    color: var(--hfc-ink-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hfc-status-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.78rem;
+    color: var(--hfc-ink-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hfc-reset-link {
+    appearance: none;
+    border: 0;
+    background: none;
+    padding: 0;
+    font-family: var(--hfc-font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--hfc-link);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .hfc-reset-link[hidden] {
+    display: none;
+  }
+
+  /* --------------------------------------------------------------------------
+     Paper Groupings
+     -------------------------------------------------------------------------- */
+  .hfc-paper {
+    margin-bottom: 2.75rem;
+    scroll-margin-top: calc(var(--hfc-sticky-top) + 7.5rem);
+  }
+
+  .hfc-paper[hidden] {
+    display: none;
+  }
+
+  .hfc-paper-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1.25rem;
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.9rem;
+    border-bottom: 1.5px solid var(--hfc-border-strong);
+  }
+
+  .hfc-paper-heading-wrap {
+    flex: 1 1 22rem;
+  }
+
+  .hfc-paper-index {
+    display: inline-block;
+    font-family: var(--hfc-font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--hfc-ink-subtle);
+    margin-bottom: 0.25rem;
+  }
+
+  .hfc-paper-title {
+    font-family: var(--hfc-font-serif);
+    font-size: clamp(1.18rem, 1.08rem + 0.4vw, 1.38rem);
+    font-weight: 600;
+    line-height: 1.32;
+    color: var(--hfc-ink);
+    margin: 0;
+  }
+
+  .hfc-paper-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    font-size: 0.78rem;
+    color: var(--hfc-ink-subtle);
+  }
+
+  .hfc-doi-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: var(--hfc-font-mono);
+    font-size: 0.74rem;
+    color: var(--hfc-link);
+    text-decoration: none;
+    padding: 0.18rem 0.5rem;
+    border: 1px solid var(--hfc-border);
+    border-radius: 4px;
+    background: var(--hfc-surface-alt);
+    transition: border-color 0.12s ease, color 0.12s ease;
+  }
+
+  .hfc-doi-link:hover {
+    color: var(--hfc-link-hover);
+    border-color: var(--hfc-link);
+  }
+
+  .hfc-paper-count {
+    font-family: var(--hfc-font-mono);
+    font-size: 0.74rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* --------------------------------------------------------------------------
+     Case Cards (<details>)
+     -------------------------------------------------------------------------- */
+  .hfc-case-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .hfc-case {
+    background: var(--hfc-surface);
+    border: 1px solid var(--hfc-border);
+    border-left-width: 3px;
+    border-left-color: var(--hfc-border);
+    border-radius: 6px;
+    box-shadow: var(--hfc-shadow-sm);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    scroll-margin-top: calc(var(--hfc-sticky-top) + 7.5rem);
+  }
+
+  .hfc-case[hidden] {
+    display: none;
+  }
+
+  .hfc-case:hover {
+    border-color: var(--hfc-border-strong);
+  }
+
+  .hfc-case[open] {
+    border-color: var(--hfc-border-strong);
+    box-shadow: var(--hfc-shadow-md);
+  }
+
+  .hfc-case[open][data-tone="supported"] { border-left-color: var(--hfc-supported-dot); }
+  .hfc-case[open][data-tone="partial"] { border-left-color: var(--hfc-partial-dot); }
+  .hfc-case[open][data-tone="unsupported"] { border-left-color: var(--hfc-unsupported-dot); }
+  .hfc-case[open][data-tone="unresolved"] { border-left-color: var(--hfc-unresolved-dot); }
+  .hfc-case[open][data-tone="neutral"] { border-left-color: var(--hfc-neutral-dot); }
+
+  .hfc-case.is-targeted {
+    box-shadow: 0 0 0 2px var(--hfc-focus), var(--hfc-shadow-md);
+  }
+
+  .hfc-case-summary {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    align-items: start;
+    gap: 0.55rem 0.9rem;
+    padding: 0.9rem 1.05rem;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+  }
+
+  .hfc-case-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  @media (max-width: 640px) {
+    .hfc-case-summary {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 0.45rem 0.65rem;
+    }
+
+    .hfc-case-outcome-wrap {
+      grid-column: 1 / -1;
+      order: 4;
+      margin-top: 0.15rem;
+    }
+  }
+
+  .hfc-case-id {
+    font-family: var(--hfc-font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--hfc-ink-subtle);
+    padding-top: 0.22rem;
+    white-space: nowrap;
+  }
+
+  .hfc-case-question {
+    font-family: var(--hfc-font-serif);
+    font-size: 1.04rem;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--hfc-ink);
+  }
+
+  .hfc-case-outcome-wrap {
+    padding-top: 0.08rem;
+  }
+
+  .hfc-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.2rem 0.58rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+    border: 1px solid var(--hfc-neutral-border);
+    background: var(--hfc-neutral-bg);
+    color: var(--hfc-neutral-ink);
+  }
+
+  .hfc-badge[data-tone="supported"] {
+    background: var(--hfc-supported-bg);
+    border-color: var(--hfc-supported-border);
+    color: var(--hfc-supported-ink);
+  }
+
+  .hfc-badge[data-tone="partial"] {
+    background: var(--hfc-partial-bg);
+    border-color: var(--hfc-partial-border);
+    color: var(--hfc-partial-ink);
+  }
+
+  .hfc-badge[data-tone="unsupported"] {
+    background: var(--hfc-unsupported-bg);
+    border-color: var(--hfc-unsupported-border);
+    color: var(--hfc-unsupported-ink);
+  }
+
+  .hfc-badge[data-tone="unresolved"] {
+    background: var(--hfc-unresolved-bg);
+    border-color: var(--hfc-unresolved-border);
+    color: var(--hfc-unresolved-ink);
+  }
+
+  .hfc-chevron {
+    color: var(--hfc-ink-subtle);
+    margin-top: 0.28rem;
+    transition: transform 0.16s ease, color 0.16s ease;
+    flex: 0 0 auto;
+  }
+
+  .hfc-case[open] .hfc-chevron {
+    transform: rotate(180deg);
+    color: var(--hfc-ink);
+  }
+
+  /* Expanded Case Body */
+  .hfc-case-body {
+    padding: 0 1.05rem 1.05rem;
+    border-top: 1px solid var(--hfc-border);
+  }
+
+  .hfc-case-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    padding-top: 1rem;
+  }
+
+  .hfc-field-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.085em;
+    text-transform: uppercase;
+    color: var(--hfc-ink-subtle);
+    margin: 0 0 0.4rem;
+  }
+
+  .hfc-prose {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--hfc-ink);
+  }
+
+  .hfc-prose > :first-child {
+    margin-top: 0;
+  }
+
+  .hfc-prose > :last-child {
+    margin-bottom: 0;
+  }
+
+  .hfc-limitation-box {
+    background: var(--hfc-surface-alt);
+    border: 1px dashed var(--hfc-border-strong);
+    border-radius: 5px;
+    padding: 0.75rem 0.9rem;
+  }
+
+  .hfc-limitation-box .hfc-prose {
+    font-size: 0.87rem;
+    color: var(--hfc-ink-muted);
+  }
+
+  .hfc-sources {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .hfc-source-item {
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: var(--hfc-ink-muted);
+  }
+
+  .hfc-source-link {
+    display: inline;
+    color: var(--hfc-link);
+    text-decoration: underline;
+    text-decoration-color: rgba(36, 75, 122, 0.35);
+    text-underline-offset: 2px;
+    transition: color 0.12s ease, text-decoration-color 0.12s ease;
+  }
+
+  .hfc-source-link:hover {
+    color: var(--hfc-link-hover);
+    text-decoration-color: currentColor;
+  }
+
+  .hfc-source-text {
+    color: var(--hfc-ink);
+  }
+
+  .hfc-ext-icon {
+    display: inline-block;
+    vertical-align: -0.06em;
+    margin-left: 0.2rem;
+    opacity: 0.75;
+  }
+
+  .hfc-locator {
+    display: inline-block;
+    margin-left: 0.45rem;
+    padding: 0.05rem 0.42rem;
+    font-family: var(--hfc-font-mono);
+    font-size: 0.73rem;
+    color: var(--hfc-ink-subtle);
+    background: var(--hfc-surface-alt);
+    border: 1px solid var(--hfc-border);
+    border-radius: 4px;
+    vertical-align: baseline;
+  }
+
+  .hfc-muted-note {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--hfc-ink-subtle);
+    margin: 0;
+  }
+
+  .hfc-case-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 0.95rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--hfc-border);
+  }
+
+  .hfc-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    padding: 0.22rem 0.5rem;
+    border-radius: 4px;
+    font-family: var(--hfc-font-sans);
+    font-size: 0.75rem;
+    color: var(--hfc-ink-subtle);
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+  }
+
+  .hfc-copy-btn:hover {
+    background: var(--hfc-surface-alt);
+    border-color: var(--hfc-border);
+    color: var(--hfc-ink);
+  }
+
+  /* Empty State */
+  .hfc-empty {
+    text-align: center;
+    padding: 2.75rem 1.25rem;
+    background: var(--hfc-surface-alt);
+    border: 1px dashed var(--hfc-border-strong);
+    border-radius: 8px;
+    margin: 1rem 0 2rem;
+  }
+
+  .hfc-empty[hidden] {
+    display: none;
+  }
+
+  .hfc-empty-title {
+    font-family: var(--hfc-font-serif);
+    font-size: 1.15rem;
+    margin: 0 0 0.4rem;
+    color: var(--hfc-ink);
+  }
+
+  .hfc-empty-text {
+    font-size: 0.88rem;
+    color: var(--hfc-ink-muted);
+    margin: 0 0 1rem;
+  }
+
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .hfc-page *,
+    .hfc-page *::before,
+    .hfc-page *::after {
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Print View */
+  @media print {
+    .hfc-toolbar,
+    .hfc-toc,
+    .hfc-copy-btn,
+    .hfc-dist-hint {
+      display: none !important;
+    }
+
+    .hfc-page {
+      max-width: 100%;
+      padding: 0;
+    }
+
+    .hfc-case {
+      break-inside: avoid;
+      box-shadow: none;
+      border-color: #bbb;
+    }
+  }
+</style>
+
+<div class="hfc-page" id="hfc-page" data-total-cases="{{ total_cases }}" data-total-papers="{{ total_papers }}">
+
+  <!-- Editorial Overview & Ledger Summary -->
+  <section class="hfc-intro" aria-label="Overview">
+
+    <p class="hfc-lead">
+      What could a referee have checked before an economic history paper appeared? I tested a literature-based fact-checking assistant on 61 papers. This index collects the {{ total_cases }} questions that remained flagged for discussion across {{ total_papers }} papers. Each entry gives the AI reviewer’s assessment, its limitations, and the sources a reader can inspect.
+    </p>
+
+    <div class="hfc-ledger">
+      <dl class="hfc-stats">
+        <div class="hfc-stat">
+          <dt class="hfc-stat-label">Retained cases</dt>
+          <dd class="hfc-stat-value">{{ total_cases }}</dd>
+        </div>
+        <div class="hfc-stat">
+          <dt class="hfc-stat-label">Papers indexed</dt>
+          <dd class="hfc-stat-value">{{ total_papers }}</dd>
+        </div>
+        <div class="hfc-stat">
+          <dt class="hfc-stat-label">Evidentiary cutoff</dt>
+          <dd class="hfc-stat-value hfc-stat-value--text">Two months before first working paper</dd>
+        </div>
+        <div class="hfc-stat">
+          <dt class="hfc-stat-label">Questions scored</dt>
+          <dd class="hfc-stat-value hfc-stat-value--text">820 of 1,023</dd>
+        </div>
+      </dl>
+
+      {% if total_cases > 0 and unique_outcomes.size > 0 %}
+        <div class="hfc-dist-wrap">
+          <div class="hfc-dist-header">
+            <span class="hfc-dist-title">Outcome distribution</span>
+            <span class="hfc-dist-hint">Select a segment or pill below to filter</span>
+          </div>
+
+          <div class="hfc-dist-bar" role="group" aria-label="Case outcome distribution">
+            {% for u in unique_outcomes %}
+              {% assign u_count = 0 %}
+              {% for o in all_outcomes %}
+                {% if o == u %}{% assign u_count = u_count | plus: 1 %}{% endif %}
+              {% endfor %}
+              {% assign u_norm = u | downcase | strip %}
+              {% if u_norm contains 'unresolved' or u_norm contains 'inconclusive' or u_norm contains 'indeterminate' or u_norm contains 'insufficient' or u_norm contains 'unclear' or u_norm contains 'open' %}
+                {% assign u_tone = 'unresolved' %}
+              {% elsif u_norm contains 'unsupported' or u_norm contains 'not supported' or u_norm contains 'refuted' or u_norm contains 'contradict' or u_norm contains 'incorrect' or u_norm contains 'false' or u_norm contains 'disproven' %}
+                {% assign u_tone = 'unsupported' %}
+              {% elsif u_norm contains 'narrower' or u_norm contains 'partial' or u_norm contains 'partly' or u_norm contains 'mixed' or u_norm contains 'qualified' or u_norm contains 'nuanced' or u_norm contains 'mostly' or u_norm contains 'caveat' %}
+                {% assign u_tone = 'partial' %}
+              {% elsif u_norm contains 'supported' or u_norm contains 'confirmed' or u_norm contains 'verified' or u_norm contains 'corroborat' or u_norm contains 'substantiat' or u_norm contains 'accurate' or u_norm contains 'consistent' %}
+                {% assign u_tone = 'supported' %}
+              {% else %}
+                {% assign u_tone = 'neutral' %}
+              {% endif %}
+              {% assign pct = u_count | times: 100.0 | divided_by: total_cases | round: 2 %}
+              <button
+                type="button"
+                class="hfc-dist-seg"
+                data-tone="{{ u_tone }}"
+                data-filter-outcome="{{ u | escape }}"
+                style="width: {{ pct }}%"
+                title="{{ u | escape }}: {{ u_count }} ({{ pct }}%)"
+                aria-label="Filter by {{ u | escape }}: {{ u_count }} cases ({{ pct }}%)"
+              ></button>
+            {% endfor %}
+          </div>
+
+          <ul class="hfc-dist-legend">
+            {% for u in unique_outcomes %}
+              {% assign u_count = 0 %}
+              {% for o in all_outcomes %}
+                {% if o == u %}{% assign u_count = u_count | plus: 1 %}{% endif %}
+              {% endfor %}
+              {% assign u_norm = u | downcase | strip %}
+              {% if u_norm contains 'unresolved' or u_norm contains 'inconclusive' or u_norm contains 'indeterminate' or u_norm contains 'insufficient' or u_norm contains 'unclear' or u_norm contains 'open' %}
+                {% assign u_tone = 'unresolved' %}
+              {% elsif u_norm contains 'unsupported' or u_norm contains 'not supported' or u_norm contains 'refuted' or u_norm contains 'contradict' or u_norm contains 'incorrect' or u_norm contains 'false' or u_norm contains 'disproven' %}
+                {% assign u_tone = 'unsupported' %}
+              {% elsif u_norm contains 'narrower' or u_norm contains 'partial' or u_norm contains 'partly' or u_norm contains 'mixed' or u_norm contains 'qualified' or u_norm contains 'nuanced' or u_norm contains 'mostly' or u_norm contains 'caveat' %}
+                {% assign u_tone = 'partial' %}
+              {% elsif u_norm contains 'supported' or u_norm contains 'confirmed' or u_norm contains 'verified' or u_norm contains 'corroborat' or u_norm contains 'substantiat' or u_norm contains 'accurate' or u_norm contains 'consistent' %}
+                {% assign u_tone = 'supported' %}
+              {% else %}
+                {% assign u_tone = 'neutral' %}
+              {% endif %}
+              <li>
+                <span class="hfc-dot" data-tone="{{ u_tone }}" aria-hidden="true"></span>
+                <span>{{ u | escape }}</span>
+                <strong>{{ u_count }}</strong>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- Two-Stage How the review worked -->
+  <section class="hfc-protocol" aria-labelledby="hfc-protocol-heading">
+    <h2 class="hfc-section-heading" id="hfc-protocol-heading">How the review worked</h2>
+    <div class="hfc-steps">
+      <div class="hfc-step">
+        <div class="hfc-step-kicker">
+          <span class="hfc-step-num">Stage 01</span>
+          <h3 class="hfc-step-title">Search the historical record</h3>
+        </div>
+        <p>
+          Search agents looked for evidence on both sides of each question in Web of Science or Google Scholar. The evidence cutoff was two months before the first working-paper version. Of 1,023 questions, 820 received a numerical assessment.
+        </p>
+      </div>
+      <div class="hfc-step">
+        <div class="hfc-step-kicker">
+          <span class="hfc-step-num">Stage 02</span>
+          <h3 class="hfc-step-title">Review low scores</h3>
+        </div>
+        <p>
+          A score of 1 or 2 in any completed search sent a question to a second AI reviewer with web access. Reviewers assessed 121 questions without seeing the initial scores. Later publications could provide leads or retrospective corroboration.
+        </p>
+      </div>
+    </div>
+    <p class="hfc-protocol-note">
+      Of 820 scored questions, 27 (3.3%) received a second-pass score of 1 or 2 across 21 papers. The discussion list also includes 18 mixed and 55 unresolved assessments, bringing the total to 100 (12.2%). Another 21 reviewed questions received qualified support. Only initially flagged questions received web review, so this exercise cannot measure how many problems the screen missed.
+    </p>
+  </section>
+
+  {% if papers and papers.size > 0 %}
+    <!-- Paper Jump Directory -->
+    <details class="hfc-toc">
+      <summary class="hfc-toc-summary">
+        <span class="hfc-toc-summary-left">
+          <span>Papers in this index</span>
+          <span class="hfc-toc-count">({{ total_papers }} papers &middot; {{ total_cases }} cases)</span>
+        </span>
+        <svg class="hfc-chevron hfc-toc-chevron" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false">
+          <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </summary>
+      <ol class="hfc-toc-list">
+        {% for paper in papers %}
+          {% assign p_count = paper.cases | size %}
+          <li>
+            <a class="hfc-toc-link" href="#paper-{{ forloop.index }}" data-jump-paper="paper-{{ forloop.index }}">
+              <span class="hfc-toc-num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+              <span class="hfc-toc-paper-title">{{ paper.title | escape }}</span>
+              <span class="hfc-toc-badge">{{ p_count }}</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ol>
+    </details>
+
+    <!-- Sticky Filter & Search Toolbar -->
+    <section class="hfc-toolbar" aria-label="Filter and search cases">
+      <div class="hfc-toolbar-top">
+        <div class="hfc-search-wrap">
+          <label for="hfc-search" class="hfc-sr-only">Search cases, findings, limitations, sources, or papers</label>
+          <svg class="hfc-search-icon" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10.7 10.7L14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            id="hfc-search"
+            class="hfc-search-input"
+            placeholder="Search questions, findings, sources, IDs… (press /)"
+            autocomplete="off"
+          >
+          <button type="button" id="hfc-search-clear" class="hfc-search-clear" aria-label="Clear search" hidden>&times;</button>
+        </div>
+
+        <div>
+          <label for="hfc-paper-select" class="hfc-sr-only">Filter by paper</label>
+          <select id="hfc-paper-select" class="hfc-select">
+            <option value="all">All papers ({{ total_papers }})</option>
+            {% for paper in papers %}
+              {% assign p_count = paper.cases | size %}
+              <option value="paper-{{ forloop.index }}">
+                {% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}. {{ paper.title | truncate: 58 | escape }} ({{ p_count }})
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <button type="button" id="hfc-expand-all" class="hfc-btn-subtle" aria-expanded="false">
+          Expand all
+        </button>
+      </div>
+
+      <div class="hfc-toolbar-bottom">
+        <div class="hfc-pills" role="group" aria-label="Filter by review outcome">
+          <button type="button" class="hfc-pill" data-filter-outcome="all" aria-pressed="true">
+            <span>All</span>
+            <span class="hfc-pill-count">{{ total_cases }}</span>
+          </button>
+          {% for u in unique_outcomes %}
+            {% assign u_count = 0 %}
+            {% for o in all_outcomes %}
+              {% if o == u %}{% assign u_count = u_count | plus: 1 %}{% endif %}
+            {% endfor %}
+            {% assign u_norm = u | downcase | strip %}
+            {% if u_norm contains 'unresolved' or u_norm contains 'inconclusive' or u_norm contains 'indeterminate' or u_norm contains 'insufficient' or u_norm contains 'unclear' or u_norm contains 'open' %}
+              {% assign u_tone = 'unresolved' %}
+            {% elsif u_norm contains 'unsupported' or u_norm contains 'not supported' or u_norm contains 'refuted' or u_norm contains 'contradict' or u_norm contains 'incorrect' or u_norm contains 'false' or u_norm contains 'disproven' %}
+              {% assign u_tone = 'unsupported' %}
+            {% elsif u_norm contains 'narrower' or u_norm contains 'partial' or u_norm contains 'partly' or u_norm contains 'mixed' or u_norm contains 'qualified' or u_norm contains 'nuanced' or u_norm contains 'mostly' or u_norm contains 'caveat' %}
+              {% assign u_tone = 'partial' %}
+            {% elsif u_norm contains 'supported' or u_norm contains 'confirmed' or u_norm contains 'verified' or u_norm contains 'corroborat' or u_norm contains 'substantiat' or u_norm contains 'accurate' or u_norm contains 'consistent' %}
+              {% assign u_tone = 'supported' %}
+            {% else %}
+              {% assign u_tone = 'neutral' %}
+            {% endif %}
+            <button type="button" class="hfc-pill" data-tone="{{ u_tone }}" data-filter-outcome="{{ u | escape }}" aria-pressed="false">
+              <span class="hfc-dot" data-tone="{{ u_tone }}" aria-hidden="true"></span>
+              <span>{{ u | escape }}</span>
+              <span class="hfc-pill-count">{{ u_count }}</span>
+            </button>
+          {% endfor %}
+        </div>
+
+        <div class="hfc-status-row">
+          <span id="hfc-status" aria-live="polite">Showing {{ total_cases }} of {{ total_cases }} cases</span>
+          <button type="button" id="hfc-reset-inline" class="hfc-reset-link" hidden>Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Case Index Grouped by Paper -->
+    <div id="hfc-cases-root">
+      <h2 class="hfc-sr-only">Case Index by Paper</h2>
+
+      {% for paper in papers %}
+        {% assign paper_idx = forloop.index %}
+        {% assign paper_id = "paper-" | append: paper_idx %}
+        {% assign p_count = paper.cases | size %}
+        {% assign doi_raw = paper.doi | default: "" | strip %}
+        {% assign doi_clean = "" %}
+        {% assign doi_href = "" %}
+        {% if doi_raw != "" %}
+          {% assign doi_clean = doi_raw | remove: "https://doi.org/" | remove: "http://doi.org/" | remove: "https://dx.doi.org/" | remove: "http://dx.doi.org/" | remove: "doi:" | strip %}
+          {% if doi_raw contains "://" %}
+            {% assign doi_href = doi_raw %}
+          {% else %}
+            {% assign doi_href = "https://doi.org/" | append: doi_clean %}
+          {% endif %}
+        {% endif %}
+
+        <section
+          class="hfc-paper"
+          id="{{ paper_id }}"
+          data-paper-id="{{ paper_id }}"
+          data-paper-total="{{ p_count }}"
+          aria-labelledby="{{ paper_id }}-title"
+        >
+          <header class="hfc-paper-header">
+            <div class="hfc-paper-heading-wrap">
+
+              <h3 class="hfc-paper-title" id="{{ paper_id }}-title">{{ paper.title | escape }}</h3>
+            </div>
+            <div class="hfc-paper-meta">
+              {% if doi_href != "" %}
+                <a class="hfc-doi-link" href="{{ doi_href | escape }}" target="_blank" rel="noopener noreferrer" title="Open DOI {{ doi_clean | escape }}">
+                  <span>DOI: {{ doi_clean | escape }}</span>
+                  <svg class="hfc-ext-icon" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false">
+                    <path d="M3.5 2.5h6v6M9.5 2.5L2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              {% endif %}
+              <span class="hfc-paper-count" data-paper-count-label>
+                {{ p_count }} {% if p_count == 1 %}case{% else %}cases{% endif %}
+              </span>
+            </div>
+          </header>
+
+          {% if paper.cases and paper.cases.size > 0 %}
+            <div class="hfc-case-list">
+              {% for item in paper.cases %}
+                {% assign case_id_str = item.id | append: "" | strip %}
+                {% if case_id_str == "" %}
+                  {% assign case_id_str = paper_idx | append: "-" | append: forloop.index %}
+                {% endif %}
+                {% assign case_slug = case_id_str | slugify %}
+
+                {% assign outcome_label = item.outcome | default: "Unresolved" | strip %}
+                {% if outcome_label == "" %}
+                  {% assign outcome_label = "Unresolved" %}
+                {% endif %}
+                {% assign o_norm = outcome_label | downcase | strip %}
+                {% if o_norm contains 'unresolved' or o_norm contains 'inconclusive' or o_norm contains 'indeterminate' or o_norm contains 'insufficient' or o_norm contains 'unclear' or o_norm contains 'open' %}
+                  {% assign o_tone = 'unresolved' %}
+                {% elsif o_norm contains 'unsupported' or o_norm contains 'not supported' or o_norm contains 'refuted' or o_norm contains 'contradict' or o_norm contains 'incorrect' or o_norm contains 'false' or o_norm contains 'disproven' %}
+                  {% assign o_tone = 'unsupported' %}
+                {% elsif o_norm contains 'narrower' or o_norm contains 'partial' or o_norm contains 'partly' or o_norm contains 'mixed' or o_norm contains 'qualified' or o_norm contains 'nuanced' or o_norm contains 'mostly' or o_norm contains 'caveat' %}
+                  {% assign o_tone = 'partial' %}
+                {% elsif o_norm contains 'supported' or o_norm contains 'confirmed' or o_norm contains 'verified' or o_norm contains 'corroborat' or o_norm contains 'substantiat' or o_norm contains 'accurate' or o_norm contains 'consistent' %}
+                  {% assign o_tone = 'supported' %}
+                {% else %}
+                  {% assign o_tone = 'neutral' %}
+                {% endif %}
+
+                {% assign finding_text = item.finding | default: "" | strip %}
+                {% assign limitation_text = item.limitation | default: "" | strip %}
+
+                <details
+                  class="hfc-case"
+                  id="case-{{ case_slug }}"
+                  data-case-id="{{ case_id_str | escape }}"
+                  data-paper-id="{{ paper_id }}"
+                  data-outcome="{{ outcome_label | escape }}"
+                  data-tone="{{ o_tone }}"
+                >
+                  <summary class="hfc-case-summary">
+                    <span class="hfc-case-id">{{ case_id_str | escape }}</span>
+                    <span class="hfc-case-question">{{ item.question | escape }}</span>
+                    <span class="hfc-case-outcome-wrap">
+                      <span class="hfc-badge" data-tone="{{ o_tone }}">
+                        <span class="hfc-dot" data-tone="{{ o_tone }}" aria-hidden="true"></span>
+                        <span>{{ outcome_label | escape }}</span>
+                      </span>
+                    </span>
+                    <svg class="hfc-chevron" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false">
+                      <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </summary>
+
+                  <div class="hfc-case-body">
+                    <div class="hfc-case-grid">
+                      <div>
+                        <h4 class="hfc-field-label">What the paper says</h4>
+                        <p>{{ item.paper_attribution | escape }}</p>
+                        <h4 class="hfc-field-label">Reviewer finding</h4>
+                        {% if finding_text != "" %}
+                          <div class="hfc-prose">{{ finding_text | escape }}</div>
+                        {% else %}
+                          <p class="hfc-muted-note">No finding narrative recorded.</p>
+                        {% endif %}
+                      </div>
+
+                      {% if limitation_text != "" %}
+                        <div class="hfc-limitation-box">
+                          <h4 class="hfc-field-label">Limitations</h4>
+                          <div class="hfc-prose">{{ limitation_text | escape }}</div>
+                        </div>
+                      {% endif %}
+
+                      <div>
+                        <h4 class="hfc-field-label">Sources</h4>
+                        {% if item.sources and item.sources.size > 0 %}
+                          <ol class="hfc-sources">
+                            {% for src in item.sources %}
+                              {% assign src_title = src.title | default: "" | strip %}
+                              {% assign src_url = src.url | default: "" | strip %}
+                              {% assign src_locator = src.locator | default: "" | strip %}
+                              <li class="hfc-source-item">
+                                {% if src_url != "" %}
+                                  <a class="hfc-source-link" href="{{ src_url | escape }}" target="_blank" rel="noopener noreferrer">
+                                    <span>{{ src_title | default: src_url | escape }}</span><svg class="hfc-ext-icon" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M3.5 2.5h6v6M9.5 2.5L2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                  </a>
+                                {% else %}
+                                  <span class="hfc-source-text">{{ src_title | escape }}</span>
+                                {% endif %}
+                                {% if src_locator != "" %}
+                                  <span class="hfc-locator">{{ src.role | escape }} · {{ src_locator | escape }}</span>
+                                {% endif %}
+                              </li>
+                            {% endfor %}
+                          </ol>
+                        {% else %}
+                          <p class="hfc-muted-note">No linked sources recorded for this case.</p>
+                        {% endif %}
+                      </div>
+                    </div>
+
+                    <div class="hfc-case-footer">
+                      <button type="button" class="hfc-copy-btn" data-copy-target="case-{{ case_slug }}">
+                        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false">
+                          <path d="M6.5 9.5l3-3M5.3 7.2L3.9 8.6a2.4 2.4 0 003.4 3.4l1.4-1.4M10.7 8.8l1.4-1.4a2.4 2.4 0 00-3.4-3.4L7.3 5.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span data-copy-label>Copy link to case</span>
+                      </button>
+                    </div>
+                  </div>
+                </details>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </section>
+      {% endfor %}
+    </div>
+
+    <!-- Empty Filter State -->
+    <div class="hfc-empty" id="hfc-empty" hidden>
+      <p class="hfc-empty-title">No matching cases</p>
+      <p class="hfc-empty-text">Try broadening your search terms or clearing the active outcome and paper filters.</p>
+      <button type="button" id="hfc-reset-empty" class="hfc-btn-subtle">Reset all filters</button>
+    </div>
+  {% else %}
+    <div class="hfc-empty">
+      <p class="hfc-empty-title">No historical cases loaded</p>
+      <p class="hfc-empty-text">Add entries to <code>_data/historical_cases.yml</code> to populate this verification index.</p>
+    </div>
+  {% endif %}
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var root = document.getElementById('hfc-page');
+  if (!root) return;
+
+  var searchInput = document.getElementById('hfc-search');
+  var searchClear = document.getElementById('hfc-search-clear');
+  var paperSelect = document.getElementById('hfc-paper-select');
+  var expandBtn = document.getElementById('hfc-expand-all');
+  var statusEl = document.getElementById('hfc-status');
+  var resetInline = document.getElementById('hfc-reset-inline');
+  var resetEmpty = document.getElementById('hfc-reset-empty');
+  var emptyEl = document.getElementById('hfc-empty');
+  var casesRoot = document.getElementById('hfc-cases-root');
+
+  var papers = Array.prototype.slice.call(root.querySelectorAll('.hfc-paper'));
+  var cases = Array.prototype.slice.call(root.querySelectorAll('.hfc-case'));
+  var outcomePills = Array.prototype.slice.call(root.querySelectorAll('.hfc-pill[data-filter-outcome]'));
+  var distSegments = Array.prototype.slice.call(root.querySelectorAll('.hfc-dist-seg[data-filter-outcome]'));
+  var tocLinks = Array.prototype.slice.call(root.querySelectorAll('.hfc-toc-link[data-jump-paper]'));
+
+  if (!cases.length) return;
+
+  // Precompute normalized search text once per case (including parent paper header)
+  var paperHeaderText = {};
+  papers.forEach(function (paperEl) {
+    var header = paperEl.querySelector('.hfc-paper-header');
+    paperHeaderText[paperEl.dataset.paperId] = header ? header.textContent.toLowerCase().replace(/\s+/g, ' ').trim() : '';
+  });
+
+  var caseRecords = cases.map(function (el) {
+    var pId = el.dataset.paperId || '';
+    var text = (el.textContent + ' ' + (paperHeaderText[pId] || '')).toLowerCase().replace(/\s+/g, ' ').trim();
+    return {
+      el: el,
+      paperId: pId,
+      outcome: el.dataset.outcome || '',
+      searchText: text
+    };
+  });
+
+  var state = {
+    query: '',
+    outcome: 'all',
+    paperId: 'all'
+  };
+
+  function syncExpandButton() {
+    if (!expandBtn) return;
+    var visible = caseRecords.filter(function (r) { return !r.el.hidden; });
+    var allOpen = visible.length > 0 && visible.every(function (r) { return r.el.open; });
+    expandBtn.textContent = allOpen ? 'Collapse all' : 'Expand all';
+    expandBtn.setAttribute('aria-expanded', allOpen ? 'true' : 'false');
+    expandBtn.disabled = visible.length === 0;
+  }
+
+  function applyFilters() {
+    var tokens = state.query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    var visibleTotal = 0;
+    var visibleByPaper = {};
+
+    caseRecords.forEach(function (rec) {
+      var matchPaper = state.paperId === 'all' || rec.paperId === state.paperId;
+      var matchOutcome = state.outcome === 'all' || rec.outcome === state.outcome;
+      var matchQuery = tokens.length === 0 || tokens.every(function (tok) {
+        return rec.searchText.indexOf(tok) !== -1;
+      });
+
+      var isVisible = matchPaper && matchOutcome && matchQuery;
+      rec.el.hidden = !isVisible;
+
+      if (isVisible) {
+        visibleTotal += 1;
+        visibleByPaper[rec.paperId] = (visibleByPaper[rec.paperId] || 0) + 1;
+      }
+    });
+
+    var visiblePapers = 0;
+    papers.forEach(function (paperEl) {
+      var pId = paperEl.dataset.paperId;
+      var totalInPaper = parseInt(paperEl.dataset.paperTotal || '0', 10);
+      var shownInPaper = visibleByPaper[pId] || 0;
+      paperEl.hidden = shownInPaper === 0;
+      if (shownInPaper > 0) visiblePapers += 1;
+
+      var labelEl = paperEl.querySelector('[data-paper-count-label]');
+      if (labelEl) {
+        if (shownInPaper === totalInPaper) {
+          labelEl.textContent = totalInPaper + (totalInPaper === 1 ? ' case' : ' cases');
+        } else {
+          labelEl.textContent = shownInPaper + ' of ' + totalInPaper + (totalInPaper === 1 ? ' case' : ' cases');
+        }
+      }
+    });
+
+    var hasActiveFilters = state.query.trim() !== '' || state.outcome !== 'all' || state.paperId !== 'all';
+
+    if (searchClear) {
+      searchClear.hidden = state.query.length === 0;
+    }
+
+    if (resetInline) {
+      resetInline.hidden = !hasActiveFilters;
+    }
+
+    if (emptyEl) {
+      emptyEl.hidden = visibleTotal > 0;
+    }
+
+    if (statusEl) {
+      if (hasActiveFilters) {
+        statusEl.textContent =
+          'Showing ' + visibleTotal + ' of ' + caseRecords.length +
+          ' cases across ' + visiblePapers + (visiblePapers === 1 ? ' paper' : ' papers');
+      } else {
+        statusEl.textContent = 'Showing ' + caseRecords.length + ' of ' + caseRecords.length + ' cases';
+      }
+    }
+
+    outcomePills.forEach(function (pill) {
+      var active = pill.dataset.filterOutcome === state.outcome;
+      pill.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    distSegments.forEach(function (seg) {
+      var isDimmed = state.outcome !== 'all' && seg.dataset.filterOutcome !== state.outcome;
+      seg.style.opacity = isDimmed ? '0.32' : '1';
+    });
+
+    syncExpandButton();
+  }
+
+  function resetFilters() {
+    state.query = '';
+    state.outcome = 'all';
+    state.paperId = 'all';
+    if (searchInput) searchInput.value = '';
+    if (paperSelect) paperSelect.value = 'all';
+    applyFilters();
+  }
+
+  // Search input
+  if (searchInput) {
+    searchInput.addEventListener('input', function () {
+      state.query = searchInput.value;
+      applyFilters();
+    });
+
+    searchInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && searchInput.value) {
+        searchInput.value = '';
+        state.query = '';
+        applyFilters();
+      }
+    });
+  }
+
+  if (searchClear) {
+    searchClear.addEventListener('click', function () {
+      if (searchInput) {
+        searchInput.value = '';
+        searchInput.focus();
+      }
+      state.query = '';
+      applyFilters();
+    });
+  }
+
+  // Press "/" to jump to search
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+    var tag = document.activeElement ? document.activeElement.tagName : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (document.activeElement && document.activeElement.isContentEditable)) {
+      return;
+    }
+    if (searchInput) {
+      e.preventDefault();
+      searchInput.focus();
+      searchInput.select();
+    }
+  });
+
+  // Paper filter select
+  if (paperSelect) {
+    paperSelect.addEventListener('change', function () {
+      state.paperId = paperSelect.value;
+      applyFilters();
+    });
+  }
+
+  // Outcome pills
+  outcomePills.forEach(function (pill) {
+    pill.addEventListener('click', function () {
+      var next = pill.dataset.filterOutcome || 'all';
+      state.outcome = (state.outcome === next && next !== 'all') ? 'all' : next;
+      applyFilters();
+    });
+  });
+
+  // Distribution bar segments toggle the matching outcome filter
+  distSegments.forEach(function (seg) {
+    seg.addEventListener('click', function () {
+      var next = seg.dataset.filterOutcome || 'all';
+      state.outcome = state.outcome === next ? 'all' : next;
+      applyFilters();
+    });
+  });
+
+  // Expand / collapse all visible cases
+  if (expandBtn) {
+    expandBtn.addEventListener('click', function () {
+      var visible = caseRecords.filter(function (r) { return !r.el.hidden; });
+      var shouldOpen = !visible.every(function (r) { return r.el.open; });
+      visible.forEach(function (r) { r.el.open = shouldOpen; });
+      syncExpandButton();
+    });
+  }
+
+  // Keep Expand/Collapse button in sync when individual <details> toggle
+  if (casesRoot) {
+    casesRoot.addEventListener('toggle', function (e) {
+      if (e.target && e.target.classList && e.target.classList.contains('hfc-case')) {
+        syncExpandButton();
+      }
+    }, true);
+  }
+
+  if (resetInline) resetInline.addEventListener('click', resetFilters);
+  if (resetEmpty) resetEmpty.addEventListener('click', resetFilters);
+
+  // Ensure paper directory links reveal the target paper if hidden by filters
+  tocLinks.forEach(function (link) {
+    link.addEventListener('click', function () {
+      var targetPaper = document.getElementById(link.dataset.jumpPaper);
+      if (targetPaper && targetPaper.hidden) {
+        resetFilters();
+      }
+    });
+  });
+
+  // Copy direct permalink to a case
+  root.addEventListener('click', function (e) {
+    var btn = e.target.closest('.hfc-copy-btn');
+    if (!btn) return;
+    var targetId = btn.dataset.copyTarget;
+    if (!targetId) return;
+
+    var url = window.location.origin + window.location.pathname + window.location.search + '#' + targetId;
+    var label = btn.querySelector('[data-copy-label]');
+
+    function showCopied() {
+      if (!label) return;
+      var prev = label.textContent;
+      label.textContent = 'Link copied';
+      window.setTimeout(function () {
+        label.textContent = prev;
+      }, 1800);
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(showCopied).catch(function () {
+        window.location.hash = targetId;
+        showCopied();
+      });
+    } else {
+      window.location.hash = targetId;
+      showCopied();
+    }
+  });
+
+  // Deep-link handling: auto-open & highlight #case-... anchors
+  function openHashTarget() {
+    var rawHash = window.location.hash;
+    if (!rawHash || rawHash.length < 2) return;
+    var id;
+    try {
+      id = decodeURIComponent(rawHash.slice(1));
+    } catch (err) {
+      id = rawHash.slice(1);
+    }
+    var target = document.getElementById(id);
+    if (!target || !target.classList.contains('hfc-case')) return;
+
+    if (target.hidden) {
+      resetFilters();
+    }
+    target.open = true;
+    syncExpandButton();
+
+    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
+    target.classList.add('is-targeted');
+    window.setTimeout(function () {
+      target.classList.remove('is-targeted');
+    }, 2400);
+  }
+
+  window.addEventListener('hashchange', openHashTarget);
+  openHashTarget();
+
+  // Auto-expand visible cases when printing, then restore state
+  var prePrintOpenStates = null;
+  window.addEventListener('beforeprint', function () {
+    prePrintOpenStates = cases.map(function (el) { return el.open; });
+    cases.forEach(function (el) {
+      if (!el.hidden) el.open = true;
+    });
+  });
+
+  window.addEventListener('afterprint', function () {
+    if (!prePrintOpenStates) return;
+    cases.forEach(function (el, idx) {
+      el.open = prePrintOpenStates[idx];
+    });
+    prePrintOpenStates = null;
+    syncExpandButton();
+  });
+})();
+</script>
