@@ -1,67 +1,5 @@
 [
   {
-    "title": "A direct test of the theory of comparative advantage: The case of Japan",
-    "doi": "10.1086/379944",
-    "cases": [
-      {
-        "id": "WOS_000188953900002-C008",
-        "question": "Were virtually all Japanese output markets reasonably competitive by the early 1840s and still so in 1851–53, such that their prices could represent relative opportunity costs?",
-        "outcome": "Mixed evidence",
-        "finding": "Rice-price correlations support substantial regional integration. Okazaki also found that the 1841 abolition of merchant guilds disrupted distribution and weakened price arbitrage. The shogunate restored the guilds in 1851 with fewer privileges and looser entry rules.",
-        "limitation": "Price integration and freer entry support the proxy for some goods. The evidence does not establish competitive pricing across virtually all output markets in both periods.",
-        "sources": [
-          {
-            "title": "The Role of the Merchant Coalition in Premodern Japanese Economic Development",
-            "url": "https://www.cirje.e.u-tokyo.ac.jp/research/dp/2001/2001cf116.pdf",
-            "locator": "Section 4, note 7, and Table 1",
-            "role": "Historical evidence"
-          },
-          {
-            "title": "The Tokugawa Bakufu and the Merchant Class",
-            "url": "https://quod.lib.umich.edu/cgi/p/pod/dod-idx/patterns-of-stability-and-change-in-rural-japanese-politics.pdf?c=cjs%3Bidno%3Dbby6899.0001.001%3Bformat%3Dpdf#page=37",
-            "locator": "PDF page 37, abolition and reinstatement of the guilds",
-            "role": "Historical evidence"
-          },
-          {
-            "title": "A Direct Test of the Theory of Comparative Advantage: The Case of Japan",
-            "url": "https://bpb-us-e1.wpmucdn.com/sites.dartmouth.edu/dist/b/2093/files/2019/08/A-Direct-Test-of-the-Theory-of-Comparative-Advantage.pdf",
-            "locator": "pp. 50 and 56",
-            "role": "Paper under review"
-          }
-        ],
-        "paper_attribution": "Bernhofen and Brown, pp. 50 and 56, say virtually all output markets had become competitive by the early 1840s and use 1851–53 prices as proxies for relative opportunity costs."
-      },
-      {
-        "id": "WOS_000188953900002-C013",
-        "question": "Did Japanese merchandise exports receive any government subsidies in 1868–75, within the first two decades after the trade opening?",
-        "outcome": "Mixed evidence",
-        "finding": "The finance minister’s accounts record taxes on raw silk and silkworm eggs and more than ¥200,000 spent in one fiscal term to build the Tomioka silk mill. In 1875 the government also subsidized Mitsubishi’s Shanghai shipping service. Export industries received government support through production and transport.",
-        "limitation": "The payments establish support for production and shipping. I did not verify a bounty or other payment to an exporter conditional on shipping merchandise abroad.",
-        "sources": [
-          {
-            "title": "Report of the Minister of Finance on Revenue and Expenditure for the First Eight Fiscal Periods",
-            "url": "https://www.digital.archives.go.jp/acv/contents/pub/pdf/S46B0800590000/0032.pdf",
-            "locator": "Actual accounts for the fifth fiscal term, Tomioka construction expenditure and silk-tax entries",
-            "role": "Historical evidence"
-          },
-          {
-            "title": "The Early History of the Zaibatsu",
-            "url": "https://www.ide.go.jp/library/English/Publish/Periodicals/De/pdf/66_04_06.pdf#page=8",
-            "locator": "p. 542, Mitsubishi’s Shanghai line",
-            "role": "Historical evidence"
-          },
-          {
-            "title": "A Direct Test of the Theory of Comparative Advantage: The Case of Japan",
-            "url": "https://bpb-us-e1.wpmucdn.com/sites.dartmouth.edu/dist/b/2093/files/2019/08/A-Direct-Test-of-the-Theory-of-Comparative-Advantage.pdf",
-            "locator": "pp. 56–57, assumption 3",
-            "role": "Paper under review"
-          }
-        ],
-        "paper_attribution": "Bernhofen and Brown, pp. 56–57, assume exports received no subsidies and say fiscal constraints precluded them. That broader explanation overlooks documented government spending on export-related activities."
-      }
-    ]
-  },
-  {
     "title": "An annual index of U. S. industrial production, 1790-1915",
     "doi": "10.1162/0033553042476143",
     "cases": [
@@ -124,46 +62,6 @@
     ]
   },
   {
-    "title": "Betting on Secession: Quantifying Political Events Surrounding Slavery and the Civil War",
-    "doi": "10.1257/aer.20131483",
-    "cases": [
-      {
-        "id": "WOS_000367178600001-C048",
-        "question": "Did Southern secession advocates in 1860–61 proceed in part because they considered uncompensated emancipation unlikely?",
-        "outcome": "Mixed evidence",
-        "finding": "Secession advocate Thomas R. R. Cobb expected a united South could separate peacefully, which supports an inference that he saw little immediate risk of wartime emancipation. Mississippi’s convention portrayed abolition as an imminent danger if the state stayed. Crittenden’s proposal contemplated compensated abolition in Washington, D.C., under specific conditions.",
-        "limitation": "The records distinguish fears about staying in the Union from expectations after leaving. Cobb’s letter addresses war directly and leaves his expectations about compensation unstated.",
-        "sources": [
-          {
-            "title": "Thomas R. R. Cobb to Marion Lumpkin Cobb",
-            "url": "https://georgia-history.files.svdcdn.com/staging/pdfs/Unit-5/Document-Based-Question.pdf",
-            "locator": "Document D, letter excerpt",
-            "role": "Historical evidence"
-          },
-          {
-            "title": "Mississippi Declaration of the Immediate Causes of Secession",
-            "url": "https://www.mshistorynow.mdah.ms.gov/sites/default/files/2021-08/secession-causes.pdf",
-            "locator": "Opening paragraphs of the declaration",
-            "role": "Historical evidence"
-          },
-          {
-            "title": "Amendments Proposed by Senator John J. Crittenden",
-            "url": "https://www.battlefields.org/learn/primary-sources/amendments-proposed-congress-senator-john-j-crittenden-december-18-1860",
-            "locator": "Article III",
-            "role": "Historical evidence"
-          },
-          {
-            "title": "Betting on Secession",
-            "url": "https://pubs.aeaweb.org/doi/pdf/10.1257/aer.20131483",
-            "locator": "pp. 1–3, 19–21",
-            "role": "Paper under review"
-          }
-        ],
-        "paper_attribution": "Calomiris and Pritchett explicitly infer that low expectations of invasion and uncompensated emancipation helped make secession acceptable. Their main evidence is the pattern of New Orleans sale prices for enslaved people."
-      }
-    ]
-  },
-  {
     "title": "CLANS, GUILDS, AND MARKETS: APPRENTICESHIP INSTITUTIONS AND GROWTH IN THE PREINDUSTRIAL ECONOMY",
     "doi": "10.1093/qje/qjx026",
     "cases": [
@@ -194,28 +92,6 @@
           }
         ],
         "paper_attribution": "De la Croix, Doepke and Mokyr assume in their baseline model that apprentices learn a master’s efficiency by working with him. They also discuss allowing informative but imperfect signals before placement."
-      },
-      {
-        "id": "WOS_000423802600001-C012",
-        "question": "Did Western Europe gradually pull ahead of other world regions in population growth in the centuries before the Industrial Revolution?",
-        "outcome": "Mixed evidence",
-        "finding": "Maddison estimates that Western Europe grew 0.16% annually in 1000–1500, ahead of the world’s 0.10%. In 1500–1820, Western Europe grew 0.26%, close to the world’s 0.27% and below Eastern Europe’s 0.31% and China’s 0.47%. Western Europe gained world population share over the wider span, with its share slipping after 1700.",
-        "limitation": "Historical population totals are reconstructed estimates. The conclusion changes with the comparison region and period, and the 1820 endpoint overlaps early industrialization.",
-        "sources": [
-          {
-            "title": "Angus Maddison, The World Economy: A Millennial Perspective",
-            "url": "https://docenti-deps.unisi.it/sergiocesaratto/wp-content/uploads/sites/26/2020/09/Maddison.pdf",
-            "locator": "pp. 241–243, Tables B-10–B-12",
-            "role": "Historical evidence"
-          },
-          {
-            "title": "Clans, Guilds, and Markets",
-            "url": "https://faculty.wcas.northwestern.edu/mdo738/research/delaCroix_Doepke_Mokyr_QJE_2018.pdf#page=1",
-            "locator": "p. 1, opening of the abstract and introduction",
-            "role": "Paper under review"
-          }
-        ],
-        "paper_attribution": "The opening sentence of de la Croix, Doepke and Mokyr explicitly includes population growth among the respects in which Western Europe gradually pulled ahead."
       }
     ]
   },
@@ -476,46 +352,6 @@
           }
         ],
         "paper_attribution": "Becker and colleagues explicitly assert equal prewar access. They also report similar Roman Catholic literacy in urban areas and along the Kresy border, with lower literacy among rural Kresy Catholics. Literacy and school access measure different things."
-      }
-    ]
-  },
-  {
-    "title": "Foreign Debt, Capital Controls, and Secondary Markets: Theory and Evidence from Nazi Germany",
-    "doi": "10.1086/728112",
-    "cases": [
-      {
-        "id": "WOS_001216318300001-C016",
-        "question": "Did Germany’s May 1933 Law on Payments Abroad, implemented in July, require foreign debts outside the 1931 Standstill Agreements to be paid through the Konversionskasse and reduce nominal service to 75% of the June 1933 level?",
-        "outcome": "Mixed evidence",
-        "finding": "The cabinet approved the bill on 8 June 1933. The law was dated 9 June and took effect on 1 July. It routed covered payments through the Konversionskasse, with exemptions for Standstill debts and certain other obligations. The 75% figure describes the effective value of a transfer arrangement consisting of half in foreign currency and half in scrip redeemable at half face value.",
-        "limitation": "The 75% calculation describes the terms of the cash-and-scrip arrangement. Actual transfers could vary with exemptions and creditor-specific agreements.",
-        "sources": [
-          {
-            "title": "Akten der Reichskanzlei: Kabinettssitzung vom 8. Juni 1933",
-            "url": "https://aktenreichskanzlei.bundesarchiv.de/resources/pdf/arh01d156.pdf",
-            "locator": "Document 156, agenda item 1 and note 13",
-            "role": "Historical evidence"
-          },
-          {
-            "title": "Bergedorfer Zeitung: Law on Payments Abroad",
-            "url": "https://img.sub.uni-hamburg.de/kitodo/PPN1012344304_19330609/PDF/PPN1012344304_19330609.pdf#page=3",
-            "locator": "Issue 133, p. 3, reproduction of the payment, exemption, and commencement provisions",
-            "role": "Historical evidence"
-          },
-          {
-            "title": "The German Buybacks, 1932–1939: A Cure for Overhang?",
-            "url": "https://ies.princeton.edu/pdf/S75.pdf#page=18",
-            "locator": "p. 10, The Course of Default",
-            "role": "Historical evidence"
-          },
-          {
-            "title": "Foreign Debt, Capital Controls, and Secondary Markets: Theory and Evidence from Nazi Germany",
-            "url": "https://eprints.whiterose.ac.uk/id/eprint/200113/1/Resubmission2_draft.pdf",
-            "locator": "p. 11, first transfer moratorium",
-            "role": "Paper under review"
-          }
-        ],
-        "paper_attribution": "Papadia and Schioppa’s accepted manuscript dates approval to May and says debt service fell to 75% of its June level. The question adds the word ‘nominal,’ which conflates the debtor’s contractual payment with the value creditors could receive."
       }
     ]
   },
@@ -850,34 +686,6 @@
           }
         ],
         "paper_attribution": "Chyn, Haggag, and Stuart say Black men did not vote or hold office in the South before the Bureau. Their electoral comparison uses former Confederate states and an 1860 presidential baseline, which is narrower than that historical wording."
-      }
-    ]
-  },
-  {
-    "title": "International Trade and Institutional Change: Medieval Venice's Response to Globalization",
-    "doi": "10.1093/qje/qju006",
-    "cases": [
-      {
-        "id": "WOS_000336146600006-C072",
-        "question": "Did post-Serrata galley monopolization materially increase inequality at the top of Venetian society and disproportionately strengthen pre-1297 leading families?",
-        "outcome": "Mixed evidence",
-        "finding": "Venetian share registers show that 15 houses held 60% of galley shares in 1495–1529, with the Contarini far in front. The records also show exceptions to simple persistence. The Garzoni ranked second in the share table through a small group of investors, while some politically prominent houses reduced or left galley management.",
-        "limitation": "Galley shares measure control of one lucrative activity. The inspected evidence does not establish a before-and-after distribution of elite wealth or isolate how much inequality the galley system caused.",
-        "sources": [
-          {
-            "title": "Claire Judde de Larivière, Naviguer, commercer, gouverner",
-            "url": "https://ru.scribd.com/doc/300657132/Claire-Judde-de-Lariviere-Naviguer-Commercer-Gouverner-Economie-Maritime-Et-Pouvoirs-a-Venise-XVe-XVIe-Siecles-Medieval-Mediterranean-2008",
-            "locator": "pp. 146–150, Tables 10–11 drawing on Archivio di Stato di Venezia, Avogaria di Comun, register 179",
-            "role": "Historical evidence"
-          },
-          {
-            "title": "International Trade and Institutional Change",
-            "url": "https://diegopuga.org/papers/Puga_Trefler_QJE_2014.pdf",
-            "locator": "pp. 796–801, Figures VI–VIII and discussion of the 1379 estimo",
-            "role": "Paper under review"
-          }
-        ],
-        "paper_attribution": "Puga and Trefler link pre-1297 Council rank to later marriage-network centrality and galley shares. They interpret the links as evidence of persistence and increasing inequality within the elite."
       }
     ]
   },
@@ -1368,68 +1176,6 @@
     ]
   },
   {
-    "title": "Persecution Perpetuated: The Medieval Origins of Anti-Semitic Violence in Nazi Germany",
-    "doi": "10.1093/qje/qjs019",
-    "cases": [
-      {
-        "id": "WOS_000307835000007-C006",
-        "question": "Among German towns with Jews actually living there in 1348–50, is weaker preexisting local anti-Jewish sentiment the most likely explanation for non-occurrence of a pogrom, as compared with towns where attacks occurred?",
-        "outcome": "Mixed evidence",
-        "finding": "Local hostility mattered in some cases, but authorities could change the outcome. Regensburg’s council actively protected its Jewish residents with the duke’s acquiescence. Cohn’s review of the town records also finds that attacks carried out against the will of ruling elites were exceptional.",
-        "limitation": "The surviving records do not rank underlying sentiment against elite protection, political incentives, and local contingencies across towns with Jewish residents in 1348–50.",
-        "sources": [
-          {
-            "title": "Fürstenschutz als Grundlage jüdischer Existenz im Mittelalter",
-            "url": "https://journals.ub.uni-heidelberg.de/index.php/vuf/article/view/17481/11289#page=21",
-            "locator": "p. 95 and note 76, Regensburg in 1349",
-            "role": "Historical evidence"
-          },
-          {
-            "title": "The Black Death and the Burning of Jews",
-            "url": "https://www.academia.edu/125283881/The_Black_Death_and_the_Burning_of_Jews",
-            "locator": "Discussion of elite and popular involvement, including the Germania Judaica survey and Halle exception",
-            "role": "Historical evidence"
-          },
-          {
-            "title": "Persecution Perpetuated: The Medieval Origins of Anti-Semitic Violence in Nazi Germany",
-            "url": "https://www.ralfmeisenzahl.com/uploads/7/6/8/1/76818505/voigtlaender_and_voth.pdf",
-            "locator": "pp. 1347–48 and Table IX, p. 1377",
-            "role": "Paper under review"
-          }
-        ],
-        "paper_attribution": "Voigtländer and Voth, pp. 1347–48, infer weaker hostility where Jews lived without a recorded pogrom. Table IX separately reports a modest difference in recorded attacks before 1347."
-      },
-      {
-        "id": "WOS_000307835000007-C027",
-        "question": "Did many German towns that lost Jewish communities during the Black Death pogroms remain without an established Jewish community for several centuries?",
-        "outcome": "Mixed evidence",
-        "finding": "Settlement records show substantial and lasting disruption alongside extensive early rebuilding. In Alsace, only about half as many settlement sites are recorded for 1351–1400 as before the pogroms. Speyer, Worms, and Mainz saw Jewish resettlement in the 1350s. A separate wave of expulsions from around 1400 created further long absences.",
-        "limitation": "The settlement surveys establish losses and recoveries at regional scale. They do not give a verified count of attacked German towns whose first re-established community came several centuries later.",
-        "sources": [
-          {
-            "title": "Zur Siedlungs- und Migrationsgeschichte der Juden in den deutschen Altsiedellanden während des Mittelalters",
-            "url": "https://www.igl.uni-mainz.de/fileadmin/user_upload/files/publikationen/MV_Juden.pdf#page=25",
-            "locator": "Alsace and Middle Rhine settlement comparisons after 1348–49",
-            "role": "Historical evidence"
-          },
-          {
-            "title": "The Formation of a Diaspora: The Settlement of Jews in the Medieval German Reich",
-            "url": "https://cojs.org/m-_toch-_-the-formation_of_a_diaspora-_the_settlement_of_jews_in_the_medieval_german_reich-_aschkenaz_7_-1997-_55-78/",
-            "locator": "Discussion of maps 5–8, rebuilding and later expulsions",
-            "role": "Historical evidence"
-          },
-          {
-            "title": "Persecution Perpetuated: The Medieval Origins of Anti-Semitic Violence in Nazi Germany",
-            "url": "https://www.ralfmeisenzahl.com/uploads/7/6/8/1/76818505/voigtlaender_and_voth.pdf",
-            "locator": "pp. 1350–51",
-            "role": "Paper under review"
-          }
-        ],
-        "paper_attribution": "Voigtländer and Voth, pp. 1350–51, describe slow, often transient resettlement and later expulsions. Their account of the scarcity of communities by 1550 does not say that all those absences ran continuously from 1348–50."
-      }
-    ]
-  },
-  {
     "title": "Reshaping Global Trade: The Immediate and Long-Run Effects of Bank Failures",
     "doi": "10.1093/qje/qjac016",
     "cases": [
@@ -1586,28 +1332,6 @@
         "paper_attribution": "Chaney explicitly says the head judge advocated construction of religious structures. The flood-era examples he gives are orders and allocations by the sovereign."
       },
       {
-        "id": "WOS_000325084100009-C037",
-        "question": "Do yearly references to combat, riots, and looting in al-Maqrizi's chronicle track actual fluctuations in Egyptian social unrest?",
-        "outcome": "Mixed evidence",
-        "finding": "Perho’s comparison with Ibn Taghrī Birdī shows that al-Maqrīzī captured real, conspicuous disturbances and sometimes supplied a complementary civilian account. Both chroniclers selected events for coverage and paid much more attention to court conflict, civil wars and spectacular riots than to ordinary civilian life.",
-        "limitation": "The comparison corroborates episodes. It does not establish how consistently either chronicler covered quieter years, smaller events or places outside the main centers of attention.",
-        "sources": [
-          {
-            "title": "Irmeli Perho, Al-Maqrīzī and Ibn Taghrī Birdī as Historians of Contemporary Events",
-            "url": "https://isamveri.org/pdfdkm/13/DKM130211.pdf#page=26",
-            "locator": "pp. 107–120, especially the introduction and conclusion",
-            "role": "Historical evidence"
-          },
-          {
-            "title": "Revolt on the Nile",
-            "url": "https://scholar.harvard.edu/files/chaney/files/paper_0_0.pdf#page=18",
-            "locator": "p. 2049, Table III column 7 discussion",
-            "role": "Paper under review"
-          }
-        ],
-        "paper_attribution": "Chaney constructs an annual reference index and reports that it rose by about 0.9 standard deviations during Nile shocks. The regression relates the index to floods and leaves its accuracy as an annual measure of unrest untested."
-      },
-      {
         "id": "WOS_000325084100009-C042",
         "question": "Did any of the documented deviant Nile floods in premodern Egypt lead to the collapse of its autocratic institutional order, as distinct from a change of individual ruler?",
         "outcome": "Only a narrower claim supported",
@@ -1634,40 +1358,6 @@
           }
         ],
         "paper_attribution": "Chaney states that none of his documented shocks ended Egypt’s autocratic arrangements. He reports an association between ruler turnover and only the most severe deviations."
-      }
-    ]
-  },
-  {
-    "title": "SOCIAL STRUCTURE AND DEVELOPMENT: A LEGACY OF THE HOLOCAUST IN RUSSIA",
-    "doi": "10.1093/qje/qjr018",
-    "cases": [
-      {
-        "id": "WOS_000292839400008-C029",
-        "question": "Across wartime Russian localities, was 1939–1959 population change a reasonable proxy for differences in general war and occupation losses, rather than mainly reflecting unrelated migration and demographic change?",
-        "outcome": "Mixed evidence",
-        "finding": "Census counts retain some signal of wartime disruption. Smolensk, for example, was still below its 1939 population in 1959. Demographic work shows that even shorter wartime population balances combine excess deaths, migration, and birth deficits. Boundary changes also affect local comparisons, as with Bryansk’s absorption of Bezhitsa in 1956.",
-        "limitation": "The inspected evidence does not establish how much of the cross-locality variation came from deaths, war-induced displacement, or later demographic and boundary changes.",
-        "sources": [
-          {
-            "title": "Soviet Deaths in the Great Patriotic War: A Note",
-            "url": "https://sovietinfo.tripod.com/ELM-War_Deaths.pdf",
-            "locator": "Table 1 and Hypothetical Demographic Loss section",
-            "role": "Historical evidence"
-          },
-          {
-            "title": "The Great Patriotic War: Jubilee Statistical Handbook",
-            "url": "https://eng.rosstat.gov.ru/storage/mediabank/VOV_ENG%282%29.pdf#page=188",
-            "locator": "City population table, Smolensk and Bryansk rows and Bezhitsa boundary note",
-            "role": "Historical evidence"
-          },
-          {
-            "title": "Social Structure and Development: A Legacy of the Holocaust in Russia",
-            "url": "https://economics.mit.edu/sites/default/files/publications/Social%20Structure%20and%20Development%20-%20A%20Legacy%20of%20the.pdf",
-            "locator": "p. 927, discussion of Table IV robustness controls",
-            "role": "Paper under review"
-          }
-        ],
-        "paper_attribution": "Acemoglu, Hassan, and Robinson, p. 927, use city population change and its interaction with occupation as robustness controls for general wartime losses. They do not independently validate the proxy against local casualty counts."
       }
     ]
   },
@@ -1882,34 +1572,6 @@
           }
         ],
         "paper_attribution": "Lehmann-Hasemeyer and Streb say innovative firms probably depended less on bank credit. They infer this from their evidence on stock-market financing."
-      },
-      {
-        "id": "WOS_000387342200010-C042",
-        "question": "For Berlin IPOs in 1892–1913, is there evidence that investors generally avoided overestimating future share gains at the initial trading date?",
-        "outcome": "Mixed evidence",
-        "finding": "A Berlin study finds modest positive first-day returns and possible early price support. An independent study spanning six German exchanges finds that early aftermarket buyers who held IPO shares for more than three years earned significantly less than their industry benchmarks. That result materially challenges the inference of generally well-calibrated first prices.",
-        "limitation": "The contrary study pools exchanges and uses industry benchmarks. First-day underpricing compares offer and trading prices and cannot by itself test expectations about later gains.",
-        "sources": [
-          {
-            "title": "Christian Schlag and Anja Wodrich, Has There Always Been Underpricing and Long-Run Underperformance?",
-            "url": "https://www.econstor.eu/bitstream/10419/78091/1/755312074.pdf",
-            "locator": "§§ 4–6, German IPO sample and long-run benchmark comparisons",
-            "role": "Historical evidence"
-          },
-          {
-            "title": "Sibylle H. Lehmann, Taking Firms to the Stock Market",
-            "url": "https://www.econstor.eu/bitstream/10419/246957/1/ehes-wp026.pdf",
-            "locator": "Table 2, Figure 4 and pp. 29–30",
-            "role": "Historical evidence"
-          },
-          {
-            "title": "The Berlin Stock Exchange in Imperial Germany",
-            "url": "https://madoc.bib.uni-mannheim.de/41413/1/aer.20150626.pdf#page=15",
-            "locator": "pp. 3572–3573, long-run returns and note 26",
-            "role": "Paper under review"
-          }
-        ],
-        "paper_attribution": "Lehmann-Hasemeyer and Streb explicitly infer that investors avoided overestimating gains because none of their four IPO groups underperformed the market index."
       }
     ]
   },
@@ -2056,28 +1718,6 @@
           }
         ],
         "paper_attribution": "The paper infers from balance tests that observed baseline firm and county characteristics did not drive assignment of specialist instructors to subdistricts and windows. That inference is narrower than a general claim of priority-free dispatch."
-      },
-      {
-        "id": "WOS_000808090700001-C017",
-        "question": "Did local, window-specific availability of specialist instructors largely determine which J-modules applicants received?",
-        "outcome": "Mixed evidence",
-        "finding": "The service separately counted active trainers by module and district and reported that most trainers worked only in their own plants. This supports local capacity as a constraint. The same report describes deliberate module deployment in priority industries, including a drive using all three J-modules for critical textile production.",
-        "limitation": "The wartime evidence supports both supply constraints and targeting. The inspected aggregate reports cannot establish which largely determined receipt at the applicant-by-window level.",
-        "sources": [
-          {
-            "title": "The Training Within Industry Report, 1940–1945",
-            "url": "https://www.govinfo.gov/content/pkg/GOVPUB-PR32_5200-00275cf1fd80a1d51995ae716fd38f34/html/GOVPUB-PR32_5200-00275cf1fd80a1d51995ae716fd38f34.htm",
-            "locator": "p. 133, Trainers for the TWI Programs, pp. 143–144, Textiles, and pp. 307–310, active-trainer tables",
-            "role": "Historical evidence"
-          },
-          {
-            "title": "The Dynamics and Spillovers of Management Interventions",
-            "url": "https://giorcellimichela.com/papers/bianchi_giorcelli_twi_paper.pdf#page=22",
-            "locator": "pp. 1651–1652, appendix Table C1 discussion",
-            "role": "Paper under review"
-          }
-        ],
-        "paper_attribution": "The paper identifies local specialist supply as a major source of module assignment and reports a strong association between specialist mix and module receipt within a subdistrict and window."
       },
       {
         "id": "WOS_000808090700001-C028",
@@ -2388,34 +2028,6 @@
           }
         ],
         "paper_attribution": "Dell, Lane, and Querubin say in the introduction that the French abolished the precolonial institutions and subjected the study area to common formal institutions. That wording is broader than the documented replacement of the governing hierarchy."
-      },
-      {
-        "id": "WOS_000452859800007-C057",
-        "question": "Did informal norms of cooperation in historically Dai Viet communities survive the abolition of the original formal institutions and remain visible in later village governance and civic engagement?",
-        "outcome": "Mixed evidence",
-        "finding": "Hickey observed reciprocal labor, lending, and mutual aid among kin and neighbors in postcolonial Khánh Hậu. He also documented the breakup of a farmers’ cooperative after members failed to agree. Colonial records show continued formal village administration under revised rules, leaving institutional continuity as another explanation for later governance.",
-        "limitation": "The independent records establish later cooperative practices and some formal continuity. They do not follow the same communities’ norms from the precolonial period or independently reproduce the Dai Viet boundary comparison.",
-        "sources": [
-          {
-            "title": "Village in Vietnam",
-            "url": "https://www.renincorp.org/bookshelf/village-in-vietnam_hickey.pdf",
-            "locator": "pp. 96–97 and 174–175, mutual aid and agricultural cooperation",
-            "role": "Historical evidence"
-          },
-          {
-            "title": "Indochine: Documents officiels",
-            "url": "https://revues.vietnamica.online/livres/wp-content/uploads/2021/12/ANONYME-Indochine-documents-officiels.pdf#page=15",
-            "locator": "p. 12, village councils under colonial supervision",
-            "role": "Historical evidence"
-          },
-          {
-            "title": "The Historical State, Local Collective Action, and Economic Development in Vietnam",
-            "url": "https://dell.scholars.harvard.edu/sites/g/files/omnuum7696/files/dell/files/180509draft.pdf",
-            "locator": "Sections 5.1–5.2, Tables 7–8",
-            "role": "Paper under review"
-          }
-        ],
-        "paper_attribution": "Dell, Lane, and Querubin report more civic participation, self-development projects, meeting attendance, and stronger village administration on the historical Dai Viet side. They interpret these differences as evidence consistent with persistent informal cooperation."
       }
     ]
   },
@@ -2560,28 +2172,6 @@
         "paper_attribution": "Kelly, Mokyr, and Ó Gráda do report a southern decline over the broader interval, using county nominal-wage benchmarks and a common national price index."
       },
       {
-        "id": "WOS_000920166700001-C020",
-        "question": "Between about 1760 and 1830, did aggregating England's regions mask opposite real-wage changes and yield a roughly static national series?",
-        "outcome": "Mixed evidence",
-        "finding": "National aggregation concealed large regional differences. Clark’s England-wide farm-wage index was broadly flat through the 1810s, then rose from 104 in the 1760s to 132 in the 1830s. The northern index rose from 106 to 166, while the two southern regions recorded much smaller gains. Even the all-worker series reproduced alongside it rises from 100 in the 1770s to 124 in the 1830s.",
-        "limitation": "The national result depends on occupation coverage, price index, weighting, and endpoints. The independently reconstructed series supports divergence more clearly than it supports opposite changes or national stasis through 1830.",
-        "sources": [
-          {
-            "title": "Farm Wages and Living Standards in the Industrial Revolution: England, 1670–1869",
-            "url": "https://file1.lookchem.com/doi/2022/3/20/34d88508-f1df-4050-be0c-143adbfee86b.pdf#page=20",
-            "locator": "pp. 496–497, table 9 including the Feinstein comparison and figures 8–9",
-            "role": "Historical evidence"
-          },
-          {
-            "title": "The Mechanics of the Industrial Revolution",
-            "url": "https://gwern.net/doc/economics/2022-kelly-2.pdf#page=14",
-            "locator": "PDF p. 14, national and regional real wages",
-            "role": "Paper under review"
-          }
-        ],
-        "paper_attribution": "Kelly, Mokyr, and Ó Gráda explicitly report a flat population-weighted national result between their two benchmarks and attribute it to opposite regional movements."
-      },
-      {
         "id": "WOS_000920166700001-C029",
         "question": "Among men aged 60 and over in the 1851 census whose trades were used to measure skill across English counties, were most likely apprenticed in their county of birth?",
         "outcome": "Unresolved",
@@ -2608,62 +2198,6 @@
           }
         ],
         "paper_attribution": "Kelly, Mokyr, and Ó Gráda infer largely local training from the similarity of county totals by birthplace and residence for each skill."
-      },
-      {
-        "id": "WOS_000920166700001-C034",
-        "question": "Did the number of attorneys per capita across English counties in 1730 largely reflect how intensively local land was being enclosed?",
-        "outcome": "Mixed evidence",
-        "finding": "Aylett’s mapped attorney counts show a geographic association with enclosure, as documented in Hustwick’s account of the analysis. The comparison concerns the extent of enclosed and common fields. The same historical record shows attorneys doing conveyancing, litigation, and other business that could also shape local demand.",
-        "limitation": "A geographic association with the extent of enclosure does not establish that the rate of ongoing enclosure explained most county variation. I inspected Aylett’s extract and notes and Hustwick’s detailed account of the map comparison. The full Aylett article was inaccessible.",
-        "sources": [
-          {
-            "title": "A Profession in the Marketplace: The Distribution of Attorneys in England and Wales 1730–1800",
-            "url": "https://www.cambridge.org/core/journals/law-and-history-review/article/abs/profession-in-the-marketplace-the-distribution-of-attorneys-in-england-and-wales-17301800/EB4D2CFFF4EA7F71F54F9B8A8931BA15",
-            "locator": "Extract and notes 33–38",
-            "role": "Historical evidence"
-          },
-          {
-            "title": "The Amateur Solicitor in Eighteenth-Century England: John Cannon of West Lydford and Glastonbury, 1684–1743",
-            "url": "https://dspace.library.uvic.ca/bitstreams/c708d3bb-1dfd-432f-b51e-457d607c52f1/download#page=16",
-            "locator": "pp. 11–12, attorney returns, map comparison, and conveyancing",
-            "role": "Historical evidence"
-          },
-          {
-            "title": "The Mechanics of the Industrial Revolution",
-            "url": "https://gwern.net/doc/economics/2022-kelly-2.pdf#page=20",
-            "locator": "PDF p. 20, text preceding table 2",
-            "role": "Paper under review"
-          }
-        ],
-        "paper_attribution": "Kelly, Mokyr, and Ó Gráda say the 1730 attorney density largely reflects local enclosure intensity and use it as a proxy for property-rights security and transferability."
-      },
-      {
-        "id": "WOS_000920166700001-C053",
-        "question": "Did Britain's advantage in mechanical and related artisan skills materially explain its technological lead over the rest of Europe during and after early industrialization, for more than a century?",
-        "outcome": "Mixed evidence",
-        "finding": "The history of northern English textile machine makers supports a material contribution from artisan skills to Britain’s early lead. The evidence is weaker for a lead over all of Europe for more than a century. German patent records document substantial innovation in dyes, chemicals, and electrical engineering by the late nineteenth and early twentieth centuries.",
-        "limitation": "A sectoral lead in machinery and a Europe-wide technological lead require different evidence. The sources do not estimate the contribution of British artisan skills over the full duration in the question.",
-        "sources": [
-          {
-            "title": "The Age of Machinery: Engineering the Industrial Revolution, 1770–1850",
-            "url": "https://www.jstor.org/stable/10.7722/j.ctt1wx93kk",
-            "locator": "Book overview and chapter listings on the origins and skills of textile machine makers",
-            "role": "Historical evidence"
-          },
-          {
-            "title": "Technological and Geographical Knowledge Spillover in the German Empire 1877–1918",
-            "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1468-0289.2006.00347.x",
-            "locator": "Summary, four innovation waves from high-value patent records",
-            "role": "Historical evidence"
-          },
-          {
-            "title": "The Mechanics of the Industrial Revolution",
-            "url": "https://gwern.net/doc/economics/2022-kelly-2.pdf#page=26",
-            "locator": "PDF pp. 25–27, conclusion",
-            "role": "Paper under review"
-          }
-        ],
-        "paper_attribution": "Kelly, Mokyr, and Ó Gráda test the role of skills across English counties, principally in textiles and iron. Their conclusion argues for a British advantage in highly skilled artisans during early industrialization. The century-plus claim extends beyond that analysis."
       }
     ]
   },
@@ -2760,34 +2294,6 @@
           }
         ],
         "paper_attribution": "The November 2018 working version uses the 1900 and 1910 oversamples for a maternal survival proportion and explicitly says the data rule out a difference-in-differences analysis for that outcome. The 2022 version’s maternal-survival analysis uses 1900."
-      },
-      {
-        "id": "WOS_001008882800001-C027",
-        "question": "Did railway operation dates track the relative timing of non-Indigenous contact and settlement well enough to serve as a proxy across the ancestral territories under comparison?",
-        "outcome": "Mixed evidence",
-        "finding": "Rail arrival tracks one important wave of settlement. In the Red River Valley, agricultural settlement expanded after rail service reached the area in 1871–1872. Contact and some settlement were much earlier. Clark recorded direct contact with the Mandans in 1804, and trading posts and forts preceded the railways.",
-        "limitation": "The evidence supports rail dates as a proxy for some waves of mass settlement. It does not validate the relative ordering of contact and settlement across all ancestral territories in the comparison.",
-        "sources": [
-          {
-            "title": "Journals of the Lewis and Clark Expedition",
-            "url": "https://lewisandclarkjournals.unl.edu/item/lc.jrn.1804-11-12",
-            "locator": "William Clark’s Fort Mandan entry",
-            "role": "Historical evidence"
-          },
-          {
-            "title": "Railroads in North Dakota, 1872–1956",
-            "url": "https://www.history.nd.gov/hp/PDFinfo/Railroads%20in%20North%20Dakota%2C%201872-1956.pdf",
-            "locator": "Section E, pp. 17–19, agricultural settlement and railroad expansion",
-            "role": "Historical evidence"
-          },
-          {
-            "title": "The Slaughter of the Bison and Reversal of Fortunes on the Great Plains",
-            "url": "https://www.uvic.ca/socialsciences/economics/_assets/docs/discussion/DDP1701.pdf",
-            "locator": "§§3.2 and 3.4, operation dates and alternative controls",
-            "role": "Paper under review"
-          }
-        ],
-        "paper_attribution": "The July 2017 working paper, §§3.2 and 3.4, uses first railway operation as a proxy for contact and settlement. It acknowledges that reservation settlement often preceded rail arrival."
       },
       {
         "id": "WOS_001008882800001-C035",
@@ -2930,46 +2436,6 @@
           }
         ],
         "paper_attribution": "The focal paper reports a suggestive exponent of 1.08. It derives ancient population proxies from trade-model estimates using a relationship fitted to modern populations."
-      }
-    ]
-  },
-  {
-    "title": "War, Socialism, and the Rise of Fascism: an Empirical Exploration",
-    "doi": "10.1093/qje/qjac001",
-    "cases": [
-      {
-        "id": "WOS_000767684700001-C016",
-        "question": "In the 1924 Italian election, were local conditions and local party strength the main determinants of outcomes, rather than centrally coordinated rigging or electoral violence?",
-        "outcome": "Mixed evidence",
-        "finding": "Official returns show wide geographic variation, and prefects anticipated substantial differences in Fascist support. Matteotti documented allegations of intimidation and ballot abuse across multiple districts. Acerbo’s telegram also shows central pressure on prefects to work with Fascist federations for a much larger vote. The evidence supports both local variation and centrally directed intervention.",
-        "limitation": "Recorded votes, prefects’ forecasts, and reports of coercion cannot quantify the relative effects on votes or determine the result under a free election.",
-        "sources": [
-          {
-            "title": "Statistica delle elezioni generali politiche per la XXVII legislatura",
-            "url": "https://ebiblio.istat.it/digibib/Elezioni/RAV0130536StatisticadelleElezioniGeneraliPolitiche1924.pdf#page=132",
-            "locator": "Risultati numerici principali, constituency tables",
-            "role": "Historical evidence"
-          },
-          {
-            "title": "Atti parlamentari, Camera dei Deputati, Tornata del 30 maggio 1924",
-            "url": "https://storia.camera.it/regno/lavori/leg27/sed004.pdf#page=9",
-            "locator": "pp. 57–64, Matteotti’s intervention",
-            "role": "Historical evidence"
-          },
-          {
-            "title": "La conquista della maggioranza. Mussolini, il PNF e le elezioni del 1924",
-            "url": "https://www.academia.edu/6873971/La_conquista_della_maggioranza_Mussolini_il_PNF_e_le_elezioni_del_1924",
-            "locator": "pp. 112–114, ACS telegrams 7814 and 7864 of April 3",
-            "role": "Historical evidence"
-          },
-          {
-            "title": "War, Socialism, and the Rise of Fascism: An Empirical Exploration",
-            "url": "https://economics.mit.edu/sites/default/files/2023-01/War%2C%20Socialism%20and%20the%20Rise%20of%20Facism%20-%20An%20Empirical%20Exploration.pdf",
-            "locator": "p. 1246 and n. 3",
-            "role": "Paper under review"
-          }
-        ],
-        "paper_attribution": "The paper reports a historical interpretation that local Fascist strength usually determined the extent of interference and that violence and rigging were not centrally coordinated. That is narrower than claiming local conditions were the main determinants of the election outcome."
       }
     ]
   },
