@@ -59,6 +59,9 @@ My dissertation examines how China’s Party institutions select officials and s
     <li>
       <h3><a href="{{ '/projects/#surveys-experiments' | relative_url }}">Language models for surveys and experiments</a></h3>
       <p>I study how AI predictions can augment surveys, and evaluate language-model subjects against human experimental benchmarks. My paper with Lai Wei on survey augmentation is conditionally accepted at <em>Sociological Science</em>.</p>
+      <p class="research-resources">
+        <a href="{{ '/s2agent/' | relative_url }}">S2Agent · Social science benchmarks</a>
+      </p>
     </li>
     <li>
       <h3><a href="{{ '/projects/#chinese-politics' | relative_url }}">Political elites and institutions in China</a></h3>
