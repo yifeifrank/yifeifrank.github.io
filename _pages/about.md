@@ -34,13 +34,14 @@ My dissertation examines how China’s Party institutions select officials and s
 </p>
 
 <p class="profile-links">
-  <a href="{{ '/projects/' | relative_url }}">Explore my research</a>
+  <a href="{{ '/s2agent/' | relative_url }}">S2Agent</a>
   <a href="{{ '/publications/' | relative_url }}">Publications</a>
   <a href="{{ '/cv/' | relative_url }}">Academic CV</a>
 </p>
 
 <!-- hero-end -->
 
+{% comment %}
 <section class="research-overview" aria-labelledby="research-heading">
   <div class="section-header-row">
     <h2 id="research-heading">Research directions</h2>
@@ -68,6 +69,17 @@ My dissertation examines how China’s Party institutions select officials and s
       <p>I use biographical data to study elite careers, authoritarian oversight, and party organization, connecting new measurement tools to questions about political selection and power.</p>
     </li>
   </ol>
+</section>
+{% endcomment %}
+
+<section class="research-overview" aria-labelledby="s2agent-heading">
+  <h2 id="s2agent-heading">S2Agent · Social science benchmarks</h2>
+  <p>Compare how AI systems reproduce published findings, simulate survey responses and code text. Each evaluation links to the original study and explains how the researchers scored the results.</p>
+  <p class="research-resources">
+    <a href="{{ '/s2agent/' | relative_url }}">Compare benchmarks</a>
+    <a href="{{ '/s2agent/' | relative_url }}#tasks">Browse research tasks</a>
+    <a href="{{ '/s2agent/' | relative_url }}#updates">Latest updates</a>
+  </p>
 </section>
 
 <section class="education-section" aria-labelledby="education-heading">

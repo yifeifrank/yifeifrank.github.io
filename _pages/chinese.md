@@ -21,12 +21,13 @@ hide_header: true
       我的研究以<strong>面向透明、可扩展社会科学研究的人工智能方法</strong>为主线，开发和评估大语言模型系统，将分散的资料转化为结构化证据，并研究模型如何辅助调查与实验。实质研究聚焦<strong>中国政治与制度</strong>，重点关注政治选拔和官员任命。
     </p>
     <p class="profile-links">
-      <a href="{{ '/projects/' | relative_url }}">研究项目</a>
+      <a href="{{ '/s2agent/' | relative_url }}">S2Agent</a>
       <a href="{{ '/publications/' | relative_url }}">论文与报告</a>
       <a href="{{ '/cv/' | relative_url }}">学术简历</a>
     </p>
   </div>
 
+  {% comment %}
   <section class="research-overview" aria-labelledby="zh-research-heading">
     <div class="section-header-row">
       <h2 id="zh-research-heading">研究方向</h2>
@@ -50,6 +51,17 @@ hide_header: true
         <p>研究政治选拔、官员任命、职业流动与组织人事制度，并将新的数据构建方法用于实质政治学问题。</p>
       </li>
     </ol>
+  </section>
+  {% endcomment %}
+
+  <section class="research-overview" aria-labelledby="s2agent-heading">
+    <h2 id="s2agent-heading">S2Agent · 社会科学基准评测</h2>
+    <p>比较不同 AI 系统在复现论文结果、模拟调查回答和分析文本等任务中的表现。每项评测都附有评分方法、实验条件和原文链接。</p>
+    <p class="research-resources">
+      <a href="{{ '/s2agent/' | relative_url }}">基准评测</a>
+      <a href="{{ '/s2agent/' | relative_url }}#tasks">研究任务</a>
+      <a href="{{ '/s2agent/' | relative_url }}#updates">最新进展</a>
+    </p>
   </section>
 
   <section class="education-section" aria-labelledby="zh-edu-heading">

@@ -3,7 +3,7 @@ layout: page
 title: Research
 permalink: /projects/
 description: AI for transparent social science, evidence-backed data building, surveys and experiments, and Chinese elite politics.
-nav: true
+nav: false
 nav_order: 1
 ---
 
