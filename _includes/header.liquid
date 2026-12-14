@@ -56,14 +56,15 @@
             </a>
           </li>
 
-          <li class="nav-item">
-            <a class="nav-link" href="{{ '/s2agent/' | relative_url }}">S2Agent</a>
-          </li>
-
           <!-- Other pages -->
           {% assign sorted_pages = site.pages | sort: 'nav_order' %}
           {% for p in sorted_pages %}
             {% if p.nav and p.autogen == null %}
+              {% if p.permalink == '/historical-fact-check/' %}
+                <li class="nav-item">
+                  <a class="nav-link" href="{{ '/s2agent/' | relative_url }}">S2Agent</a>
+                </li>
+              {% endif %}
               {% if p.dropdown %}
                 {% assign has_active_child = false %}
                 {% for child in p.children %}
