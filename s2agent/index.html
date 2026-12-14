@@ -40,6 +40,15 @@ h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(4
 .heading,footer{justify-content:space-between}
 h2{font-size:23px;letter-spacing:-.7px;line-height:1.35}
 #export,.link{font-weight:600;font-size:13px;color:var(--purple)}
+.heading{flex-wrap:wrap;gap:12px}
+.ordering{display:flex;align-items:center;gap:8px;margin-left:auto;color:var(--muted);font-size:13px}
+#sort{height:35px;color:var(--ink);font-size:13px;padding:0 6px}
+#sortNote{font-size:13px;color:var(--muted);margin:-4px 0 14px}
+@media(max-width:735px){
+.ordering{order:3;flex-basis:100%}
+#sort{flex:1}
+.heading+.filters{margin-top:10px}
+}
 .filters{margin:20px 0 17px;gap:10px}
 .filters label,select{border:1px solid #dadbe7;border-radius:8px;height:42px;min-width:0;padding:0 12px;background:white;font-size:14px}
 select{cursor:pointer;padding-right:9px}
@@ -169,12 +178,15 @@ h2{font-size:20px}
 <div class="wrap layout">
 <section id="browser">
 <div id="controls">
-<div class="heading"><h2 id="listTitle"></h2><button id="export">Download CSV ↓</button></div>
+<div class="heading"><h2 id="listTitle"></h2>
+<label class="ordering">Sort by <select id="sort"></select></label>
+<button id="export">Download CSV ↓</button></div>
 <div class="filters">
 <label><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="Search"></label>
 <select id="category" aria-label="Category"></select>
 <select id="type" aria-label="Type"></select>
 </div></div>
+<p id="sortNote" hidden>Percentages use different measures across studies. F1 and PAS appear last on their own scales.</p>
 <div id="count" role="status"></div>
 <div id="list"></div>
 </section>
@@ -206,8 +218,18 @@ const unique = a => [...new Set(a)].sort();
 const titles = {
   benchmarks:['Social science benchmarks','Compare how AI systems perform on specific social science research tasks.','Browse results'],
   tasks:['Research tasks','Explore what AI systems do, which decisions researchers make and how they check the results.','Paper catalog'],
-  updates:['Latest updates','Selected benchmark and evaluation findings, ordered by the date of the source edition.','Research updates']
+  updates:['Latest updates','Explore findings from selected benchmarks and evaluations. Dates refer to the cited edition.','Research updates']
 };
+const sortBy = $('#sort');
+const orders = {benchmarks:'default',updates:'newest',tasks:'default'};
+const commonOrders = {newest:'Newest first',oldest:'Oldest first',az:'Name A–Z',za:'Name Z–A',group:'Category'};
+const sortOptions = {
+  benchmarks:{default:'Default order',...commonOrders,high:'Score % · high to low',low:'Score % · low to high'},
+  updates:commonOrders,
+  tasks:{default:'Default order',az:'Title A–Z',za:'Title Z–A',type:'Contribution',count:'Most tasks'}
+};
+const alpha = new Intl.Collator('en',{sensitivity:'base',numeric:true}).compare;
+const taskCount = p => new Set(p.tasks.map(t=>t.task)).size;
 let view, visible;
 
 function score(value,unit) {
@@ -220,14 +242,46 @@ function matchingLabels(e) {
   return e.labels.map((label,i)=>label.toLowerCase().includes(q)?i:-1).filter(i=>i>=0);
 }
 
-function row(e) {
-  const [metric,unit,values] = e.metrics[0];
+function preview(e) {
+  const [,unit,values] = e.metrics[0];
   const indices = matchingLabels(e);
   const best = (indices.length ? indices : values.map((_,i)=>i))
     .reduce((a,b)=>values[b]>values[a]?b:a);
+  return {unit,value:values[best],label:e.labels[best]};
+}
+
+function compareStudies(a,b) {
+  const order = sortBy.value;
+  if(order==='default') return 0;
+  const byName = alpha(a.name,b.name);
+  if(order==='az') return byName;
+  if(order==='za') return -byName;
+  if(order==='group') return alpha(a.group,b.group) || byName;
+  if(order==='newest' || order==='oldest')
+    return (order==='newest' ? -1 : 1)*a.date.localeCompare(b.date) || byName;
+  const x = preview(a), y = preview(b);
+  if(x.unit!=='%' || y.unit!=='%')
+    return Number(y.unit==='%') - Number(x.unit==='%') || byName;
+  return (order==='high' ? -1 : 1)*(x.value-y.value) || byName;
+}
+
+function comparePapers([,a],[,b]) {
+  const byTitle = alpha(a.title,b.title);
+  switch(sortBy.value) {
+    case 'az': return byTitle;
+    case 'za': return -byTitle;
+    case 'type': return alpha(a.type,b.type) || byTitle;
+    case 'count': return taskCount(b)-taskCount(a) || byTitle;
+    default: return 0;
+  }
+}
+
+function row(e) {
+  const {unit,value,label} = preview(e);
+  const edition = ['newest','oldest'].includes(sortBy.value) ? ' · '+dateText(e.date) : '';
   return `<button class="grid row" data-id="${e.paper}" aria-expanded="false">
-    <span><strong>${esc(e.name)}</strong><small>${esc(metric)}</small></span>${tag(e.group)}
-    <span class="best">${score(values[best],unit)}<small>${esc(e.labels[best])}</small></span>
+    <span><strong>${esc(e.name)}</strong><small>${esc(e.metrics[0][0])}${edition}</small></span>${tag(e.group)}
+    <span class="best">${score(value,unit)}<small>${esc(label)}</small></span>
     <span class="arrow" aria-hidden="true">›</span></button>`;
 }
 
@@ -280,14 +334,17 @@ function render() {
   if(isTasks) {
     visible = all.filter(([,p])=>matches([p.title,p.type,p.subtype,p.tasks.map(t=>Object.values(t))]) && (!kind || p.type===kind) &&
       (!filter || p.tasks.some(t=>t.task===filter)));
+    visible.sort(comparePapers);
     html = visible.map(paperRow).join('');
   } else {
-    visible = (view==='updates'?newest:entries).filter(e=>
+    visible = entries.filter(e=>
       matches([e.name,e.kind,e.group,e.title,e.labels,e.metrics.map(m=>m[0]),papers[e.paper].title]) && (!filter||e.group===filter) && (!kind||e.kind===kind));
+    visible.sort(compareStudies);
     html = view==='updates'?visible.map(e=>update(e)).join(''):
       '<div class="grid colhead"><span>Benchmark / evaluation</span><span>Category</span><span>Reported score</span><span></span></div>'+visible.map(row).join('');
   }
-  $('#count').textContent = visible.length+' results';
+  $('#sortNote').hidden = !['high','low'].includes(sortBy.value);
+  $('#count').textContent = visible.length+' results · '+sortBy.selectedOptions[0].text;
   $('#listTitle').textContent = titles[view][2] + ' ('+visible.length+')';
   $('#export').hidden = isTasks || !visible.length;
   list.innerHTML = visible.length ? html : '<div class="empty">No matches. <button class="link" id="reset">Clear filters</button></div>';
@@ -306,6 +363,8 @@ function route() {
   const stats = isTasks?[[all.length,'papers'],[tasks.length,'tasks'],[all.filter(([,p])=>p.tasks.length).length,'labeled papers']]:
     [[entries.length,'studies'],[entries.reduce((s,e)=>s+e.metrics.length*e.labels.length,0),'scores'],[unique(entries.map(e=>e.group)).length,'categories']];
   $('#stats').innerHTML = stats.map(([n,label])=>`<span><b>${n}</b> ${label}</span>`).join('');
+  sortBy.replaceChildren(...Object.entries(sortOptions[view]).map(([key,label])=>new Option(label,key)));
+  sortBy.value = orders[view];
   search.value = '';
   search.placeholder = isTasks?'Search papers, roles, evidence…':'Search benchmarks, models…';
   category.innerHTML = isTasks?options(tasks,'All tasks'):options(unique(entries.map(e=>e.group)),'All categories');
@@ -325,6 +384,26 @@ function route() {
 }
 
 $('#about').onclick = ()=>$('dialog').showModal();
+sortBy.onchange = ()=>{
+  orders[view] = sortBy.value;
+  // Preserve open comparisons and their metric selections when moving rows.
+  const open = new Map();
+  for(const el of list.querySelectorAll('details[open], .row[aria-expanded=true]'))
+    open.set(el.dataset.id,el.nextElementSibling?.querySelector('select')?.value);
+  render();
+  for(const el of list.querySelectorAll('[data-id]')) {
+    if(!open.has(el.dataset.id)) continue;
+    if(view==='tasks') el.open = true;
+    else {
+      toggle(el);
+      const select = el.nextElementSibling.querySelector('select');
+      if(select) {
+        select.value = open.get(el.dataset.id);
+        select.onchange();
+      }
+    }
+  }
+};
 search.oninput = category.onchange = type.onchange = render;
 list.onclick = event=>{
   const button = event.target.closest('.row');
