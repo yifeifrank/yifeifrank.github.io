@@ -1105,3 +1105,34 @@ td[data-label$="date"] .cell {
     width: 100%;
   }
 }
+.reading .prose {
+  font: 400 18px/1.72 var(--serif);
+  color: #213e35;
+  margin: 0 0 1.15em;
+}
+.reading .muted {
+  overflow-wrap: anywhere;
+}
+.reading details {
+  margin-top: 14px;
+}
+.reading summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--green);
+}
+.reading .pad {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 740px) {
+  .reading .prose {
+    font-size: 17px;
+  }
+}
+.reading .extract {
+  margin-bottom: 26px;
+  border-left: 3px solid #b7cfc0;
+  padding: 10px 18px;
+  background: #eef4ee;
+  border-radius: 4px;
+}

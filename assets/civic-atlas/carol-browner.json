@@ -1,0 +1,130 @@
+{
+  "slug": "carol-browner",
+  "archive_provenance": {
+    "sha256": "866a1c637bf0ee2a78a009673f373700875ab3df2846d4d4c300c41ed5dab030",
+    "run_series": "Grok v6",
+    "snapshot": "20261107"
+  },
+  "result": {
+    "paragraphs": [
+      "Carol Martha Browner was born in Miami in 1955 and grew up in South Miami. She graduated from Southwest Miami Senior High School in 1973. At the University of Florida she earned a bachelor’s degree in English in 1977 and a law degree in 1979.",
+      "Browner worked as general counsel to the Florida House Committee on Government Operations, then as associate director of Citizen Action in Washington. In the US Senate she served as chief legislative assistant to Lawton Chiles and legislative director to Al Gore. In 1991 she returned to Florida to lead the Department of Environmental Regulation.",
+      "Browner became administrator of the US Environmental Protection Agency in January 1993. She served through January 2001, spanning both Clinton administrations. Her work at the agency included air quality standards and the Brownfields program.",
+      "After leaving the EPA, Browner became a founding principal of the Albright Group. She also taught law at the University of Florida and chaired the National Audubon Society’s board. From 2009 to 2011 she directed the White House Office of Energy and Climate Change Policy.",
+      "The archive records later positions at the Center for American Progress and Albright Stonebridge Group, board service at the League of Conservation Voters, Bunge and Innovyze, and a senior counsel role at Covington & Burling beginning in 2021."
+    ],
+    "excerpts": [
+      "Education: full-time student Univ Florida BA English (1977), JD (1979; highest: JD); no confirmed part-time jobs/internships 1973-79.",
+      "Career timeline (continuous 18+: student 1973-79 → policy/law roles): 1979-80 interim (bar prep/unemployed, bridged to next); 1980-81 General Counsel FL House Govt Ops Comm; 1983 Assoc Dir Citizen Action (DC); 1986-88 Chief Leg Asst Sen Lawton Chiles (FL); 1988-91 Leg Dir Sen Al Gore; 1991-93 Sec FL Dept Env Regulation; 1993-2001 EPA Admin (longest tenure); 2001-08 Founding Principal Albright Group/Capital Mgmt, National Audubon Society Board (Dec 2001; Chair Dec 2003-08), taught UF Law (~2002-08); 2009-11 WH Dir Energy/Climate Policy ('Climate Czar'); 2011+ Distinguished Sr Fellow Ctr Am Progress (Apr 2011-), Sr Counselor Albright Stonebridge (2011-), LCV Board (Jun 2011; Chair Mar 2014-2023), Bunge Ltd Board (Jul 2013; Chair Sustainability Cmte ~2013-), Innovyze Board (~2021-), Covington & Burling Sr Of Counsel ESG (Sep 2021-)."
+    ],
+    "codebook": {
+      "education_attainment": "Doctorate",
+      "education_experiences": [
+        {
+          "organization_name": "Southwest Miami Senior High School",
+          "time_range": "1969.09-1973.06",
+          "education_level": "High school",
+          "major_or_field": "NA"
+        },
+        {
+          "organization_name": "University of Florida",
+          "time_range": "1973.09-1977.06",
+          "education_level": "Bachelor",
+          "major_or_field": "English"
+        },
+        {
+          "organization_name": "University of Florida College of Law",
+          "time_range": "1977.09-1979.06",
+          "education_level": "Doctorate",
+          "major_or_field": "Law"
+        }
+      ],
+      "occupation_experiences": [
+        {
+          "organization_name": "NA",
+          "time_range": "1979.01-1980.12",
+          "position_title": "Bar preparation / Unemployed"
+        },
+        {
+          "organization_name": "Florida House of Representatives Committee on Government Operations",
+          "time_range": "1980.01-1981.12",
+          "position_title": "General Counsel"
+        },
+        {
+          "organization_name": "Citizen Action",
+          "time_range": "1983.01-1983.12",
+          "position_title": "Associate Director"
+        },
+        {
+          "organization_name": "U.S. Senator Lawton Chiles (FL)",
+          "time_range": "1986.01-1988.12",
+          "position_title": "Chief Legislative Assistant"
+        },
+        {
+          "organization_name": "U.S. Senator Al Gore",
+          "time_range": "1988.01-1991.12",
+          "position_title": "Legislative Director"
+        },
+        {
+          "organization_name": "Florida Department of Environmental Regulation",
+          "time_range": "1991.01-1993.12",
+          "position_title": "Secretary"
+        },
+        {
+          "organization_name": "Environmental Protection Agency",
+          "time_range": "1993.01-2001.01",
+          "position_title": "Administrator"
+        },
+        {
+          "organization_name": "Albright Group / Albright Capital Management",
+          "time_range": "2001.01-2008.12",
+          "position_title": "Founding Principal"
+        },
+        {
+          "organization_name": "White House Office of Energy and Climate Change Policy",
+          "time_range": "2009.01-2011.03",
+          "position_title": "Director (Climate Czar)"
+        },
+        {
+          "organization_name": "Center for American Progress",
+          "time_range": "2011.04-Present",
+          "position_title": "Distinguished Senior Fellow"
+        },
+        {
+          "organization_name": "Albright Stonebridge Group",
+          "time_range": "2011.01-Present",
+          "position_title": "Senior Counselor"
+        },
+        {
+          "organization_name": "League of Conservation Voters",
+          "time_range": "2011.06-2023.12",
+          "position_title": "Board Member (Chair 2014-2023)"
+        },
+        {
+          "organization_name": "Bunge Limited",
+          "time_range": "2013.07-Present",
+          "position_title": "Board Member (Chair Sustainability Committee)"
+        },
+        {
+          "organization_name": "Innovyze",
+          "time_range": "2021.01-Present",
+          "position_title": "Board Member"
+        },
+        {
+          "organization_name": "Covington & Burling",
+          "time_range": "2021.09-Present",
+          "position_title": "Senior Of Counsel (ESG Practice)"
+        }
+      ]
+    },
+    "searches": [
+      ["Carol Browner", "EPA Administrator", "1993", "Clinton"],
+      ["Carol Browner", "high school", "Miami", "South Miami", "early life", "childhood", "education"],
+      ["Carol Browner", "University of Florida", "student", "law school", "1970s", "intern", "job", "activities", "law review"]
+    ],
+    "sources": [
+      "https://www.epa.gov/archive/epa/aboutepa/administrator-carol-m-browner-1993-2001.html",
+      "https://www.epa.gov/history/epas-administrators"
+    ]
+  }
+}

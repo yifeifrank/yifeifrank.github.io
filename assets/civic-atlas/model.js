@@ -19,6 +19,7 @@ export function enrich(term, archive) {
   const before = roles[i - 1];
   return {
     ...term,
+    profile: archive?.result.paragraphs ? archive.result : null,
     role: term.acting ? "Acting EPA Administrator" : "EPA Administrator",
     end: term.end || "Present (snapshot)",
     prior: before ? before.position_title + " · " + before.organization_name : "",

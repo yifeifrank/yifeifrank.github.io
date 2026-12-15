@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <base href="/assets/civic-atlas/" />
     <title>Civic Atlas</title>
-    <link rel="stylesheet" href="atlas.css" />
+    <link rel="stylesheet" href="atlas.css?v=2" />
   </head>
   <body>
     <header></header>
@@ -16,7 +16,7 @@
     <div id="toast" role="status"></div>
     <script type="module">
       import { icon as I } from "./icons.js";
-      import { chronology, bios, columns, enrich, lookup, match, parseRows, csv } from "./model.js";
+      import { chronology, bios, columns, enrich, lookup, match, parseRows, csv } from "./model.js?v=2";
       const $ = (s) => document.querySelector(s),
         main = $("main"),
         modal = $("dialog");
@@ -70,19 +70,6 @@
       }
       async function hostedRequest(url, options) {
         if (url === "/api/atlas") return { live: !!access };
-        if (url.startsWith("/api/historical-examples/")) {
-          const slug = url.split("/").pop();
-          const record = await request(workspace + "cases/" + slug + ".json");
-          if (access) {
-            try {
-              const full = await relay("/case/" + slug);
-              record.result.codebook.education_attainment = full.historical_example.result.codebook.education_attainment;
-            } catch {
-              /* Keep the public career records available when the pilot is offline. */
-            }
-          }
-          return { historical_example: record };
-        }
         if (url.startsWith("/api/atlas/runs")) {
           const data = await relay(url.slice("/api/atlas".length), options);
           const report = data.result?.structured;
@@ -92,7 +79,17 @@
             subject: data.subject,
             engine: data.engine,
             outcome: report?.status,
-            roles: report?.final_output?.occupation_experiences,
+            education: report?.final_output?.education_experiences?.map(({ time_range, organization_name, education_level, major_or_field }) => ({
+              time_range,
+              organization_name,
+              education_level,
+              major_or_field,
+            })),
+            roles: report?.final_output?.occupation_experiences?.map(({ time_range, organization_name, position_title }) => ({
+              time_range,
+              organization_name,
+              position_title,
+            })),
           };
         }
         return request(url, options);
@@ -118,7 +115,7 @@
         layout = "grid",
         filter = "regular",
         draft = "",
-        fields = Object.keys(columns).filter((k) => access || k !== "education"),
+        fields = Object.keys(columns),
         preview = null,
         pollTimer,
         activeRows = [];
@@ -210,7 +207,7 @@
                 ["regular", "Administrators"],
                 ["all", "All appointments"],
                 ["acting", "Acting only"],
-                ["archive", "With dossiers"],
+                ["archive", "With biographies"],
               ]
                 .map(([key, label]) => '<option value="' + key + '" ' + (key === filter ? "selected" : "") + ">" + label + "</option>")
                 .join("") +
@@ -281,7 +278,7 @@
                 '</div><div class="period">' +
                 years(t) +
                 '</div></div><div class="foot">' +
-                (t.slug ? '<span class="tag">' + I("layers", 15) + " Research dossier</span>" : "<span>" + I("source", 15) + " EPA record</span>") +
+                (t.slug ? '<span class="tag">' + I("layers", 15) + " Read biography</span>" : "<span>" + I("source", 15) + " EPA record</span>") +
                 I("right") +
                 "</div></a></article>"
             )
@@ -295,6 +292,54 @@
         " and " +
         link(bios, "administrator profiles") +
         " · Snapshot 15 Dec 2026 · “Present” refers to the snapshot.</footer>";
+      function educationRows(rows) {
+        if (!rows?.length) return "";
+        return (
+          '<h2>Education</h2><div class="panel">' +
+          rows
+            .map(
+              (r) =>
+                '<div class="field"><span>' +
+                esc(r.time_range) +
+                "</span><div><b>" +
+                esc(r.organization_name) +
+                "</b><div>" +
+                esc([r.education_level, r.major_or_field].filter((v) => v && v !== "NA").join(" · ")) +
+                "</div></div></div>"
+            )
+            .join("") +
+          "</div>"
+        );
+      }
+      function biography(t) {
+        if (!t.profile) return '<p class="muted">This is an EPA appointment record. No extracted biography is available for this term.</p>';
+        return (
+          '<div class="split reading"><section><h2>Biography</h2><p class="muted">Adapted from the archived Grok v6 extraction · Unreviewed</p>' +
+          t.profile.paragraphs.map((p) => '<p class="prose">' + esc(p) + "</p>").join("") +
+          '<details class="extract"><summary>Original extraction · Education and career</summary>' +
+          t.profile.excerpts.map((text) => "<p>" + esc(text) + "</p>").join("") +
+          "</details>" +
+          educationRows(t.profile.codebook.education_experiences) +
+          "</section>" +
+          '<aside><h2>Research dossier</h2><div class="panel pad"><div class="kicker">Elite Search · Grok v6</div><p>Archived 7 November 2026. The source links were recorded during research. They may not support every detail.</p>' +
+          t.profile.sources
+            .map(
+              (url) => "<p>" + link(url, new URL(url).hostname + " · " + (url.includes("/history/") ? "EPA history" : "Archived profile")) + "</p>"
+            )
+            .join("") +
+          "<details><summary>Recorded search terms</summary>" +
+          t.profile.searches.map((terms) => "<p>" + esc(terms.join(" · ")) + "</p>").join("") +
+          "</details>" +
+          '<details><summary>Archive checksum</summary><p class="muted">' +
+          esc(t.hash) +
+          "</p></details><hr>" +
+          '<a class="outline" href="' +
+          esc(t.slug) +
+          '.json" download>' +
+          I("down") +
+          " Download biography JSON</a></div></aside></div>"
+        );
+      }
       function record(t) {
         header("explore");
         if (!t) return go("explore");
@@ -314,16 +359,16 @@
           mark(t) +
           btn("one:" + t.id, I("batch") + "Apply to a list", "primary") +
           "</div></div>" +
+          biography(t) +
           succession(t) +
           '<div class="split"><div><h2>Appointment</h2><div class="panel">' +
           Object.entries(columns)
-            .filter(([k]) => access || k !== "education")
             .map(
               ([key, label]) =>
                 '<div class="field"><span>' +
                 label +
                 "</span><b>" +
-                esc(date(t[key]) || (key === "education" && t.slug && !access ? "Invitation required" : "No archived value")) +
+                esc(date(t[key]) || "No archived value") +
                 "</b>" +
                 (t[key] ? btn("cite:" + t.id + ":" + key, I("source", 17), "plain", "Evidence for " + label) : "") +
                 "</div>"
@@ -353,11 +398,6 @@
           link(chronology, "EPA chronology") +
           "<p>Appointment dates and capacity. Each term has its own record.</p>" +
           (t.section ? link(bios + "#" + t.section, "EPA profile and portrait") : "") +
-          (t.slug
-            ? "<hr>" +
-              link(workspace + "?view=/examples/" + t.slug, "Open research dossier") +
-              "<p>Elite Search · Grok v6. View the original queries, retrieved pages and codebook. Career and education fields need review.</p>"
-            : "") +
           "<hr>" +
           btn("live:" + t.id, I("plus") + "Research with S²", "outline") +
           "</div></aside></div>" +
@@ -381,7 +421,7 @@
                   ? "This is the preceding row in the archived career list. Overlap or gaps may exist."
                   : "The archived codebook records this level.") +
                 " The archive does not establish a direct citation for this field.</p>" +
-                link(workspace + "?view=/examples/" + t.slug, "Inspect the archived dossier") +
+                link("#record/" + t.id, "Read biography and inspect evidence") +
                 '<p class="muted">Original SHA-256<br>' +
                 t.hash +
                 "</p>"
@@ -418,13 +458,12 @@
           '</div><p class="muted">Up to 1,000 rows. Use a name column and optional id and start (YYYY-MM-DD) columns to distinguish terms.</p></section>' +
           '<aside class="panel pad"><h2>Include fields</h2>' +
           Object.entries(columns)
-            .filter(([k]) => access || k !== "education")
             .map(
               ([k, v]) =>
                 '<label class="check"><input type="checkbox" value="' + k + '" ' + (fields.includes(k) ? "checked" : "") + ">" + v + "</label>"
             )
             .join("") +
-          '<p class="muted">Previous roles come from the two archived dossiers. Education requires an invitation and an available research host.</p>' +
+          '<p class="muted">Previous role and education are available for the two archived dossiers.</p>' +
           btn("preview", "Preview results" + I("right"), "primary wide") +
           '</aside></div><div id="preview"></div></div>';
         $("#names").oninput = (e) => {
@@ -575,7 +614,7 @@
                   : ["education", "prior"].includes(k)
                     ? {
                         kind: "unreviewed Grok v6",
-                        source: location.origin + workspace + "?view=/examples/" + t.slug,
+                        source: new URL("#record/" + t.id, document.baseURI).href,
                         sha256: t.hash,
                         method: k === "prior" ? "preceding career row" : "education_attainment",
                       }
@@ -706,7 +745,9 @@
             (result.status === "completed"
               ? "<p>Research outcome · " +
                 esc(result.outcome) +
-                '. Agent output requires review before reuse.</p><div class="panel">' +
+                ". Agent output requires review before reuse.</p>" +
+                educationRows(result.education) +
+                '<h2>Career timeline</h2><div class="panel">' +
                 (result.roles || [])
                   .map(
                     (r) =>
@@ -765,7 +806,7 @@
                 "<p>EPA chronology · 36 appointments<br>Elite Search · 2 historical dossiers<br>S² Searcher · " +
                   (live ? "Invitation loaded" : "Invitation required") +
                   "</p><p>Files are processed in this browser. Only saved batches, bookmarks and research links persist here. A live search sends one name to the research host.</p>" +
-                  link(workspace, "Biography workbench")
+                  link(chronology, "EPA chronology")
               );
               break;
             case "close":
@@ -875,9 +916,7 @@
       };
       try {
         const terms = await request("terms.json");
-        const archives = await Promise.all(
-          terms.filter((t) => t.slug).map((t) => hostedRequest("/api/historical-examples/" + t.slug).then((d) => d.historical_example))
-        );
+        const archives = await Promise.all(terms.filter((t) => t.slug).map((t) => request(t.slug + ".json")));
         all = terms.map((t) =>
           enrich(
             t,

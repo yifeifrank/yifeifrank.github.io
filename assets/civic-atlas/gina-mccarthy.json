@@ -1,0 +1,126 @@
+{
+  "slug": "gina-mccarthy",
+  "archive_provenance": {
+    "sha256": "712438b524ef908e67493b3cd07a5431da33d48a642327643ba83ab5e22843bd",
+    "run_series": "Grok v6",
+    "snapshot": "20261107"
+  },
+  "result": {
+    "paragraphs": [
+      "Regina “Gina” McCarthy was born in Brighton, Boston, in 1954 and grew up in Dorchester and Canton, Massachusetts. She attended Fontbonne Academy and studied social anthropology at the University of Massachusetts Boston, earning her bachelor’s degree in 1976. She completed a master’s degree at Tufts University in 1981, combining environmental health engineering with planning and policy.",
+      "McCarthy began working for the Canton Board of Health in 1980 as the town’s first full-time health agent. After a brief period reviewing plans in Stoughton, she joined the Massachusetts Hazardous Waste Facility Site Safety Council in 1985. She became its executive secretary in 1991. She later held policy and management posts in the state’s environmental affairs office and served as deputy secretary in the Office of Commonwealth Development.",
+      "In 2004 McCarthy moved to Connecticut to lead its Department of Environmental Protection. In 2009 she joined the US Environmental Protection Agency as assistant administrator for air and radiation. She became EPA administrator in July 2013 and served through January 2017.",
+      "After leaving the EPA, McCarthy advised Pegasus Capital Advisors and directed the Center for Climate, Health, and the Global Environment at Harvard’s public health school. She became president and CEO of the Natural Resources Defense Council in 2020. From 2021 to 2022, she served as national climate advisor at the White House."
+    ],
+    "excerpts": [
+      "Education: St. John's Elementary (Canton, MA; ~1954-1968); Fontbonne Academy HS (Milton, MA; ~1968-1972); BA Social Anthropology, UMass Boston (1976); MS Environmental Health Engineering/Planning/Policy, Tufts (1981); highest Master's.",
+      "Career: 1954-1976 student; 1976-1980 unemployed/odd jobs (switchboard Children's Hospital, lifeguard/waitress) + Tufts student; 1980-1984 Canton's 1st full-time health agent (inspections, PCB Toka-Renbe 1982); ~1984 brief Stoughton Health Dept plan review; 1985 MA Hazardous Waste Facility Site Safety Council (Dukakis); 1991 executive secretary council (Weld); 1994 executive dir admin council MA EOEA; 1999-2003 Undersecretary Policy EOEA (Cellucci/Weld/Romney); 2003-2004 Deputy Sec MA Office Commonwealth Development (Romney); 2004-2009 CT DEP Commissioner (Rell); 2009-2013 EPA Asst Admin Air/Radiation; 2013-2017 EPA Administrator; 2017 Pegasus Capital Advisors; 2018- Harvard T.H. Chan (dir); 2020- NRDC Pres/CEO; 2021-2022 White House Climate Advisor."
+    ],
+    "codebook": {
+      "education_attainment": "Master",
+      "education_experiences": [
+        {
+          "organization_name": "St. John's Elementary School",
+          "time_range": "1954.01-1968.12",
+          "education_level": "Elementary",
+          "major_or_field": "NA"
+        },
+        {
+          "organization_name": "Fontbonne Academy",
+          "time_range": "1968.09-1972.06",
+          "education_level": "High school",
+          "major_or_field": "NA"
+        },
+        {
+          "organization_name": "University of Massachusetts Boston",
+          "time_range": "1972.09-1976.06",
+          "education_level": "Bachelor",
+          "major_or_field": "Social Anthropology"
+        },
+        {
+          "organization_name": "Tufts University",
+          "time_range": "1979.01-1981.06",
+          "education_level": "Master",
+          "major_or_field": "Environmental Health Engineering/Planning/Policy"
+        }
+      ],
+      "occupation_experiences": [
+        {
+          "organization_name": "Canton Board of Health",
+          "time_range": "1980.01-1984.12",
+          "position_title": "First full-time health agent"
+        },
+        {
+          "organization_name": "Stoughton Health Dept",
+          "time_range": "1984.01-1984.12",
+          "position_title": "Plan review"
+        },
+        {
+          "organization_name": "MA Hazardous Waste Facility Site Safety Council",
+          "time_range": "1985.01-1990.12",
+          "position_title": "Member"
+        },
+        {
+          "organization_name": "MA Hazardous Waste Facility Site Safety Council",
+          "time_range": "1991.01-1993.12",
+          "position_title": "Executive secretary"
+        },
+        {
+          "organization_name": "MA Executive Office of Environmental Affairs",
+          "time_range": "1994.01-1998.12",
+          "position_title": "Executive director administrative council"
+        },
+        {
+          "organization_name": "MA Executive Office of Environmental Affairs",
+          "time_range": "1999.01-2003.12",
+          "position_title": "Undersecretary for Policy"
+        },
+        {
+          "organization_name": "MA Office of Commonwealth Development",
+          "time_range": "2003.01-2004.12",
+          "position_title": "Deputy Secretary"
+        },
+        {
+          "organization_name": "Connecticut Department of Environmental Protection",
+          "time_range": "2004.11-2009.06",
+          "position_title": "Commissioner"
+        },
+        {
+          "organization_name": "U.S. Environmental Protection Agency",
+          "time_range": "2009.06-2013.07",
+          "position_title": "Assistant Administrator for Air and Radiation"
+        },
+        {
+          "organization_name": "U.S. Environmental Protection Agency",
+          "time_range": "2013.07-2017.01",
+          "position_title": "Administrator"
+        },
+        {
+          "organization_name": "Pegasus Capital Advisors",
+          "time_range": "2017.01-2018.05",
+          "position_title": "Operating Advisor"
+        },
+        {
+          "organization_name": "Harvard T.H. Chan School of Public Health",
+          "time_range": "2018.05-Present",
+          "position_title": "Director, Center for Climate, Health, and the Global Environment; Professor of the Practice"
+        },
+        {
+          "organization_name": "Natural Resources Defense Council (NRDC)",
+          "time_range": "2020.01-2021.01",
+          "position_title": "President and CEO"
+        },
+        {
+          "organization_name": "White House",
+          "time_range": "2021.01-2022.09",
+          "position_title": "National Climate Advisor"
+        }
+      ]
+    },
+    "searches": [
+      ["Gina McCarthy", "EPA", "Administrator", "biography", "born", "education", "career", "timeline"],
+      ["Gina McCarthy", "party affiliation", "Democrat", "Republican", "registered voter", "political party"]
+    ],
+    "sources": ["https://www.epa.gov/history/epas-administrators", "https://19january2017snapshot.epa.gov/aboutepa/epas-administrator_.html"]
+  }
+}
