@@ -104,10 +104,45 @@ const fact = (date, org, title, note = "", urls = "") =>
   sources(urls) +
   "</div></div>";
 const date = (v, basis) => (v && basis !== "source_explicit" ? v + " (est.)" : v);
-const back = '<a href="#">← All results</a>';
+const org = $("#organizations");
+let returnHash = "",
+  rosterScroll = 0;
+org.addEventListener("click", (e) => {
+  if (e.target.closest("a[data-profile]")) {
+    returnHash = location.hash;
+    rosterScroll = window.scrollY;
+  }
+});
+$("#list").addEventListener("click", () => {
+  returnHash = "";
+});
+
 async function route() {
   const hash = location.hash;
+  const isOrg = /^#organizations(?:[/?]|$)/.test(hash);
+  document.body.classList.toggle("org-view", isOrg);
+  org.hidden = !isOrg;
+  if (!isOrg) org.replaceChildren();
+  $("#org-tab").setAttribute("aria-current", isOrg ? "page" : "false");
+  $("#people-tab").setAttribute("aria-current", isOrg ? "false" : "page");
+  if (isOrg) {
+    document.body.classList.remove("detail");
+    a.hidden = true;
+    window.scrollTo(0, 0);
+    try {
+      const { showOrganizations } = await import("./organizations.js?v=1");
+      if (location.hash !== hash) return;
+      await showOrganizations(org, hash, { read, esc, fmt, icon });
+      if (hash === returnHash && hash === location.hash) window.scrollTo(0, rosterScroll);
+    } catch (error) {
+      if (location.hash === hash)
+        org.innerHTML = '<p>Unable to load the roster. Reload to try again or <a href="#organizations">browse organizations</a>.</p>';
+    }
+    return;
+  }
+  const back = returnHash ? '<a href="' + esc(returnHash) + '">← Back to roster</a>' : '<a href="#">← All results</a>';
   if (!hash) {
+    returnHash = "";
     document.body.classList.remove("detail");
     a.hidden = true;
     $("#list").hidden = false;
