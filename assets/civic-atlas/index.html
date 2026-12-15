@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en">
   <head>
-<meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="referrer" content="no-referrer">
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <meta name="referrer" content="no-referrer" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <base href="/assets/civic-atlas/" />
@@ -15,1049 +15,977 @@
     <dialog id="modal"></dialog>
     <div id="toast" role="status"></div>
     <script type="module">
-import { icon as I } from './icons.js';
-import { chronology, bios, columns, enrich, lookup, match, parseRows, csv } from './model.js';
-const $ = (s) => document.querySelector(s),
-  main = $('main'),
-  modal = $('dialog');
-const esc = (v) =>
-  String(v ?? '')
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;');
-const btn = (action, text, cls = '', label = '') =>
-  '<button type="button" class="' +
-  cls +
-  '" data-do="' +
-  esc(action) +
-  '" ' +
-  (label ? 'aria-label="' + esc(label) + '" title="' + esc(label) + '"' : '') +
-  '>' +
-  text +
-  '</button>';
-const link = (url, text) =>
-  '<a target="_blank" rel="noopener noreferrer" href="' +
-  url +
-  '">' +
-  text +
-  ' ' +
-  I('out', 15) +
-  '</a>';
-const request = async (url, options) => {
-  const r = await fetch(url, options);
-  const d = await r.json();
-  if (!r.ok) throw Error(d.error || 'Request failed');
-  return d;
-};
-// The static site uses the existing public biography collection and opt-in relay.
-const workspace = '/assets/biography-workbench/';
-const inviteKey = 'biography-workbench.invitation';
-const invitation = new URLSearchParams(location.hash.slice(1)).get('invite');
-if (invitation) {
-  history.replaceState(null,'',location.pathname);
-  sessionStorage.setItem(inviteKey,invitation);
-}
-const access=sessionStorage.getItem(inviteKey);
-async function relay(path, options={}) {
-  if(!access) throw Error('Open your Civic Atlas invitation to use live research.');
-  const {relay:base}=await request(workspace+'catalog.json');
-  if(!/^https:\/\/[a-z0-9-]+\.gradio\.live$/.test(base)) throw Error('Invalid research host.');
-  const response=await fetch(base+path,{
-    method:options.method||'GET',body:options.body,redirect:'error',
-    signal:AbortSignal.timeout(15000),
-    headers:{Authorization:'Bearer '+access,...(options.body?{'Content-Type':'application/json'}:{})}
-  });
-  if(!response.headers.get('Content-Type')?.includes('application/json')) throw Error('Research host unavailable. Try again later.');
-  const data=await response.json();
-  if(!response.ok) throw Error(data.error||'Unable to contact the research host.');
-  return data;
-}
-async function hostedRequest(url,options) {
-  if(url==='/api/atlas')return {live:!!access};
-  if(url.startsWith('/api/historical-examples/')){
-    const slug=url.split('/').pop();
-    const record=await request(workspace+'cases/'+slug+'.json');
-    if(access){
-      try{
-        const full=await relay('/case/'+slug);
-        record.result.codebook.education_attainment=full.historical_example.result.codebook.education_attainment;
-      }catch{/* Keep the public career records available when the pilot is offline. */}
-    }
-    return {historical_example:record};
-  }
-  if(url.startsWith('/api/atlas/runs')){
-    const data=await relay(url.slice('/api/atlas'.length),options);
-    const report=data.result?.structured;
-    return {id:data.id,status:data.status,subject:data.subject,engine:data.engine,
-      outcome:report?.status,roles:report?.final_output?.occupation_experiences};
-  }
-  return request(url,options);
-}
-
-let timer;
-function toast(text) {
-  $('#toast').textContent = text;
-  clearTimeout(timer);
-  timer = setTimeout(() => ($('#toast').textContent = ''), 3800);
-}
-function get(key) {
-  return JSON.parse(localStorage.getItem('atlas1-' + key) || '[]');
-}
-function put(key, value) {
-  localStorage.setItem('atlas1-' + key, JSON.stringify(value));
-}
-const bookmarks = get('marks'),
-  jobs = get('jobs'),
-  batches = get('batches');
-let all = [],
-  live = false,
-  layout = 'grid',
-  filter = 'regular',
-  draft = '',
-  fields = Object.keys(columns).filter(k => access || k !== 'education'),
-  preview = null,
-  pollTimer,
-  activeRows = [];
-const find = (id) => all.find((t) => t.id === id);
-const date = (v) =>
-  v?.match(/^\d{4}-/)
-    ? new Date(v + 'T00:00:00Z').toLocaleDateString('en-US', {
-        month: 'short',
-        day: 'numeric',
-        year: 'numeric',
-        timeZone: 'UTC',
-      })
-    : v;
-const years = (t) =>
-  t.start.slice(0, 4) + ' – ' + (t.end.startsWith('Present') ? 'Present' : t.end.slice(0, 4));
-const hash = () => location.hash.slice(1).split('/');
-function go(route) {
-  if (location.hash === '#' + route) render();
-  else location.hash = route;
-}
-function mark(t) {
-  const on = bookmarks.includes(t.id);
-  return btn(
-    'mark:' + t.id,
-    I('book', 19),
-    'plain save ' + (on ? 'on' : ''),
-    (on ? 'Remove bookmark for ' : 'Bookmark ') + t.name,
-  );
-}
-function photo(t) {
-  return t.photo
-    ? '<img alt="" src="' + t.photo + '">'
-    : '<span class="initials">' +
-        esc(
-          t.name
-            .split(' ')
-            .map((x) => x[0])
-            .slice(0, 2)
-            .join(''),
-        ) +
-        '</span>';
-}
-function header(page) {
-  $('header').innerHTML =
-    '<div class="wrap bar"><a href="#explore" class="logo">' +
-    I('globe', 32) +
-    'Civic Atlas</a><nav>' +
-    [
-      ['explore', 'compass', 'Explore'],
-      ['batch', 'batch', 'Batch research'],
-      ['saved', 'book', 'Library'],
-    ]
-      .map(
-        ([k, i, label]) =>
-          '<a class="' + (page === k ? 'active' : '') + '" href="#' + k + '">' + I(i) + label + '</a>',
-      )
-      .join('') +
-    '</nav>' +
-    btn('host', '<i class="' + (live ? 'online' : '') + '"></i>Civic Atlas preview', 'host') +
-    '</div>';
-}
-function popup(title, body) {
-  modal.innerHTML =
-    '<div class="row"><h2>' +
-    title +
-    '</h2>' +
-    btn('close', I('close'), 'plain', 'Close') +
-    '</div>' +
-    body;
-  modal.showModal();
-}
-function clips() {
-  return (
-    '<div class="chips">' +
-    ['Gina McCarthy', 'Who led the EPA in 2009?', 'Carol Browner']
-      .map((s) => btn('ask:' + s, s, 'chip'))
-      .join('') +
-    '</div>'
-  );
-}
-function search(value = '') {
-  return (
-    '<form id="search">' +
-    I('search', 23) +
-    '<input aria-label="Search the collection" maxlength="180" placeholder="Search by name or year…" value="' +
-    esc(value) +
-    '"><button aria-label="Search">' +
-    I('right', 22) +
-    '</button></form>'
-  );
-}
-function explore(q) {
-  main.innerHTML =
-    (q
-      ? '<div class="wrap compact">' + search(q) + btn('home', 'Clear search', 'plain') + '</div>'
-      : '<section class="hero"><div class="wrap"><div class="kicker"><span></span> Open research collection</div><h1>Explore public office</h1><p>Look up officials, trace their careers, or research a list of names.</p>' +
-        search() +
-        clips() +
-        '</div></section>') +
-    '<section class="wrap collection"><div class="row controls"><div><h2>' +
-    (q ? 'Search results' : 'EPA administrators') +
-    ' <small id="count"></small></h2></div><div class="actions">' +
-    (!q
-      ? '<select id="filter" aria-label="Filter appointments">' +
-        [
-          ['regular', 'Administrators'],
-          ['all', 'All appointments'],
-          ['acting', 'Acting only'],
-          ['archive', 'With dossiers'],
-        ]
-          .map(
-            ([key, label]) =>
-              '<option value="' +
-              key +
-              '" ' +
-              (key === filter ? 'selected' : '') +
-              '>' +
-              label +
-              '</option>',
-          )
-          .join('') +
-        '</select>'
-      : '') +
-    '<div class="switch">' +
-    btn('grid', I('grid'), 'plain ' + (layout === 'grid' ? 'chosen' : ''), 'Grid view') +
-    btn('list', I('list'), 'plain ' + (layout === 'list' ? 'chosen' : ''), 'List view') +
-    '</div>' +
-    btn('group', I('batch') + 'Use in batch', 'outline') +
-    '</div></div><div id="results"></div></section>';
-  $('#search').onsubmit = (e) => {
-    e.preventDefault();
-    const text = $('#search input').value.trim();
-    go(text ? 'search/' + encodeURIComponent(text) : 'explore');
-  };
-  if ($('#filter'))
-    $('#filter').onchange = (e) => {
-      filter = e.target.value;
-      explore('');
-    };
-  activeRows = q
-    ? lookup(all, q)
-    : all.filter(
-        (t) =>
-          filter === 'all' ||
-          (filter === 'archive' ? t.slug : filter === 'acting' ? t.acting : !t.acting),
-      );
-  if (!q && filter === 'regular') activeRows.sort((a, b) => Number(!!b.slug) - Number(!!a.slug));
-  $('#count').textContent = activeRows.length;
-  const single = activeRows.length === 1 && activeRows[0];
-  let answer = '';
-  if (q) {
-    const data =
-      single &&
-      (/before|previous|prior/i.test(q)
-        ? single.prior
-        : /education|degree|study/i.test(q)
-          ? single.education
-          : single.role + ' · ' + date(single.start) + ' – ' + date(single.end));
-    answer =
-      '<div class="note row"><div>' +
-      (single
-        ? '<strong>' +
-          esc(single.name) +
-          '</strong> · ' +
-          esc(data || 'No archived answer for this field.')
-        : 'Matching appointments in the EPA collection') +
-      '<div class="muted">Local lookup by name and year. Open a record for evidence.</div></div>' +
-      btn('searchlive', I('plus') + 'New research', 'outline') +
-      '</div>';
-  }
-  $('#results').innerHTML = answer + cards(activeRows) + footer();
-  $('[data-do="group"]').disabled = !activeRows.length;
-}
-function cards(rows) {
-  if (!rows.length)
-    return '<div class="empty">No matching appointments. Try a name, a year, or start a new search with S².</div>';
-  return (
-    '<div class="cards ' +
-    layout +
-    '">' +
-    rows
-      .map(
-        (t) =>
-          '<article>' +
-          mark(t) +
-          '<a href="#record/' +
-          t.id +
-          '">' +
-          photo(t) +
-          '<div class="who"><h3>' +
-          esc(t.name) +
-          '</h3><div>' +
-          t.role +
-          '</div><div class="period">' +
-          years(t) +
-          '</div></div><div class="foot">' +
-          (t.slug
-            ? '<span class="tag">' + I('layers', 15) + ' Research dossier</span>'
-            : '<span>' + I('source', 15) + ' EPA record</span>') +
-          I('right') +
-          '</div></a></article>',
-      )
-      .join('') +
-    '</div>'
-  );
-}
-const footer = () =>
-  '<footer>Terms and portraits from ' +
-  link(chronology, 'US EPA chronology') +
-  ' and ' +
-  link(bios, 'administrator profiles') +
-  ' · Snapshot 15 Dec 2026 · “Present” refers to the snapshot.</footer>';
-function record(t) {
-  header('explore');
-  if (!t) return go('explore');
-  const more = all.filter((r) => r.id !== t.id && r.name === t.name);
-  main.innerHTML =
-    '<div class="wrap page">' +
-    btn('back', I('back') + 'Collection', 'plain') +
-    '<div class="intro row"><div class="profile">' +
-    photo(t) +
-    '<div><div class="kicker">United States · EPA</div><h1>' +
-    esc(t.name) +
-    '</h1>' +
-    t.role +
-    ' · ' +
-    years(t) +
-    '</div></div><div class="actions">' +
-    mark(t) +
-    btn('one:' + t.id, I('batch') + 'Apply to a list', 'primary') +
-    '</div></div>' +
-    succession(t) +
-    '<div class="split"><div><h2>Appointment</h2><div class="panel">' +
-    Object.entries(columns).filter(([k])=>access || k !== 'education')
-      .map(
-        ([key, label]) =>
-          '<div class="field"><span>' +
-          label +
-          '</span><b>' +
-          esc(date(t[key]) || (key==='education' && t.slug && !access ? 'Invitation required' : 'No archived value')) +
-          '</b>' +
-          (t[key]
-            ? btn('cite:' + t.id + ':' + key, I('source', 17), 'plain', 'Evidence for ' + label)
-            : '') +
-          '</div>',
-      )
-      .join('') +
-    '</div>' +
-    (more.length
-      ? '<p>Other terms · ' +
-        more
-          .map((r) => '<a href="#record/' + r.id + '">' + r.role + ' ' + years(r) + '</a>')
-          .join(' · ') +
-        '</p>'
-      : '') +
-    (t.roles.length
-      ? '<h2>Career timeline</h2><p class="muted">Grok v6 output · As recorded, including uncertain or overlapping dates.</p><div class="panel">' +
-        t.roles
-          .map(
-            (r) =>
-              '<div class="field"><span>' +
-              esc(r.time_range) +
-              '</span><div><b>' +
-              esc(r.position_title) +
-              '</b><div>' +
-              esc(r.organization_name) +
-              '</div></div></div>',
-          )
-          .join('') +
-        '</div>'
-      : '') +
-    '</div><aside><h2>Sources</h2><div class="panel pad">' +
-    link(chronology, 'EPA chronology') +
-    '<p>Appointment dates and capacity. Each term has its own record.</p>' +
-    (t.section ? link(bios + '#' + t.section, 'EPA profile and portrait') : '') +
-    (t.slug
-      ? '<hr>' +
-        link(workspace + '?view=/examples/' + t.slug, 'Open research dossier') +
-        '<p>Elite Search · Grok v6. View the original queries, retrieved pages and codebook. Career and education fields need review.</p>'
-      : '') +
-    '<hr>' +
-    btn('live:' + t.id, I('plus') + 'Research with S²', 'outline') +
-    '</div></aside></div>' +
-    footer() +
-    '</div>';
-}
-function cite(t, key) {
-  const archive = ['prior', 'education'].includes(key);
-  popup(
-    'Field evidence',
-    '<p>' +
-      esc(t.name) +
-      ' · ' +
-      columns[key] +
-      '</p><h3>' +
-      esc(t[key]) +
-      '</h3><hr>' +
-      (archive
-        ? '<p>Grok v6 · Unreviewed extraction. ' +
-          (key === 'prior'
-            ? 'This is the preceding row in the archived career list. Overlap or gaps may exist.'
-            : 'The archived codebook records this level.') +
-          ' The archive does not establish a direct citation for this field.</p>' +
-          link(workspace + '?view=/examples/' + t.slug, 'Inspect the archived dossier') +
-          '<p class="muted">Original SHA-256<br>' +
-          t.hash +
-          '</p>'
-        : '<p>US EPA · Chronology of EPA Administrators</p><blockquote>' +
-          esc(t.name) +
-          (t.acting ? ' (Acting)' : '') +
-          ' · ' +
-          date(t.start) +
-          ' – ' +
-          date(t.end) +
-          '</blockquote>' +
-          link(chronology, 'Open original table') +
-          '<p class="muted">Source dates normalized for display. Snapshot 15 Dec 2026.</p>'),
-  );
-}
-
-function useRows(rows) {
-  draft = csv([['name', 'start'], ...rows.map((t) => [t.name, t.start])]);
-  preview = null;
-  go('batch');
-}
-function batch() {
-  main.innerHTML =
-    '<div class="wrap page"><h1>Batch research</h1><p>Match names to EPA appointments. Only explicitly requested S² searches leave this workspace.</p>' +
-    '<div class="split"><section class="panel pad"><div class="row"><h2>Officeholders</h2>' +
-    btn('sample', 'Try sample', 'plain') +
-    '</div><textarea id="names" aria-label="Names" placeholder="One name per line, or paste a CSV…">' +
-    esc(draft) +
-    '</textarea>' +
-    '<div class="row"><label class="outline">' +
-    I('up') +
-    'Upload CSV<input id="file" class="sr" type="file" accept=".csv,.tsv,.txt"></label>' +
-    btn('clear', 'Clear', 'plain') +
-    '</div><p class="muted">Up to 1,000 rows. Use a name column and optional id and start (YYYY-MM-DD) columns to distinguish terms.</p></section>' +
-    '<aside class="panel pad"><h2>Include fields</h2>' +
-    Object.entries(columns).filter(([k])=>access || k !== 'education')
-      .map(
-        ([k, v]) =>
-          '<label class="check"><input type="checkbox" value="' +
-          k +
-          '" ' +
-          (fields.includes(k) ? 'checked' : '') +
-          '>' +
-          v +
-          '</label>',
-      )
-      .join('') +
-    '<p class="muted">Previous roles come from the two archived dossiers. Education requires an invitation and an available research host.</p>' +
-    btn('preview', 'Preview results' + I('right'), 'primary wide') +
-    '</aside></div><div id="preview"></div></div>';
-  $('#names').oninput = (e) => {
-    draft = e.target.value;
-    invalidate();
-  };
-  main.querySelectorAll('.check input').forEach(
-    (el) =>
-      (el.onchange = () => {
-        fields = [...document.querySelectorAll('.check input:checked')].map((e) => e.value);
-        invalidate();
-      }),
-  );
-  $('#file').onchange = async (e) => {
-    const f = e.target.files[0];
-    if (!f) return;
-    if (f.size > 500000) return toast('Choose a file under 500 KB.');
-    draft = await f.text();
-    batch();
-  };
-  if (preview) showTable(preview, true);
-}
-function invalidate() {
-  preview = null;
-  $('#preview').innerHTML = '';
-}
-function prepare() {
-  if (!fields.length) throw Error('Select at least one field.');
-  preview = {
-    id: crypto.randomUUID(),
-    created: new Date().toISOString(),
-    fields: [...fields],
-    rows: parseRows(draft).map((r) => {
-      const options = match(all, r.name, r.start);
-      return { ...r, term: options.length === 1 ? options[0].id : '' };
-    }),
-  };
-  showTable(preview, true);
-  $('#preview').scrollIntoView({ behavior: 'smooth' });
-}
-const status = (r, b) =>
-  r.term
-    ? b.fields.every((k) => find(r.term)?.[k])
-      ? 'Complete'
-      : 'Partial'
-    : match(all, r.name, r.start).length
-      ? 'Choose term'
-      : 'Unmatched';
-function showTable(b, editing) {
-  const matched = b.rows.filter((r) => r.term).length,
-    complete = b.rows.filter((r) => status(r, b) === 'Complete').length;
-  const content =
-    '<div class="row results"><div><h2>' +
-    b.rows.length +
-    (b.rows.length === 1 ? ' row' : ' rows') +
-    '</h2><p>' +
-    matched +
-    ' matched · ' +
-    complete +
-    ' fully populated · ' +
-    (b.rows.length - matched) +
-    ' unresolved</p></div><div class="actions">' +
-    (live ? btn('queue:' + b.id, I('plus') + 'Research rows', 'outline') : '') +
-    (editing
-      ? btn('store', I('book') + 'Save to library', 'outline')
-      : btn('edit:' + b.id, 'Edit list', 'outline')) +
-    btn('csv:' + b.id, I('down') + 'CSV', 'primary') +
-    btn('json:' + b.id, 'Evidence JSON', 'outline') +
-    '</div></div>' +
-    '<div class="tablebox"><table><thead><tr><th>ID</th><th>Input name</th><th>Match</th>' +
-    b.fields.map((k) => '<th>' + columns[k] + '</th>').join('') +
-    '<th>Research</th></tr></thead><tbody>' +
-    b.rows
-      .map((r, i) => {
-        const t = find(r.term),
-          options = match(all, r.name, r.start);
-        const choose =
-          editing && options.length > 1
-            ? '<select aria-label="Choose appointment for row ' +
-              (i + 1) +
-              '" data-pick="' +
-              i +
-              '"><option value="">Choose term</option>' +
-              options
-                .map(
-                  (o) =>
-                    '<option value="' +
-                    o.id +
-                    '" ' +
-                    (o.id === r.term ? 'selected' : '') +
-                    '>' +
-                    o.start +
-                    (o.acting ? ' acting' : '') +
-                    '</option>',
-                )
-                .join('') +
-              '</select>'
-            : status(r, b);
-        return (
-          '<tr><td>' +
-          esc(r.id) +
-          '</td><td>' +
-          (t ? '<a href="#record/' + t.id + '">' + esc(r.name) + '</a>' : esc(r.name)) +
-          '</td><td data-label="Match">' +
-          (choose.includes('<select')
-            ? choose
-            : '<span class="state ' + status(r, b).toLowerCase() + '">' + choose + '</span>') +
-          '</td>' +
-          b.fields
-            .map(
-              (k) =>
-                '<td data-label="' +
-                columns[k] +
-                '">' +
-                (t?.[k] ? btn('cite:' + t.id + ':' + k, esc(t[k]) + I('source', 14), 'cell') : '—') +
-                '</td>',
-            )
-            .join('') +
-          '<td data-label="Research">' +
-          btn('lookup:' + b.id + ':' + i, 'S² search', 'plain') +
-          '</td></tr>'
-        );
-      })
-      .join('') +
-    '</tbody></table></div><p class="muted">Select a value to see its evidence. A dash means no value is available. S² reports are saved separately for review.</p>';
-  if (editing) $('#preview').innerHTML = content;
-  else main.innerHTML = '<div class="wrap page"><a href="#saved">← Library</a>' + content + '</div>';
-  main.querySelectorAll('[data-pick]').forEach(
-    (el) =>
-      (el.onchange = () => {
-        b.rows[el.dataset.pick].term = el.value;
-        showTable(b, true);
-      }),
-  );
-}
-function exportRows(b, format) {
-  const records = b.rows.map((r) => {
-    const t = find(r.term);
-    return {
-      id: r.id,
-      input: r.name,
-      requestedStart: r.start,
-      matched: t?.name || '',
-      appointment: r.term,
-      status: status(r, b),
-      values: Object.fromEntries(b.fields.map((k) => [k, t?.[k] || null])),
-      evidence: Object.fromEntries(
-        b.fields.map((k) => [
-          k,
-          !t?.[k]
-            ? null
-            : ['education', 'prior'].includes(k)
-              ? {
-                  kind: 'unreviewed Grok v6',
-                  source: location.origin + workspace + '?view=/examples/' + t.slug,
-                  sha256: t.hash,
-                  method: k === 'prior' ? 'preceding career row' : 'education_attainment',
-                }
-              : { source: chronology, row: [t.name, t.role, t.start, t.end] },
-        ]),
-      ),
-    };
-  });
-  const text =
-    format === 'json'
-      ? JSON.stringify({ snapshot: '2026-12-15', created: b.created, records }, null, 2)
-      : csv([
-          [
-            'id',
-            'name',
-            'requested_start',
-            'matched_name',
-            'appointment_start',
-            'status',
-            ...b.fields,
-            ...b.fields.map((k) => k + '_source'),
-          ],
-          ...records.map((r) => [
-            r.id,
-            r.input,
-            r.requestedStart,
-            r.matched,
-            r.appointment,
-            r.status,
-            ...Object.values(r.values),
-            ...Object.values(r.evidence).map((e) => e?.source),
-          ]),
-        ]);
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(
-    new Blob([text], { type: format === 'json' ? 'application/json' : 'text/csv;charset=utf-8' }),
-  );
-  a.download = 'civic-atlas-' + b.id.slice(0, 8) + '.' + format;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-}
-function library() {
-  refreshJobs();
-  const saved = bookmarks.map(find).filter(Boolean);
-  main.innerHTML =
-    '<div class="wrap page"><h1>Library</h1><p>Saved in this browser. S² jobs continue on the research host after you close the tab.</p>' +
-    '<h2>Batches</h2>' +
-    (batches.length
-      ? batches
-          .map(
-            (b) =>
-              '<div class="row panel pad"><a href="#dataset/' +
-              b.id +
-              '">' +
-              esc(b.rows[0].name) +
-              ' · ' +
-              b.rows.length +
-              ' rows · ' +
-              new Date(b.created).toLocaleString() +
-              '</a>' +
-              btn('remove:' + b.id, 'Delete', 'plain') +
-              '</div>',
-          )
-          .join('')
-      : '<p><a href="#batch">Create your first batch →</a></p>') +
-    '<div class="row results"><h2>Research jobs</h2>' +
-    btn('research', I('plus') + 'New research', 'outline') +
-    '</div>' +
-    (jobs
-      .map(
-        (j) =>
-          '<a class="row panel pad" href="#job/' +
-          j.id +
-          '">' +
-          esc(j.name) +
-          '<span id="status-' +
-          j.id +
-          '">' +
-          esc(j.status) +
-          ' →</span></a>',
-      )
-      .join('') || '<p>No S² searches yet.</p>') +
-    '<div class="row results"><h2>Bookmarks</h2>' +
-    (saved.length ? btn('bookbatch', 'Use in batch', 'outline') : '') +
-    '</div>' +
-    (saved.length ? cards(saved) : '<p>Use the bookmark icon on an appointment to save it here.</p>') +
-    '</div>';
-}
-function research(name = '') {
-  popup(
-    'New biography search',
-    live
-      ? '<p>S² Searcher · Biography pilot</p><form id="launch"><label>Public officeholder<input id="subject" value="' +
-          esc(name) +
-          '" placeholder="Full name" minlength="2" maxlength="110" required></label>' +
-          '<p>This sends one name to the existing Codex and web search workflow. It uses your pilot quota and may incur provider charges. Only public career roles are shown here.</p><button class="primary">Start live search ' +
-          I('right') +
-          '</button><p role="alert"></p></form>'
-      : '<p>Live searches require an invitation. You can still match names, inspect sources and export the collection here.</p>',
-  );
-  if (live)
-    $('#launch').onsubmit = async (e) => {
-      e.preventDefault();
-      const form = e.target,
-        subject = form.querySelector('input').value.trim();
-      form.querySelector('button').disabled = true;
-      try {
-        const result = await submit(subject);
-        modal.close();
-        go('job/' + result.id);
-      } catch (err) {
-        form.querySelector('[role=alert]').textContent = err.message;
-        form.querySelector('button').disabled = false;
+      import { icon as I } from "./icons.js";
+      import { chronology, bios, columns, enrich, lookup, match, parseRows, csv } from "./model.js";
+      const $ = (s) => document.querySelector(s),
+        main = $("main"),
+        modal = $("dialog");
+      const esc = (v) =>
+        String(v ?? "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+      const btn = (action, text, cls = "", label = "") =>
+        '<button type="button" class="' +
+        cls +
+        '" data-do="' +
+        esc(action) +
+        '" ' +
+        (label ? 'aria-label="' + esc(label) + '" title="' + esc(label) + '"' : "") +
+        ">" +
+        text +
+        "</button>";
+      const link = (url, text) => '<a target="_blank" rel="noopener noreferrer" href="' + url + '">' + text + " " + I("out", 15) + "</a>";
+      const request = async (url, options) => {
+        const r = await fetch(url, options);
+        const d = await r.json();
+        if (!r.ok) throw Error(d.error || "Request failed");
+        return d;
+      };
+      // The static site uses the existing public biography collection and opt-in relay.
+      const workspace = "/assets/biography-workbench/";
+      const inviteKey = "biography-workbench.invitation";
+      const invitation = new URLSearchParams(location.hash.slice(1)).get("invite");
+      if (invitation) {
+        history.replaceState(null, "", location.pathname);
+        sessionStorage.setItem(inviteKey, invitation);
       }
-    };
-}
-async function job(id) {
-  if (!/^[a-f0-9]{32}$/.test(id)) return go('saved');
-  main.innerHTML =
-    '<section class="wrap page"><a href="#saved">← Library</a><div id="run">Checking research…</div></section>';
-  const el = $('#run');
-  try {
-    const result = await hostedRequest('/api/atlas/runs/' + id, { headers: { 'X-Atlas': '1' } });
-    if (!el.isConnected) return;
-    const saved = jobs.find((j) => j.id === id);
-    if (saved) {
-      saved.status = result.status;
-      put('jobs', jobs);
-    }
-    el.innerHTML =
-      '<h1>' +
-      esc(result.subject) +
-      '</h1><p>' +
-      esc(result.engine) +
-      ' · ' +
-      esc(result.status) +
-      ' · ' +
-      id +
-      '</p>' +
-      (result.status === 'completed'
-        ? '<p>Research outcome · ' +
-          esc(result.outcome) +
-          '. Agent output requires review before reuse.</p><div class="panel">' +
-          (result.roles || [])
-            .map(
-              (r) =>
-                '<div class="field"><span>' +
-                esc(r.time_range) +
-                '</span><div>' +
-                esc(r.position_title) +
-                ' · ' +
-                esc(r.organization_name) +
-                '</div></div>',
-            )
-            .join('') +
-          '</div>'
-        : result.status === 'failed'
-          ? '<p>No validated result was returned.</p>' + btn('research', 'New research', 'outline')
-          : '<p>Return to this link later. This page checks for updates automatically.</p>');
-    if (['queued', 'running'].includes(result.status)) pollTimer = setTimeout(() => job(id), 5000);
-  } catch (e) {
-    el.innerHTML = '<p>' + esc(e.message) + '</p>' + btn('refresh', 'Check again', 'outline');
-  }
-}
-
-function render() {
-  clearTimeout(pollTimer);
-  modal.close();
-  const [page, id] = hash();
-  header(
-    ['batch', 'saved'].includes(page) ? page : ['job', 'dataset'].includes(page) ? 'saved' : 'explore',
-  );
-  if (page === 'batch') batch();
-  else if (page === 'saved') library();
-  else if (page === 'job') job(id);
-  else if (page === 'dataset') {
-    const b = batches.find((x) => x.id === id);
-    if (b) showTable(b, false);
-    else go('saved');
-  } else if (page === 'record') record(find(id));
-  else explore(page === 'search' && id ? decodeURIComponent(id) : '');
-  document.title = ($('h1')?.innerText || 'Explore') + ' · Civic Atlas';
-  window.scrollTo(0, 0);
-}
-document.addEventListener('keydown', (e) => {
-  if (e.key === '/' && !modal.open && $('#search input') && e.target.tagName !== 'INPUT') {
-    e.preventDefault();
-    $('#search input').focus();
-  }
-});
-document.addEventListener('click', (e) => {
-  const el = e.target.closest('button[data-do]');
-  if (!el) return;
-  const [a, id, index] = el.dataset.do.split(':');
-  const b = preview?.id === id ? preview : batches.find((x) => x.id === id);
-  try {
-    switch (a) {
-      case 'host':
-        popup(
-          'Civic Atlas preview',
-          '<p>EPA chronology · 36 appointments<br>Elite Search · 2 historical dossiers<br>S² Searcher · ' +
-            (live ? 'Invitation loaded' : 'Invitation required') +
-            '</p><p>Files are processed in this browser. Only saved batches, bookmarks and research links persist here. A live search sends one name to the research host.</p>' +
-            link(workspace, 'Biography workbench'),
-        );
-        break;
-      case 'close':
-        modal.close();
-        break;
-      case 'ask':
-        go('search/' + encodeURIComponent(id));
-        break;
-      case 'home':
-      case 'back':
-        go('explore');
-        break;
-      case 'mark': {
-        const i = bookmarks.indexOf(id);
-        if (i >= 0) bookmarks.splice(i, 1);
-        else bookmarks.unshift(id);
-        put('marks', bookmarks);
-        el.outerHTML = mark(find(id));
-        toast(i < 0 ? 'Saved to library' : 'Bookmark removed');
-        if (hash()[0] === 'saved') library();
-        break;
+      const access = sessionStorage.getItem(inviteKey);
+      async function relay(path, options = {}) {
+        if (!access) throw Error("Open your Civic Atlas invitation to use live research.");
+        const { relay: base } = await request(workspace + "catalog.json");
+        if (!/^https:\/\/[a-z0-9-]+\.gradio\.live$/.test(base)) throw Error("Invalid research host.");
+        const response = await fetch(base + path, {
+          method: options.method || "GET",
+          body: options.body,
+          redirect: "error",
+          signal: AbortSignal.timeout(15000),
+          headers: { Authorization: "Bearer " + access, ...(options.body ? { "Content-Type": "application/json" } : {}) },
+        });
+        if (!response.headers.get("Content-Type")?.includes("application/json")) throw Error("Research host unavailable. Try again later.");
+        const data = await response.json();
+        if (!response.ok) throw Error(data.error || "Unable to contact the research host.");
+        return data;
       }
-      case 'list':
-      case 'grid':
-        layout = a;
-        explore(hash()[0] === 'search' ? decodeURIComponent(hash()[1] || '') : '');
-        break;
-      case 'bookbatch':
-        useRows(bookmarks.map(find));
-        break;
-      case 'group':
-        useRows(activeRows);
-        break;
-      case 'one':
-        useRows([find(id)]);
-        break;
-      case 'sample':
-        draft = 'name\nGina McCarthy\nCarol Browner\nAndrew Wheeler\nLisa Jackson\nJane Doe';
-        invalidate();
-        batch();
-        break;
-      case 'clear':
-        draft = '';
-        invalidate();
-        batch();
-        break;
-      case 'preview':
-        prepare();
-        break;
-      case 'cite':
-        cite(find(id), index);
-        break;
-      case 'store': {
-        const saved = structuredClone(preview);
-        saved.id = crypto.randomUUID();
-        put('batches', [saved, ...batches]);
-        batches.unshift(saved);
-        go('dataset/' + saved.id);
-        toast('Batch saved to your library');
-        break;
-      }
-      case 'edit':
-        fields = [...b.fields];
-        draft = csv([['id', 'name', 'start'], ...b.rows.map((r) => [r.id, r.name, r.term || r.start])]);
-        preview = null;
-        go('batch');
-        break;
-      case 'remove':
-        if (confirm('Delete this saved batch from your browser?')) {
-          batches.splice(batches.indexOf(b), 1);
-          put('batches', batches);
-          library();
+      async function hostedRequest(url, options) {
+        if (url === "/api/atlas") return { live: !!access };
+        if (url.startsWith("/api/historical-examples/")) {
+          const slug = url.split("/").pop();
+          const record = await request(workspace + "cases/" + slug + ".json");
+          if (access) {
+            try {
+              const full = await relay("/case/" + slug);
+              record.result.codebook.education_attainment = full.historical_example.result.codebook.education_attainment;
+            } catch {
+              /* Keep the public career records available when the pilot is offline. */
+            }
+          }
+          return { historical_example: record };
         }
-        break;
-      case 'csv':
-      case 'json':
-        exportRows(b, a);
-        break;
-      case 'searchlive':
-        research(activeRows.length === 1 ? activeRows[0].name : '');
-        break;
-      case 'research':
-        research();
-        break;
-      case 'queue':
-        queue(b);
-        break;
-      case 'lookup':
-        research(b.rows[index].name);
-        break;
-      case 'live':
-        research(find(id).name);
-        break;
-      case 'refresh':
-        render();
-        break;
-    }
-  } catch (error) {
-    toast(error.message);
-  }
-});
-modal.onclick = (e) => {
-  if (e.target === modal) {
-    const r = modal.getBoundingClientRect();
-    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
-      modal.close();
-  }
-};
-try {
-  const terms = await request('terms.json');
-  const archives = await Promise.all(
-    terms
-      .filter((t) => t.slug)
-      .map((t) => hostedRequest('/api/historical-examples/' + t.slug).then((d) => d.historical_example)),
-  );
-  all = terms.map((t) =>
-    enrich(
-      t,
-      archives.find((d) => d.slug === t.slug),
-    ),
-  );
-  live = (await hostedRequest('/api/atlas')).live;
-  window.onhashchange = render;
-  render();
-} catch (error) {
-  main.textContent = 'Unable to load Civic Atlas. ' + error.message;
-}
-
-function succession(t) {
-  const i = all.indexOf(t);
-  return (
-    '<section class="sequence">' +
-    [all[i + 1], t, all[i - 1]]
-      .map((a, j) =>
-        a
-          ? '<a href="#record/' +
-            a.id +
-            '" class="' +
-            (j === 1 ? 'current' : '') +
-            '"><small>' +
-            ['Previous term', 'Selected term', 'Next term'][j] +
-            '</small>' +
-            esc(a.name) +
-            (a.acting ? ' (acting)' : '') +
-            '<div>' +
-            date(a.start) +
-            ' – ' +
-            date(a.end) +
-            '</div></a>'
-          : '',
-      )
-      .join('') +
-    '</section>'
-  );
-}
-async function submit(subject) {
-  const result = await hostedRequest('/api/atlas/runs', {
-    method: 'POST',
-    headers: { 'X-Atlas': '1', 'Content-Type': 'application/json' },
-    body: JSON.stringify({ subject }),
-  });
-  jobs.unshift({ id: result.id, name: subject, status: result.status });
-  put('jobs', jobs);
-  return result;
-}
-async function refreshJobs() {
-  if (!live) return;
-  const pending = jobs.filter((j) => ['queued', 'running'].includes(j.status));
-  if (!pending.length) return;
-  await Promise.allSettled(
-    pending.map(async (j) => {
-      const result = await hostedRequest('/api/atlas/runs/' + j.id, { headers: { 'X-Atlas': '1' } });
-      j.status = result.status;
-      const el = document.getElementById('status-' + j.id);
-      if (el) el.textContent = j.status + ' →';
-    }),
-  );
-  put('jobs', jobs);
-  if (hash()[0] === 'saved') {
-    clearTimeout(pollTimer);
-    pollTimer = setTimeout(refreshJobs, 7000);
-  }
-}
-function queue(batch) {
-  const names = [...new Set(batch.rows.map((r) => r.name))];
-  popup(
-    'Research selected rows',
-    '<p>Choose up to five public officeholders. Each name starts a separate S² biography search with Codex and web access. Provider charges and the pilot’s daily limit apply. The host processes one job at a time.</p><form id="queue"><div class="choices">' +
-      names
-        .map(
-          (v, i) =>
-            '<label class="check"><input type="checkbox" value="' + i + '">' + esc(v) + '</label>',
-        )
-        .join('') +
-      '</div><p>Results appear in your library for review. Existing records stay unchanged.</p><button class="primary" disabled>Start live searches</button><p role="alert"></p></form>',
-  );
-  const form = $('#queue'),
-    submitBtn = form.querySelector('button'),
-    checks = [...form.querySelectorAll('input')];
-  form.onchange = () => {
-    const n = checks.filter((c) => c.checked).length;
-    submitBtn.disabled = n === 0;
-    submitBtn.textContent = n
-      ? 'Start ' + n + ' live search' + (n > 1 ? 'es' : '')
-      : 'Start live searches';
-    checks.forEach((c) => (c.disabled = !c.checked && n >= 5));
-  };
-  form.onsubmit = async (e) => {
-    e.preventDefault();
-    const chosen = checks.filter((c) => c.checked).slice(0, 5);
-    submitBtn.disabled = true;
-    checks.forEach((c) => (c.disabled = true));
-    let sent = 0;
-    try {
-      for (const c of chosen) {
-        if (!form.isConnected || !modal.open) return;
-        submitBtn.textContent = 'Sending ' + (sent + 1) + ' of ' + chosen.length + '…';
-        await submit(names[c.value]);
-        sent++;
+        if (url.startsWith("/api/atlas/runs")) {
+          const data = await relay(url.slice("/api/atlas".length), options);
+          const report = data.result?.structured;
+          return {
+            id: data.id,
+            status: data.status,
+            subject: data.subject,
+            engine: data.engine,
+            outcome: report?.status,
+            roles: report?.final_output?.occupation_experiences,
+          };
+        }
+        return request(url, options);
       }
-      if (form.isConnected && modal.open) {
+
+      let timer;
+      function toast(text) {
+        $("#toast").textContent = text;
+        clearTimeout(timer);
+        timer = setTimeout(() => ($("#toast").textContent = ""), 3800);
+      }
+      function get(key) {
+        return JSON.parse(localStorage.getItem("atlas1-" + key) || "[]");
+      }
+      function put(key, value) {
+        localStorage.setItem("atlas1-" + key, JSON.stringify(value));
+      }
+      const bookmarks = get("marks"),
+        jobs = get("jobs"),
+        batches = get("batches");
+      let all = [],
+        live = false,
+        layout = "grid",
+        filter = "regular",
+        draft = "",
+        fields = Object.keys(columns).filter((k) => access || k !== "education"),
+        preview = null,
+        pollTimer,
+        activeRows = [];
+      const find = (id) => all.find((t) => t.id === id);
+      const date = (v) =>
+        v?.match(/^\d{4}-/)
+          ? new Date(v + "T00:00:00Z").toLocaleDateString("en-US", {
+              month: "short",
+              day: "numeric",
+              year: "numeric",
+              timeZone: "UTC",
+            })
+          : v;
+      const years = (t) => t.start.slice(0, 4) + " – " + (t.end.startsWith("Present") ? "Present" : t.end.slice(0, 4));
+      const hash = () => location.hash.slice(1).split("/");
+      function go(route) {
+        if (location.hash === "#" + route) render();
+        else location.hash = route;
+      }
+      function mark(t) {
+        const on = bookmarks.includes(t.id);
+        return btn("mark:" + t.id, I("book", 19), "plain save " + (on ? "on" : ""), (on ? "Remove bookmark for " : "Bookmark ") + t.name);
+      }
+      function photo(t) {
+        return t.photo
+          ? '<img alt="" src="' + t.photo + '">'
+          : '<span class="initials">' +
+              esc(
+                t.name
+                  .split(" ")
+                  .map((x) => x[0])
+                  .slice(0, 2)
+                  .join("")
+              ) +
+              "</span>";
+      }
+      function header(page) {
+        $("header").innerHTML =
+          '<div class="wrap bar"><a href="#explore" class="logo">' +
+          I("globe", 32) +
+          "Civic Atlas</a><nav>" +
+          [
+            ["explore", "compass", "Explore"],
+            ["batch", "batch", "Batch research"],
+            ["saved", "book", "Library"],
+          ]
+            .map(([k, i, label]) => '<a class="' + (page === k ? "active" : "") + '" href="#' + k + '">' + I(i) + label + "</a>")
+            .join("") +
+          "</nav>" +
+          btn("host", '<i class="' + (live ? "online" : "") + '"></i>Civic Atlas preview', "host") +
+          "</div>";
+      }
+      function popup(title, body) {
+        modal.innerHTML = '<div class="row"><h2>' + title + "</h2>" + btn("close", I("close"), "plain", "Close") + "</div>" + body;
+        modal.showModal();
+      }
+      function clips() {
+        return (
+          '<div class="chips">' +
+          ["Gina McCarthy", "Who led the EPA in 2009?", "Carol Browner"].map((s) => btn("ask:" + s, s, "chip")).join("") +
+          "</div>"
+        );
+      }
+      function search(value = "") {
+        return (
+          '<form id="search">' +
+          I("search", 23) +
+          '<input aria-label="Search the collection" maxlength="180" placeholder="Search by name or year…" value="' +
+          esc(value) +
+          '"><button aria-label="Search">' +
+          I("right", 22) +
+          "</button></form>"
+        );
+      }
+      function explore(q) {
+        main.innerHTML =
+          (q
+            ? '<div class="wrap compact">' + search(q) + btn("home", "Clear search", "plain") + "</div>"
+            : '<section class="hero"><div class="wrap"><div class="kicker"><span></span> Open research collection</div><h1>Explore public office</h1><p>Look up officials, trace their careers, or research a list of names.</p>' +
+              search() +
+              clips() +
+              "</div></section>") +
+          '<section class="wrap collection"><div class="row controls"><div><h2>' +
+          (q ? "Search results" : "EPA administrators") +
+          ' <small id="count"></small></h2></div><div class="actions">' +
+          (!q
+            ? '<select id="filter" aria-label="Filter appointments">' +
+              [
+                ["regular", "Administrators"],
+                ["all", "All appointments"],
+                ["acting", "Acting only"],
+                ["archive", "With dossiers"],
+              ]
+                .map(([key, label]) => '<option value="' + key + '" ' + (key === filter ? "selected" : "") + ">" + label + "</option>")
+                .join("") +
+              "</select>"
+            : "") +
+          '<div class="switch">' +
+          btn("grid", I("grid"), "plain " + (layout === "grid" ? "chosen" : ""), "Grid view") +
+          btn("list", I("list"), "plain " + (layout === "list" ? "chosen" : ""), "List view") +
+          "</div>" +
+          btn("group", I("batch") + "Use in batch", "outline") +
+          '</div></div><div id="results"></div></section>';
+        $("#search").onsubmit = (e) => {
+          e.preventDefault();
+          const text = $("#search input").value.trim();
+          go(text ? "search/" + encodeURIComponent(text) : "explore");
+        };
+        if ($("#filter"))
+          $("#filter").onchange = (e) => {
+            filter = e.target.value;
+            explore("");
+          };
+        activeRows = q
+          ? lookup(all, q)
+          : all.filter((t) => filter === "all" || (filter === "archive" ? t.slug : filter === "acting" ? t.acting : !t.acting));
+        if (!q && filter === "regular") activeRows.sort((a, b) => Number(!!b.slug) - Number(!!a.slug));
+        $("#count").textContent = activeRows.length;
+        const single = activeRows.length === 1 && activeRows[0];
+        let answer = "";
+        if (q) {
+          const data =
+            single &&
+            (/before|previous|prior/i.test(q)
+              ? single.prior
+              : /education|degree|study/i.test(q)
+                ? single.education
+                : single.role + " · " + date(single.start) + " – " + date(single.end));
+          answer =
+            '<div class="note row"><div>' +
+            (single
+              ? "<strong>" + esc(single.name) + "</strong> · " + esc(data || "No archived answer for this field.")
+              : "Matching appointments in the EPA collection") +
+            '<div class="muted">Local lookup by name and year. Open a record for evidence.</div></div>' +
+            btn("searchlive", I("plus") + "New research", "outline") +
+            "</div>";
+        }
+        $("#results").innerHTML = answer + cards(activeRows) + footer();
+        $('[data-do="group"]').disabled = !activeRows.length;
+      }
+      function cards(rows) {
+        if (!rows.length) return '<div class="empty">No matching appointments. Try a name, a year, or start a new search with S².</div>';
+        return (
+          '<div class="cards ' +
+          layout +
+          '">' +
+          rows
+            .map(
+              (t) =>
+                "<article>" +
+                mark(t) +
+                '<a href="#record/' +
+                t.id +
+                '">' +
+                photo(t) +
+                '<div class="who"><h3>' +
+                esc(t.name) +
+                "</h3><div>" +
+                t.role +
+                '</div><div class="period">' +
+                years(t) +
+                '</div></div><div class="foot">' +
+                (t.slug ? '<span class="tag">' + I("layers", 15) + " Research dossier</span>" : "<span>" + I("source", 15) + " EPA record</span>") +
+                I("right") +
+                "</div></a></article>"
+            )
+            .join("") +
+          "</div>"
+        );
+      }
+      const footer = () =>
+        "<footer>Terms and portraits from " +
+        link(chronology, "US EPA chronology") +
+        " and " +
+        link(bios, "administrator profiles") +
+        " · Snapshot 15 Dec 2026 · “Present” refers to the snapshot.</footer>";
+      function record(t) {
+        header("explore");
+        if (!t) return go("explore");
+        const more = all.filter((r) => r.id !== t.id && r.name === t.name);
+        main.innerHTML =
+          '<div class="wrap page">' +
+          btn("back", I("back") + "Collection", "plain") +
+          '<div class="intro row"><div class="profile">' +
+          photo(t) +
+          '<div><div class="kicker">United States · EPA</div><h1>' +
+          esc(t.name) +
+          "</h1>" +
+          t.role +
+          " · " +
+          years(t) +
+          '</div></div><div class="actions">' +
+          mark(t) +
+          btn("one:" + t.id, I("batch") + "Apply to a list", "primary") +
+          "</div></div>" +
+          succession(t) +
+          '<div class="split"><div><h2>Appointment</h2><div class="panel">' +
+          Object.entries(columns)
+            .filter(([k]) => access || k !== "education")
+            .map(
+              ([key, label]) =>
+                '<div class="field"><span>' +
+                label +
+                "</span><b>" +
+                esc(date(t[key]) || (key === "education" && t.slug && !access ? "Invitation required" : "No archived value")) +
+                "</b>" +
+                (t[key] ? btn("cite:" + t.id + ":" + key, I("source", 17), "plain", "Evidence for " + label) : "") +
+                "</div>"
+            )
+            .join("") +
+          "</div>" +
+          (more.length
+            ? "<p>Other terms · " + more.map((r) => '<a href="#record/' + r.id + '">' + r.role + " " + years(r) + "</a>").join(" · ") + "</p>"
+            : "") +
+          (t.roles.length
+            ? '<h2>Career timeline</h2><p class="muted">Grok v6 output · As recorded, including uncertain or overlapping dates.</p><div class="panel">' +
+              t.roles
+                .map(
+                  (r) =>
+                    '<div class="field"><span>' +
+                    esc(r.time_range) +
+                    "</span><div><b>" +
+                    esc(r.position_title) +
+                    "</b><div>" +
+                    esc(r.organization_name) +
+                    "</div></div></div>"
+                )
+                .join("") +
+              "</div>"
+            : "") +
+          '</div><aside><h2>Sources</h2><div class="panel pad">' +
+          link(chronology, "EPA chronology") +
+          "<p>Appointment dates and capacity. Each term has its own record.</p>" +
+          (t.section ? link(bios + "#" + t.section, "EPA profile and portrait") : "") +
+          (t.slug
+            ? "<hr>" +
+              link(workspace + "?view=/examples/" + t.slug, "Open research dossier") +
+              "<p>Elite Search · Grok v6. View the original queries, retrieved pages and codebook. Career and education fields need review.</p>"
+            : "") +
+          "<hr>" +
+          btn("live:" + t.id, I("plus") + "Research with S²", "outline") +
+          "</div></aside></div>" +
+          footer() +
+          "</div>";
+      }
+      function cite(t, key) {
+        const archive = ["prior", "education"].includes(key);
+        popup(
+          "Field evidence",
+          "<p>" +
+            esc(t.name) +
+            " · " +
+            columns[key] +
+            "</p><h3>" +
+            esc(t[key]) +
+            "</h3><hr>" +
+            (archive
+              ? "<p>Grok v6 · Unreviewed extraction. " +
+                (key === "prior"
+                  ? "This is the preceding row in the archived career list. Overlap or gaps may exist."
+                  : "The archived codebook records this level.") +
+                " The archive does not establish a direct citation for this field.</p>" +
+                link(workspace + "?view=/examples/" + t.slug, "Inspect the archived dossier") +
+                '<p class="muted">Original SHA-256<br>' +
+                t.hash +
+                "</p>"
+              : "<p>US EPA · Chronology of EPA Administrators</p><blockquote>" +
+                esc(t.name) +
+                (t.acting ? " (Acting)" : "") +
+                " · " +
+                date(t.start) +
+                " – " +
+                date(t.end) +
+                "</blockquote>" +
+                link(chronology, "Open original table") +
+                '<p class="muted">Source dates normalized for display. Snapshot 15 Dec 2026.</p>')
+        );
+      }
+
+      function useRows(rows) {
+        draft = csv([["name", "start"], ...rows.map((t) => [t.name, t.start])]);
+        preview = null;
+        go("batch");
+      }
+      function batch() {
+        main.innerHTML =
+          '<div class="wrap page"><h1>Batch research</h1><p>Match names to EPA appointments. Only explicitly requested S² searches leave this workspace.</p>' +
+          '<div class="split"><section class="panel pad"><div class="row"><h2>Officeholders</h2>' +
+          btn("sample", "Try sample", "plain") +
+          '</div><textarea id="names" aria-label="Names" placeholder="One name per line, or paste a CSV…">' +
+          esc(draft) +
+          "</textarea>" +
+          '<div class="row"><label class="outline">' +
+          I("up") +
+          'Upload CSV<input id="file" class="sr" type="file" accept=".csv,.tsv,.txt"></label>' +
+          btn("clear", "Clear", "plain") +
+          '</div><p class="muted">Up to 1,000 rows. Use a name column and optional id and start (YYYY-MM-DD) columns to distinguish terms.</p></section>' +
+          '<aside class="panel pad"><h2>Include fields</h2>' +
+          Object.entries(columns)
+            .filter(([k]) => access || k !== "education")
+            .map(
+              ([k, v]) =>
+                '<label class="check"><input type="checkbox" value="' + k + '" ' + (fields.includes(k) ? "checked" : "") + ">" + v + "</label>"
+            )
+            .join("") +
+          '<p class="muted">Previous roles come from the two archived dossiers. Education requires an invitation and an available research host.</p>' +
+          btn("preview", "Preview results" + I("right"), "primary wide") +
+          '</aside></div><div id="preview"></div></div>';
+        $("#names").oninput = (e) => {
+          draft = e.target.value;
+          invalidate();
+        };
+        main.querySelectorAll(".check input").forEach(
+          (el) =>
+            (el.onchange = () => {
+              fields = [...document.querySelectorAll(".check input:checked")].map((e) => e.value);
+              invalidate();
+            })
+        );
+        $("#file").onchange = async (e) => {
+          const f = e.target.files[0];
+          if (!f) return;
+          if (f.size > 500000) return toast("Choose a file under 500 KB.");
+          draft = await f.text();
+          batch();
+        };
+        if (preview) showTable(preview, true);
+      }
+      function invalidate() {
+        preview = null;
+        $("#preview").innerHTML = "";
+      }
+      function prepare() {
+        if (!fields.length) throw Error("Select at least one field.");
+        preview = {
+          id: crypto.randomUUID(),
+          created: new Date().toISOString(),
+          fields: [...fields],
+          rows: parseRows(draft).map((r) => {
+            const options = match(all, r.name, r.start);
+            return { ...r, term: options.length === 1 ? options[0].id : "" };
+          }),
+        };
+        showTable(preview, true);
+        $("#preview").scrollIntoView({ behavior: "smooth" });
+      }
+      const status = (r, b) =>
+        r.term
+          ? b.fields.every((k) => find(r.term)?.[k])
+            ? "Complete"
+            : "Partial"
+          : match(all, r.name, r.start).length
+            ? "Choose term"
+            : "Unmatched";
+      function showTable(b, editing) {
+        const matched = b.rows.filter((r) => r.term).length,
+          complete = b.rows.filter((r) => status(r, b) === "Complete").length;
+        const content =
+          '<div class="row results"><div><h2>' +
+          b.rows.length +
+          (b.rows.length === 1 ? " row" : " rows") +
+          "</h2><p>" +
+          matched +
+          " matched · " +
+          complete +
+          " fully populated · " +
+          (b.rows.length - matched) +
+          ' unresolved</p></div><div class="actions">' +
+          (live ? btn("queue:" + b.id, I("plus") + "Research rows", "outline") : "") +
+          (editing ? btn("store", I("book") + "Save to library", "outline") : btn("edit:" + b.id, "Edit list", "outline")) +
+          btn("csv:" + b.id, I("down") + "CSV", "primary") +
+          btn("json:" + b.id, "Evidence JSON", "outline") +
+          "</div></div>" +
+          '<div class="tablebox"><table><thead><tr><th>ID</th><th>Input name</th><th>Match</th>' +
+          b.fields.map((k) => "<th>" + columns[k] + "</th>").join("") +
+          "<th>Research</th></tr></thead><tbody>" +
+          b.rows
+            .map((r, i) => {
+              const t = find(r.term),
+                options = match(all, r.name, r.start);
+              const choose =
+                editing && options.length > 1
+                  ? '<select aria-label="Choose appointment for row ' +
+                    (i + 1) +
+                    '" data-pick="' +
+                    i +
+                    '"><option value="">Choose term</option>' +
+                    options
+                      .map(
+                        (o) =>
+                          '<option value="' +
+                          o.id +
+                          '" ' +
+                          (o.id === r.term ? "selected" : "") +
+                          ">" +
+                          o.start +
+                          (o.acting ? " acting" : "") +
+                          "</option>"
+                      )
+                      .join("") +
+                    "</select>"
+                  : status(r, b);
+              return (
+                "<tr><td>" +
+                esc(r.id) +
+                "</td><td>" +
+                (t ? '<a href="#record/' + t.id + '">' + esc(r.name) + "</a>" : esc(r.name)) +
+                '</td><td data-label="Match">' +
+                (choose.includes("<select") ? choose : '<span class="state ' + status(r, b).toLowerCase() + '">' + choose + "</span>") +
+                "</td>" +
+                b.fields
+                  .map(
+                    (k) =>
+                      '<td data-label="' +
+                      columns[k] +
+                      '">' +
+                      (t?.[k] ? btn("cite:" + t.id + ":" + k, esc(t[k]) + I("source", 14), "cell") : "—") +
+                      "</td>"
+                  )
+                  .join("") +
+                '<td data-label="Research">' +
+                btn("lookup:" + b.id + ":" + i, "S² search", "plain") +
+                "</td></tr>"
+              );
+            })
+            .join("") +
+          '</tbody></table></div><p class="muted">Select a value to see its evidence. A dash means no value is available. S² reports are saved separately for review.</p>';
+        if (editing) $("#preview").innerHTML = content;
+        else main.innerHTML = '<div class="wrap page"><a href="#saved">← Library</a>' + content + "</div>";
+        main.querySelectorAll("[data-pick]").forEach(
+          (el) =>
+            (el.onchange = () => {
+              b.rows[el.dataset.pick].term = el.value;
+              showTable(b, true);
+            })
+        );
+      }
+      function exportRows(b, format) {
+        const records = b.rows.map((r) => {
+          const t = find(r.term);
+          return {
+            id: r.id,
+            input: r.name,
+            requestedStart: r.start,
+            matched: t?.name || "",
+            appointment: r.term,
+            status: status(r, b),
+            values: Object.fromEntries(b.fields.map((k) => [k, t?.[k] || null])),
+            evidence: Object.fromEntries(
+              b.fields.map((k) => [
+                k,
+                !t?.[k]
+                  ? null
+                  : ["education", "prior"].includes(k)
+                    ? {
+                        kind: "unreviewed Grok v6",
+                        source: location.origin + workspace + "?view=/examples/" + t.slug,
+                        sha256: t.hash,
+                        method: k === "prior" ? "preceding career row" : "education_attainment",
+                      }
+                    : { source: chronology, row: [t.name, t.role, t.start, t.end] },
+              ])
+            ),
+          };
+        });
+        const text =
+          format === "json"
+            ? JSON.stringify({ snapshot: "2026-12-15", created: b.created, records }, null, 2)
+            : csv([
+                ["id", "name", "requested_start", "matched_name", "appointment_start", "status", ...b.fields, ...b.fields.map((k) => k + "_source")],
+                ...records.map((r) => [
+                  r.id,
+                  r.input,
+                  r.requestedStart,
+                  r.matched,
+                  r.appointment,
+                  r.status,
+                  ...Object.values(r.values),
+                  ...Object.values(r.evidence).map((e) => e?.source),
+                ]),
+              ]);
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([text], { type: format === "json" ? "application/json" : "text/csv;charset=utf-8" }));
+        a.download = "civic-atlas-" + b.id.slice(0, 8) + "." + format;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      }
+      function library() {
+        refreshJobs();
+        const saved = bookmarks.map(find).filter(Boolean);
+        main.innerHTML =
+          '<div class="wrap page"><h1>Library</h1><p>Saved in this browser. S² jobs continue on the research host after you close the tab.</p>' +
+          "<h2>Batches</h2>" +
+          (batches.length
+            ? batches
+                .map(
+                  (b) =>
+                    '<div class="row panel pad"><a href="#dataset/' +
+                    b.id +
+                    '">' +
+                    esc(b.rows[0].name) +
+                    " · " +
+                    b.rows.length +
+                    " rows · " +
+                    new Date(b.created).toLocaleString() +
+                    "</a>" +
+                    btn("remove:" + b.id, "Delete", "plain") +
+                    "</div>"
+                )
+                .join("")
+            : '<p><a href="#batch">Create your first batch →</a></p>') +
+          '<div class="row results"><h2>Research jobs</h2>' +
+          btn("research", I("plus") + "New research", "outline") +
+          "</div>" +
+          (jobs
+            .map(
+              (j) =>
+                '<a class="row panel pad" href="#job/' +
+                j.id +
+                '">' +
+                esc(j.name) +
+                '<span id="status-' +
+                j.id +
+                '">' +
+                esc(j.status) +
+                " →</span></a>"
+            )
+            .join("") || "<p>No S² searches yet.</p>") +
+          '<div class="row results"><h2>Bookmarks</h2>' +
+          (saved.length ? btn("bookbatch", "Use in batch", "outline") : "") +
+          "</div>" +
+          (saved.length ? cards(saved) : "<p>Use the bookmark icon on an appointment to save it here.</p>") +
+          "</div>";
+      }
+      function research(name = "") {
+        popup(
+          "New biography search",
+          live
+            ? '<p>S² Searcher · Biography pilot</p><form id="launch"><label>Public officeholder<input id="subject" value="' +
+                esc(name) +
+                '" placeholder="Full name" minlength="2" maxlength="110" required></label>' +
+                '<p>This sends one name to the existing Codex and web search workflow. It uses your pilot quota and may incur provider charges. Only public career roles are shown here.</p><button class="primary">Start live search ' +
+                I("right") +
+                '</button><p role="alert"></p></form>'
+            : "<p>Live searches require an invitation. You can still match names, inspect sources and export the collection here.</p>"
+        );
+        if (live)
+          $("#launch").onsubmit = async (e) => {
+            e.preventDefault();
+            const form = e.target,
+              subject = form.querySelector("input").value.trim();
+            form.querySelector("button").disabled = true;
+            try {
+              const result = await submit(subject);
+              modal.close();
+              go("job/" + result.id);
+            } catch (err) {
+              form.querySelector("[role=alert]").textContent = err.message;
+              form.querySelector("button").disabled = false;
+            }
+          };
+      }
+      async function job(id) {
+        if (!/^[a-f0-9]{32}$/.test(id)) return go("saved");
+        main.innerHTML = '<section class="wrap page"><a href="#saved">← Library</a><div id="run">Checking research…</div></section>';
+        const el = $("#run");
+        try {
+          const result = await hostedRequest("/api/atlas/runs/" + id, { headers: { "X-Atlas": "1" } });
+          if (!el.isConnected) return;
+          const saved = jobs.find((j) => j.id === id);
+          if (saved) {
+            saved.status = result.status;
+            put("jobs", jobs);
+          }
+          el.innerHTML =
+            "<h1>" +
+            esc(result.subject) +
+            "</h1><p>" +
+            esc(result.engine) +
+            " · " +
+            esc(result.status) +
+            " · " +
+            id +
+            "</p>" +
+            (result.status === "completed"
+              ? "<p>Research outcome · " +
+                esc(result.outcome) +
+                '. Agent output requires review before reuse.</p><div class="panel">' +
+                (result.roles || [])
+                  .map(
+                    (r) =>
+                      '<div class="field"><span>' +
+                      esc(r.time_range) +
+                      "</span><div>" +
+                      esc(r.position_title) +
+                      " · " +
+                      esc(r.organization_name) +
+                      "</div></div>"
+                  )
+                  .join("") +
+                "</div>"
+              : result.status === "failed"
+                ? "<p>No validated result was returned.</p>" + btn("research", "New research", "outline")
+                : "<p>Return to this link later. This page checks for updates automatically.</p>");
+          if (["queued", "running"].includes(result.status)) pollTimer = setTimeout(() => job(id), 5000);
+        } catch (e) {
+          el.innerHTML = "<p>" + esc(e.message) + "</p>" + btn("refresh", "Check again", "outline");
+        }
+      }
+
+      function render() {
+        clearTimeout(pollTimer);
         modal.close();
-        go('saved');
-        toast(sent + ' submitted to S²');
+        const [page, id] = hash();
+        header(["batch", "saved"].includes(page) ? page : ["job", "dataset"].includes(page) ? "saved" : "explore");
+        if (page === "batch") batch();
+        else if (page === "saved") library();
+        else if (page === "job") job(id);
+        else if (page === "dataset") {
+          const b = batches.find((x) => x.id === id);
+          if (b) showTable(b, false);
+          else go("saved");
+        } else if (page === "record") record(find(id));
+        else explore(page === "search" && id ? decodeURIComponent(id) : "");
+        document.title = ($("h1")?.innerText || "Explore") + " · Civic Atlas";
+        window.scrollTo(0, 0);
       }
-    } catch (err) {
-      form.querySelector('[role=alert]').textContent = sent + ' submitted. ' + err.message;
-    }
-  };
-}
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "/" && !modal.open && $("#search input") && e.target.tagName !== "INPUT") {
+          e.preventDefault();
+          $("#search input").focus();
+        }
+      });
+      document.addEventListener("click", (e) => {
+        const el = e.target.closest("button[data-do]");
+        if (!el) return;
+        const [a, id, index] = el.dataset.do.split(":");
+        const b = preview?.id === id ? preview : batches.find((x) => x.id === id);
+        try {
+          switch (a) {
+            case "host":
+              popup(
+                "Civic Atlas preview",
+                "<p>EPA chronology · 36 appointments<br>Elite Search · 2 historical dossiers<br>S² Searcher · " +
+                  (live ? "Invitation loaded" : "Invitation required") +
+                  "</p><p>Files are processed in this browser. Only saved batches, bookmarks and research links persist here. A live search sends one name to the research host.</p>" +
+                  link(workspace, "Biography workbench")
+              );
+              break;
+            case "close":
+              modal.close();
+              break;
+            case "ask":
+              go("search/" + encodeURIComponent(id));
+              break;
+            case "home":
+            case "back":
+              go("explore");
+              break;
+            case "mark": {
+              const i = bookmarks.indexOf(id);
+              if (i >= 0) bookmarks.splice(i, 1);
+              else bookmarks.unshift(id);
+              put("marks", bookmarks);
+              el.outerHTML = mark(find(id));
+              toast(i < 0 ? "Saved to library" : "Bookmark removed");
+              if (hash()[0] === "saved") library();
+              break;
+            }
+            case "list":
+            case "grid":
+              layout = a;
+              explore(hash()[0] === "search" ? decodeURIComponent(hash()[1] || "") : "");
+              break;
+            case "bookbatch":
+              useRows(bookmarks.map(find));
+              break;
+            case "group":
+              useRows(activeRows);
+              break;
+            case "one":
+              useRows([find(id)]);
+              break;
+            case "sample":
+              draft = "name\nGina McCarthy\nCarol Browner\nAndrew Wheeler\nLisa Jackson\nJane Doe";
+              invalidate();
+              batch();
+              break;
+            case "clear":
+              draft = "";
+              invalidate();
+              batch();
+              break;
+            case "preview":
+              prepare();
+              break;
+            case "cite":
+              cite(find(id), index);
+              break;
+            case "store": {
+              const saved = structuredClone(preview);
+              saved.id = crypto.randomUUID();
+              put("batches", [saved, ...batches]);
+              batches.unshift(saved);
+              go("dataset/" + saved.id);
+              toast("Batch saved to your library");
+              break;
+            }
+            case "edit":
+              fields = [...b.fields];
+              draft = csv([["id", "name", "start"], ...b.rows.map((r) => [r.id, r.name, r.term || r.start])]);
+              preview = null;
+              go("batch");
+              break;
+            case "remove":
+              if (confirm("Delete this saved batch from your browser?")) {
+                batches.splice(batches.indexOf(b), 1);
+                put("batches", batches);
+                library();
+              }
+              break;
+            case "csv":
+            case "json":
+              exportRows(b, a);
+              break;
+            case "searchlive":
+              research(activeRows.length === 1 ? activeRows[0].name : "");
+              break;
+            case "research":
+              research();
+              break;
+            case "queue":
+              queue(b);
+              break;
+            case "lookup":
+              research(b.rows[index].name);
+              break;
+            case "live":
+              research(find(id).name);
+              break;
+            case "refresh":
+              render();
+              break;
+          }
+        } catch (error) {
+          toast(error.message);
+        }
+      });
+      modal.onclick = (e) => {
+        if (e.target === modal) {
+          const r = modal.getBoundingClientRect();
+          if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) modal.close();
+        }
+      };
+      try {
+        const terms = await request("terms.json");
+        const archives = await Promise.all(
+          terms.filter((t) => t.slug).map((t) => hostedRequest("/api/historical-examples/" + t.slug).then((d) => d.historical_example))
+        );
+        all = terms.map((t) =>
+          enrich(
+            t,
+            archives.find((d) => d.slug === t.slug)
+          )
+        );
+        live = (await hostedRequest("/api/atlas")).live;
+        window.onhashchange = render;
+        render();
+      } catch (error) {
+        main.textContent = "Unable to load Civic Atlas. " + error.message;
+      }
 
-</script>
+      function succession(t) {
+        const i = all.indexOf(t);
+        return (
+          '<section class="sequence">' +
+          [all[i + 1], t, all[i - 1]]
+            .map((a, j) =>
+              a
+                ? '<a href="#record/' +
+                  a.id +
+                  '" class="' +
+                  (j === 1 ? "current" : "") +
+                  '"><small>' +
+                  ["Previous term", "Selected term", "Next term"][j] +
+                  "</small>" +
+                  esc(a.name) +
+                  (a.acting ? " (acting)" : "") +
+                  "<div>" +
+                  date(a.start) +
+                  " – " +
+                  date(a.end) +
+                  "</div></a>"
+                : ""
+            )
+            .join("") +
+          "</section>"
+        );
+      }
+      async function submit(subject) {
+        const result = await hostedRequest("/api/atlas/runs", {
+          method: "POST",
+          headers: { "X-Atlas": "1", "Content-Type": "application/json" },
+          body: JSON.stringify({ subject }),
+        });
+        jobs.unshift({ id: result.id, name: subject, status: result.status });
+        put("jobs", jobs);
+        return result;
+      }
+      async function refreshJobs() {
+        if (!live) return;
+        const pending = jobs.filter((j) => ["queued", "running"].includes(j.status));
+        if (!pending.length) return;
+        await Promise.allSettled(
+          pending.map(async (j) => {
+            const result = await hostedRequest("/api/atlas/runs/" + j.id, { headers: { "X-Atlas": "1" } });
+            j.status = result.status;
+            const el = document.getElementById("status-" + j.id);
+            if (el) el.textContent = j.status + " →";
+          })
+        );
+        put("jobs", jobs);
+        if (hash()[0] === "saved") {
+          clearTimeout(pollTimer);
+          pollTimer = setTimeout(refreshJobs, 7000);
+        }
+      }
+      function queue(batch) {
+        const names = [...new Set(batch.rows.map((r) => r.name))];
+        popup(
+          "Research selected rows",
+          '<p>Choose up to five public officeholders. Each name starts a separate S² biography search with Codex and web access. Provider charges and the pilot’s daily limit apply. The host processes one job at a time.</p><form id="queue"><div class="choices">' +
+            names.map((v, i) => '<label class="check"><input type="checkbox" value="' + i + '">' + esc(v) + "</label>").join("") +
+            '</div><p>Results appear in your library for review. Existing records stay unchanged.</p><button class="primary" disabled>Start live searches</button><p role="alert"></p></form>'
+        );
+        const form = $("#queue"),
+          submitBtn = form.querySelector("button"),
+          checks = [...form.querySelectorAll("input")];
+        form.onchange = () => {
+          const n = checks.filter((c) => c.checked).length;
+          submitBtn.disabled = n === 0;
+          submitBtn.textContent = n ? "Start " + n + " live search" + (n > 1 ? "es" : "") : "Start live searches";
+          checks.forEach((c) => (c.disabled = !c.checked && n >= 5));
+        };
+        form.onsubmit = async (e) => {
+          e.preventDefault();
+          const chosen = checks.filter((c) => c.checked).slice(0, 5);
+          submitBtn.disabled = true;
+          checks.forEach((c) => (c.disabled = true));
+          let sent = 0;
+          try {
+            for (const c of chosen) {
+              if (!form.isConnected || !modal.open) return;
+              submitBtn.textContent = "Sending " + (sent + 1) + " of " + chosen.length + "…";
+              await submit(names[c.value]);
+              sent++;
+            }
+            if (form.isConnected && modal.open) {
+              modal.close();
+              go("saved");
+              toast(sent + " submitted to S²");
+            }
+          } catch (err) {
+            form.querySelector("[role=alert]").textContent = sent + " submitted. " + err.message;
+          }
+        };
+      }
+    </script>
   </body>
 </html>

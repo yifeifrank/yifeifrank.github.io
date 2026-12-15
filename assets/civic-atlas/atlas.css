@@ -192,7 +192,7 @@ nav .active {
   color: var(--green);
 }
 nav .active:after {
-  content: '';
+  content: "";
   position: absolute;
   bottom: 0;
   left: 0;
@@ -231,7 +231,7 @@ i.online {
   isolation: isolate;
 }
 .hero .wrap:before {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0 -12% 0 auto;
   width: 64%;
@@ -886,7 +886,7 @@ th:nth-child(2) {
   font-size: 15px;
 }
 .sequence a:before {
-  content: '';
+  content: "";
   position: absolute;
   top: -6px;
   left: 0;
@@ -958,10 +958,10 @@ td select {
   padding: 3px;
   gap: 6px;
 }
-td[data-label='Previous listed role'] .cell {
+td[data-label="Previous listed role"] .cell {
   min-width: 154px;
 }
-td[data-label='Research'] button {
+td[data-label="Research"] button {
   font-size: 13px;
 }
 tr:hover td {
@@ -1032,7 +1032,7 @@ tr:hover td {
     overflow-wrap: anywhere;
   }
   td:first-child:before {
-    content: '#';
+    content: "#";
   }
   td:nth-child(2) {
     position: static;
@@ -1061,7 +1061,7 @@ tr:hover td {
     text-align: right;
     min-height: 22px;
   }
-  td[data-label='Previous listed role'] .cell {
+  td[data-label="Previous listed role"] .cell {
     min-width: 0;
   }
   .actions button {
@@ -1089,7 +1089,7 @@ tr:hover td {
     font-size: 11px;
   }
 }
-td[data-label$='date'] .cell {
+td[data-label$="date"] .cell {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
