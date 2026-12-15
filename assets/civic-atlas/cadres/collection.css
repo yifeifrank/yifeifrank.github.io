@@ -373,3 +373,46 @@ body.detail .intro {
     grid-column: 1/-1;
   }
 }
+.cadre-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 16px;
+}
+.cadre-tabs a {
+  padding: 9px 14px;
+  background: white;
+  color: var(--green);
+  border: 1px solid #bacac3;
+  border-radius: 9px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+}
+.cadre-tabs a:hover {
+  background: var(--pale);
+}
+.cadre-tabs [aria-current],
+.cadre-tabs [aria-current]:hover {
+  color: white;
+  background: var(--green);
+  border-color: var(--green);
+}
+.cadre-tabs b {
+  padding-left: 6px;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 740px) {
+  .cadre-tabs a {
+    flex: auto;
+    font-size: 14px;
+    text-align: center;
+    padding: 9px 7px;
+  }
+  .downloads {
+    flex-wrap: wrap;
+  }
+  .orgrows .entry {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}

@@ -29,6 +29,7 @@ function draw() {
   const rows = all.filter(
     ([id, name, aliases, g, psc, m, , , , , members, careers]) =>
       (v === "all" ||
+        (v === "cadres" && g !== "committee_only") ||
         (v === "membership" && members > 0) ||
         (v === "career" && careers > 0) ||
         g === v ||
@@ -64,8 +65,8 @@ function draw() {
         "</a>"
     )
     .join("");
-  $(".pager").style.display = max > 1 ? "flex" : "none";
-  $(".pager span").textContent = fmt(page + 1) + " / " + fmt(max);
+  $("#list .pager").style.display = max > 1 ? "flex" : "none";
+  $("#list .pager span").textContent = fmt(page + 1) + " / " + fmt(max);
   $("#prev").disabled = !page;
   $("#next").disabled = page + 1 >= max;
 }
@@ -130,7 +131,7 @@ async function route() {
     a.hidden = true;
     window.scrollTo(0, 0);
     try {
-      const { showOrganizations } = await import("./organizations.js?v=1");
+      const { showOrganizations } = await import("./organizations.js?v=2");
       if (location.hash !== hash) return;
       await showOrganizations(org, hash, { read, esc, fmt, icon });
       if (hash === returnHash && hash === location.hash) window.scrollTo(0, rosterScroll);
