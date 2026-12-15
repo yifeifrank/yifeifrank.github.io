@@ -192,10 +192,13 @@ async function route() {
     a.innerHTML = back + "<p>Unable to open this record. Reload to try again.</p>";
   }
 }
-try {
-  all = await read("profiles");
-  window.addEventListener("hashchange", route);
-  route();
-} catch {
-  $(".results").textContent = "Unable to load profiles. Reload or use the CSV download.";
+async function loadProfiles() {
+  try {
+    all = await read("profiles");
+    window.addEventListener("hashchange", route);
+    route();
+  } catch {
+    $(".results").textContent = "Unable to load profiles. Reload or use the CSV download.";
+  }
 }
+loadProfiles();
