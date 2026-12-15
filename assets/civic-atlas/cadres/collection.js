@@ -16,7 +16,7 @@ const esc = (v) =>
 const fmt = (n) => n.toLocaleString("en-US"),
   groups = { both: "Both collections", cadre_only: "Cadre only", committee_only: "Committee only" };
 const read = async (file) => {
-  const r = await fetch(file + ".txt");
+  const r = await fetch(file + (file === "profiles" ? ".txt?v=2" : ".txt"));
   if (!r.ok) throw Error(r.status);
   return r.json();
 };
@@ -27,8 +27,13 @@ function draw() {
   const q = search.value.trim().toLowerCase(),
     v = filter.value;
   const rows = all.filter(
-    ([id, name, aliases, g, psc, m]) =>
-      (v === "all" || g === v || (v === "psc" && psc) || (v === "mg" && m)) &&
+    ([id, name, aliases, g, psc, m, total, , , , members]) =>
+      (v === "all" ||
+        (v === "membership" && members > 0) ||
+        (v === "appointment" && total > members) ||
+        g === v ||
+        (v === "psc" && psc) ||
+        (v === "mg" && m)) &&
       (!q || name.toLowerCase().includes(q) || aliases.toLowerCase().includes(q) || id.includes(q))
   );
   const n = rows.length,
@@ -39,7 +44,7 @@ function draw() {
   $("#rows").innerHTML = rows
     .slice(page * size, page * size + size)
     .map(
-      ([id, name, , g, , m, count, office, , year]) =>
+      ([id, name, , g, , m, count, office, , year, members]) =>
         '<a class="entry" href="#' +
         encodeURIComponent(id) +
         '"><span><b>' +
@@ -50,9 +55,12 @@ function draw() {
         "</span></span><span>" +
         esc(office || "No linked office") +
         '</span><span class="sub">' +
-        count +
-        " observation" +
-        (count === 1 ? "" : "s") +
+        ([
+          members ? members + " membership" + (members === 1 ? "" : "s") : "",
+          count > members ? count - members + " appointment" + (count - members === 1 ? "" : "s") : "",
+        ]
+          .filter(Boolean)
+          .join(" · ") || "No linked records") +
         (m ? "<span> Dated status evidence</span>" : "") +
         "</span>" +
         icon("right") +
@@ -127,6 +135,8 @@ async function route() {
     const [p, o, m, w, c] = (await read("profiles-" + row[8]))[id];
     if (hash !== location.hash) return;
     document.title = p.name + " · Civic Atlas";
+    const memberships = o.filter((r) => r[12] !== "cadre"),
+      appointments = o.filter((r) => r[12] === "cadre");
     const review = w.some((x) => x[1] === "review");
     a.innerHTML =
       back +
@@ -156,29 +166,37 @@ async function route() {
             .map(([d, t, g, r, u]) => fact(d, g, r, t === "个人身份明文" ? "Explicit individual evidence" : "Office and contemporaneous rule", u))
             .join("")
         : "<p>No dated status record is linked to this profile. Membership alone does not establish status.</p>") +
-      "<h3>Appointments and memberships · " +
-      o.length +
+      '<section id="memberships"><h3>Committee memberships · ' +
+      memberships.length +
       "</h3>" +
-      (o.length ? "" : "<p>No assigned observations.</p>") +
-      o
-        .map(([g, r, t, s, e, d, sl, sh, el, eh, proxy, fallback, origin]) =>
-          fact(
-            t || span(s, e) || (d ? "Observed " + d : ""),
-            g,
-            r,
-            [
-              origin === "cadre" ? "Appointment" : "Committee membership",
-              d && (s || e) ? "Observed " + d : "",
-              sl ? "Start " + bounds(sl, sh) : "",
-              el ? "End " + bounds(el, eh) : "",
-              proxy === "True" ? "Proxy start" : "",
-              fallback === "True" ? "Term-end fallback" : "",
-            ]
-              .filter(Boolean)
-              .join(" · ")
-          )
-        )
-        .join("") +
+      (memberships.length
+        ? memberships
+            .map(([g, r, t, , , , sl, sh, el, eh, proxy, fallback]) =>
+              fact(
+                t,
+                g,
+                r,
+                [
+                  sl ? "Start " + bounds(sl, sh) : "",
+                  el ? "End " + bounds(el, eh) : "",
+                  proxy === "True" ? "Proxy start" : "",
+                  fallback === "True" ? "Term-end fallback" : "",
+                ]
+                  .filter(Boolean)
+                  .join(" · ")
+              )
+            )
+            .join("")
+        : "<p>No roster memberships linked to this profile.</p>") +
+      "</section>" +
+      '<section id="appointments"><h3>Appointments · ' +
+      appointments.length +
+      "</h3>" +
+      (appointments.length
+        ? '<p class="sub">Several reports can describe the same job, including a committee position.</p>' +
+          appointments.map(([g, r, , s, e, d]) => fact(span(s, e) || (d ? "Observed " + d : ""), g, r, d && (s || e) ? "Observed " + d : "")).join("")
+        : "<p>No appointment records linked to this profile.</p>") +
+      "</section>" +
       (c.length
         ? "<h3>Extracted career records · " +
           c.length +
