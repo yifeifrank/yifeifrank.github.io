@@ -1,6 +1,20 @@
 Civic Atlas | 中管干部 + PSC
-Public research edition v2, 15 December 2026
+Public research edition v2.1, 16 December 2026
 https://yifeifrank.github.io/assets/civic-atlas/cadres/
+
+Career update
+This edition re-examined one name group (雷思维) using archived source passages
+and the full search reports. It adds 11 records and refines dates on
+one record. The career table now has 118,586 rows for
+21,844 profiles. Earlier claim IDs are preserved. Newly added
+claims use a reextract- prefix. Some sources describe the same role differently.
+Check dates and references before counting distinct jobs or terms.
+
+An existing appointment record must connect a new extraction to a single
+profile. Ambiguous links remain under review. Committee memberships,
+appointment assignments, and profile identifiers are unchanged from v2.
+Search reports guide extraction. Only the archived source passages supply
+evidence for new claims.
 
 Scope
 This edition combines central-cadres-2026-12-09-v1 and psc-all-committees-2026-11-23-v3.

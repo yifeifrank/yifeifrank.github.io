@@ -17,7 +17,7 @@ const esc = (v) =>
 const fmt = (n) => n.toLocaleString("en-US"),
   groups = { both: "Both collections", cadre_only: "Cadre only", committee_only: "Committee only" };
 const read = async (file) => {
-  const r = await fetch(file + (file === "profiles" ? ".txt?v=3" : ".txt"));
+  const r = await fetch(file + ".txt?v=20261216-8");
   if (!r.ok) throw Error(r.status);
   return r.json();
 };
