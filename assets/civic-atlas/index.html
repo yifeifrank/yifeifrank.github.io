@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <base href="/assets/civic-atlas/" />
     <title>Civic Atlas</title>
-    <link rel="stylesheet" href="atlas.css?v=2" />
+    <link rel="stylesheet" href="atlas.css?v=3" />
   </head>
   <body>
     <header></header>
@@ -15,6 +15,7 @@
     <dialog id="modal"></dialog>
     <div id="toast" role="status"></div>
     <script type="module">
+      import { showMethod } from "./method.js";
       import { icon as I } from "./icons.js";
       import { chronology, bios, columns, enrich, lookup, match, parseRows, csv } from "./model.js?v=2";
       const $ = (s) => document.querySelector(s),
@@ -161,6 +162,7 @@
             ["explore", "compass", "Explore"],
             ["batch", "batch", "Batch research"],
             ["saved", "book", "Library"],
+            ["how-it-works", "layers", "How it works"],
           ]
             .map(([k, i, label]) => '<a class="' + (page === k ? "active" : "") + '" href="#' + k + '">' + I(i) + label + "</a>")
             .join("") +
@@ -445,7 +447,7 @@
       }
       function batch() {
         main.innerHTML =
-          '<div class="wrap page"><h1>Batch research</h1><p>Match names to EPA appointments. Only explicitly requested S² searches leave this workspace.</p>' +
+          '<div class="wrap page"><h1>Batch research</h1><p>Match names to EPA appointments. Only explicitly requested S² searches leave this workspace. <a href="#how-it-works">How it works</a></p>' +
           '<div class="split"><section class="panel pad"><div class="row"><h2>Officeholders</h2>' +
           btn("sample", "Try sample", "plain") +
           '</div><textarea id="names" aria-label="Names" placeholder="One name per line, or paste a CSV…">' +
@@ -774,8 +776,9 @@
         clearTimeout(pollTimer);
         modal.close();
         const [page, id] = hash();
-        header(["batch", "saved"].includes(page) ? page : ["job", "dataset"].includes(page) ? "saved" : "explore");
-        if (page === "batch") batch();
+        header(["batch", "saved", "how-it-works"].includes(page) ? page : ["job", "dataset"].includes(page) ? "saved" : "explore");
+        if (page === "how-it-works") showMethod({ main, icon: I, link, chronology, bios, term: find("2013-07-19") });
+        else if (page === "batch") batch();
         else if (page === "saved") library();
         else if (page === "job") job(id);
         else if (page === "dataset") {
