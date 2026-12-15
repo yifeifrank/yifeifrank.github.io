@@ -16,7 +16,7 @@ const esc = (v) =>
 const fmt = (n) => n.toLocaleString("en-US"),
   groups = { both: "Both collections", cadre_only: "Cadre only", committee_only: "Committee only" };
 const read = async (file) => {
-  const r = await fetch(file + (file === "profiles" ? ".txt?v=2" : ".txt"));
+  const r = await fetch(file + (file === "profiles" ? ".txt?v=3" : ".txt"));
   if (!r.ok) throw Error(r.status);
   return r.json();
 };
@@ -27,10 +27,10 @@ function draw() {
   const q = search.value.trim().toLowerCase(),
     v = filter.value;
   const rows = all.filter(
-    ([id, name, aliases, g, psc, m, total, , , , members]) =>
+    ([id, name, aliases, g, psc, m, , , , , members, careers]) =>
       (v === "all" ||
         (v === "membership" && members > 0) ||
-        (v === "appointment" && total > members) ||
+        (v === "career" && careers > 0) ||
         g === v ||
         (v === "psc" && psc) ||
         (v === "mg" && m)) &&
@@ -44,7 +44,7 @@ function draw() {
   $("#rows").innerHTML = rows
     .slice(page * size, page * size + size)
     .map(
-      ([id, name, , g, , m, count, office, , year, members]) =>
+      ([id, name, , g, , m, , office, , year, members, careers]) =>
         '<a class="entry" href="#' +
         encodeURIComponent(id) +
         '"><span><b>' +
@@ -53,12 +53,9 @@ function draw() {
         groups[g] +
         (year ? " · b. " + esc(year) : "") +
         "</span></span><span>" +
-        esc(office || "No linked office") +
+        esc(office || "No extracted career records") +
         '</span><span class="sub">' +
-        ([
-          members ? members + " membership" + (members === 1 ? "" : "s") : "",
-          count > members ? count - members + " appointment" + (count - members === 1 ? "" : "s") : "",
-        ]
+        ([members ? members + " membership" + (members === 1 ? "" : "s") : "", careers ? careers + " career record" + (careers === 1 ? "" : "s") : ""]
           .filter(Boolean)
           .join(" · ") || "No linked records") +
         (m ? "<span> Dated status evidence</span>" : "") +
@@ -135,8 +132,7 @@ async function route() {
     const [p, o, m, w, c] = (await read("profiles-" + row[8]))[id];
     if (hash !== location.hash) return;
     document.title = p.name + " · Civic Atlas";
-    const memberships = o.filter((r) => r[12] !== "cadre"),
-      appointments = o.filter((r) => r[12] === "cadre");
+    const memberships = o.filter((r) => r[12] !== "cadre");
     const review = w.some((x) => x[1] === "review");
     a.innerHTML =
       back +
@@ -159,6 +155,14 @@ async function route() {
           return info.length ? "<p><b>" + (j ? "Committee" : "Cadre") + " profile</b> &nbsp; " + esc(info.join(" · ")) + "</p>" : "";
         })
         .join("") +
+      '<section id="career"><h3>Extracted career records · ' +
+      c.length +
+      "</h3>" +
+      (c.length
+        ? '<p class="sub">Estimated dates are marked (est.).</p>' +
+          c.map(([g, r, s, e, sb, eb, u]) => fact(span(date(s, sb), date(e, eb)), g, r, "", u)).join("")
+        : "<p>No extracted career records are available for this profile.</p>") +
+      "</section>" +
       "<h3>中管干部 status evidence</h3>" +
       (m.length
         ? '<p class="sub">Evidence dates may reflect retrospective reports. They do not establish when management began.</p>' +
@@ -189,20 +193,6 @@ async function route() {
             .join("")
         : "<p>No roster memberships linked to this profile.</p>") +
       "</section>" +
-      '<section id="appointments"><h3>Appointments · ' +
-      appointments.length +
-      "</h3>" +
-      (appointments.length
-        ? '<p class="sub">Several reports can describe the same job, including a committee position.</p>' +
-          appointments.map(([g, r, , s, e, d]) => fact(span(s, e) || (d ? "Observed " + d : ""), g, r, d && (s || e) ? "Observed " + d : "")).join("")
-        : "<p>No appointment records linked to this profile.</p>") +
-      "</section>" +
-      (c.length
-        ? "<h3>Extracted career records · " +
-          c.length +
-          '</h3><p class="sub">These records can overlap the appointments above. Estimated dates are marked (est.).</p>' +
-          c.map(([g, r, s, e, sb, eb, u]) => fact(span(date(s, sb), date(e, eb)), g, r, "", u)).join("")
-        : "") +
       "<p>" +
       back +
       "</p>";

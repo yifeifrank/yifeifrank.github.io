@@ -21,20 +21,20 @@
           <div class="kicker">China &nbsp; / &nbsp; 15 December 2026</div>
           <h1>中管干部 + PSC</h1>
           <p>
-            Explore memberships, appointments and careers across the cadre collection, provincial Party standing committees and national Party bodies.
+            Explore committee memberships and extracted careers across the cadre collection, provincial Party standing committees and national Party
+            bodies.
           </p>
           <div class="stats">
             <div><strong>26,209</strong> profiles</div>
             <div><strong>10,357</strong> memberships</div>
-            <div><strong>68,286</strong> appointment records</div>
+            <div><strong>118,575</strong> extracted career records</div>
             <div><strong>385</strong> status records</div>
           </div>
         </div>
       </section>
       <div class="wrap content">
         <div class="downloads">
-          <a class="outline" href="memberships.csv" download>Memberships CSV ↓</a
-          ><a class="outline" href="appointments.csv" download>Appointments CSV ↓</a>
+          <a class="outline" href="memberships.csv" download>Memberships CSV ↓</a><a class="outline" href="career.csv" download>Career CSV ↓</a>
         </div>
         <details>
           <summary>How to interpret these records</summary>
@@ -47,9 +47,8 @@
             remain separate. Several profiles may refer to the same individual. Check the evidence before using a match.
           </p>
           <p>
-            Memberships come from committee rosters. Appointments come from the cadre collection and can include committee jobs. The 5,390 overlapping
-            records appear only in memberships. The appointments CSV includes 12,241 records without a profile assignment. Multiple reports can
-            describe one job. National bodies include the Central Committee, Politburo and Central Commission for Discipline Inspection.
+            Career records come from biographies. A profile can have several records for one job. The list shows a sample role from each available
+            career history. Committee memberships come from rosters and appear separately.
             <a href="guide.txt?v=2">Read the data dictionary ↗</a>
           </p>
         </details>
@@ -61,7 +60,7 @@
             <select aria-label="Filter profiles">
               <option value="all">All profiles</option>
               <option value="membership">With memberships</option>
-              <option value="appointment">With appointments</option>
+              <option value="career">With extracted careers</option>
               <option value="psc">Provincial standing committee</option>
               <option value="both">Both collections</option>
               <option value="mg">Dated status evidence</option>
@@ -76,6 +75,6 @@
         <article hidden></article>
       </div>
     </main>
-    <script type="module" src="collection.js?v=3"></script>
+    <script type="module" src="collection.js?v=4"></script>
   </body>
 </html>
