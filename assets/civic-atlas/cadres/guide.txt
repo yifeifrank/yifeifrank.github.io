@@ -1,0 +1,78 @@
+Civic Atlas | 中管干部 + PSC
+Public research edition, 15 December 2026
+https://yifeifrank.github.io/assets/civic-atlas/cadres/
+
+Scope
+This edition combines central-cadres-2026-12-09-v1 and psc-all-committees-2026-11-23-v3.
+The committee registry covers provincial Party standing committees (PSC), the
+Central Committee, the Politburo and the Central Commission for Discipline
+Inspection. The cadre collection covers a broad set of officeholders.
+Committee membership and inclusion in either collection do not by themselves
+establish centrally managed status. Use management_history for dated evidence.
+
+All tables are UTF-8 CSV with a byte order mark. Read IDs and dates as text.
+A blank indicates unavailable or inapplicable information. Keep all rows when
+measuring coverage. Use nonblank integrated_id to join records to people.
+A name can refer to several people. Never use names as join keys.
+
+people.csv
+26,209 profiles. source_group distinguishes both (2,566), cadre_only (21,190)
+and committee_only (2,453). IDs identify research profiles, which may still
+contain mistaken links or represent the same person more than once.
+psc_ids lists committee IDs separated by commas. Use crosswalk to expand them.
+memberships and provincial_memberships count roster entries. Select
+provincial_memberships > 0 for the 3,286 profiles with provincial membership.
+The two collections' gender and birth-year fields remain separate. Years
+come from four-digit years in the original fields. A vertical bar separates
+multiple reported values. highest_education preserves the cadre field.
+management_records counts linked attestations, split into direct_records
+and position_based_records. A zero means no attestation linked here.
+
+observations.csv
+78,643 appointment and membership observations, including 12,241 without
+an assigned profile. observation_key identifies one row. Multiple reports
+can concern a single spell of service. Do not count rows as distinct jobs.
+origin=cadre denotes an appointment. committee and committee_with_duplicate
+identify the 10,357 active roster memberships. The latter counts 5,390
+overlapping observations once, using the roster position where the cadre
+source incorrectly labeled a provincial discipline commission.
+body, province, term, role and the committee IDs describe the roster.
+attribution_status records appointment attribution or committee linkage.
+observation_date dates a report or observation. start_date and end_date
+describe recorded tenure. Each pair of membership_*_earliest and
+membership_*_latest fields bounds a committee date. start_is_proxy and
+end_fallback flag counting proxies and term-end substitutions. Retain year
+and month precision. An unknown end does not imply continuing service.
+
+management_history.csv
+385 dated attestations. 个人身份明文 identifies explicit individual evidence
+(208). 同期岗位与任职相合 combines a contemporaneous rule and officeholding
+(177). Of the 385, 344 link to 322 profiles. The other 41 remain unassigned.
+sheet_row identifies an attestation. as_of dates evidence or a rule check.
+It does not establish the beginning or total duration of management.
+
+crosswalk.csv and identity_decisions.csv
+The crosswalk maps 5,140 original committee IDs with active memberships to
+profiles. An individual model review (gpt-6.1-terra) compared each of 4,305
+committee IDs with all same-name candidates, including recorded variants,
+using stored biographical evidence, offices and terms. Consistency checks
+covered gender, birth dates, aliases and conflicting memberships. This
+produced 2,687 linked IDs, 1,498 held for review, 120 with all candidates
+rejected and 835 without a shared name. Unresolved IDs remain separate.
+identity_decisions contains the final disposition for 4,697 candidate pairs.
+Only link joins identities. review and different do not establish a match.
+Join on psc_id AND cadre_id for a specific pair. See crosswalk.outcome
+for the final committee-level result. Model-assisted coding can be wrong.
+
+career.csv
+Selected structured career claims from the cadre profiles. Each row uses
+integrated_id and claim_id. These claims can overlap the observations table.
+Do not append them to observations when counting appointments. Dates with
+source_explicit basis were stated in a source. source_bounded_inference
+and plausible_imputation indicate estimates. Unknown dates remain blank.
+A school or institution in a job record does not imply a degree.
+
+In career and management_history, urls contains space-separated public
+references where available. Links can change. Review original sources
+before drawing conclusions about individuals. This edition omits raw
+passages, private notes, model responses, family details and full birth dates.

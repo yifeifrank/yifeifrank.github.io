@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <title>中管干部 + PSC · Civic Atlas</title>
+    <link rel="stylesheet" href="../atlas.css?v=3" />
+    <link rel="stylesheet" href="collection.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a class="logo" href="../">Civic Atlas</a><a class="outline primary" href="psc-cadres-20261215.zip" download>Download CSVs</a>
+      </div>
+    </header>
+    <main>
+      <section class="intro">
+        <div class="wrap">
+          <div class="kicker">China &nbsp; / &nbsp; 15 December 2026</div>
+          <h1>中管干部 + PSC</h1>
+          <p>Explore appointments and careers across the cadre collection, provincial Party standing committees and national Party bodies.</p>
+          <div class="stats">
+            <div><strong>26,209</strong> profiles</div>
+            <div><strong>78,643</strong> observations</div>
+            <div><strong>385</strong> status records</div>
+          </div>
+        </div>
+      </section>
+      <div class="wrap content">
+        <details>
+          <summary>How to interpret these records</summary>
+          <p>
+            Committee membership alone does not establish 中管干部 status. The collection includes 208 explicit attestations and 177 based on
+            officeholding and rules at the time. Of these, 344 link to 322 profiles. Dates refer to evidence and may come from retrospective accounts.
+          </p>
+          <p>
+            Model-assisted review linked 2,687 committee identities to 2,566 cadre profiles. Another 1,498 committee identities await review and
+            remain separate. Several profiles may refer to the same individual. Check the evidence before using a match.
+          </p>
+          <p>
+            The download includes all 12,241 observations without a profile assignment. Multiple observations can describe one job. National bodies
+            include the Central Committee, Politburo and Central Commission for Discipline Inspection.
+            <a href="guide.txt">Read the data dictionary ↗</a>
+          </p>
+        </details>
+        <div id="list">
+          <div class="tools">
+            <label
+              ><input type="search" placeholder="Search by name or profile ID" aria-label="Search by name or profile ID" autocomplete="off"
+            /></label>
+            <select aria-label="Filter profiles">
+              <option value="all">All profiles</option>
+              <option value="psc">Provincial standing committee</option>
+              <option value="both">Both collections</option>
+              <option value="mg">Dated status evidence</option>
+              <option value="committee_only">Committee only</option>
+              <option value="cadre_only">Cadre only</option>
+            </select>
+          </div>
+          <div class="results" aria-live="polite">Loading profiles…</div>
+          <div id="rows"></div>
+          <div class="pager"><button id="prev">← Previous</button><span></span><button id="next">Next →</button></div>
+        </div>
+        <article hidden></article>
+      </div>
+    </main>
+    <script type="module" src="collection.js"></script>
+  </body>
+</html>
