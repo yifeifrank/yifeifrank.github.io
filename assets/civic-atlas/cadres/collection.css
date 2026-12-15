@@ -416,3 +416,70 @@ body.detail .intro {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
+
+.career-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 32px 0 14px;
+}
+.career-heading h3 {
+  margin: 0;
+}
+#career .when {
+  color: var(--green);
+  font-weight: 550;
+}
+#career .fact {
+  gap: 16px;
+}
+#career .chronology .fact {
+  position: relative;
+  padding: 15px 0 15px 25px;
+  border: 0;
+}
+.chronology .fact:before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #b9d3ca;
+}
+.chronology .fact:first-child:before {
+  top: 26px;
+}
+.chronology .fact:last-child:before {
+  bottom: calc(100% - 26px);
+}
+.chronology .fact:after {
+  content: "";
+  position: absolute;
+  top: 21px;
+  left: 0;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid var(--green);
+  background: #fbfbf8;
+}
+#career h4 {
+  font-size: 16px;
+  margin: 24px 0 10px;
+  color: var(--dark);
+}
+#career .conflicts .when {
+  color: #95411e;
+}
+@media (max-width: 740px) {
+  #career .fact {
+    gap: 4px;
+  }
+  .career-heading select {
+    font-size: 14px;
+    min-height: 36px;
+  }
+}

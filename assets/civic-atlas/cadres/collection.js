@@ -1,3 +1,4 @@
+import { arrangeCareer, careerDates } from "./timeline.js";
 import { icon } from "../icons.js";
 const $ = (s) => document.querySelector(s),
   a = $("article"),
@@ -92,7 +93,6 @@ const sources = (s) =>
         .join("") +
       "</div>"
     : "";
-const span = (s, e) => (s && e ? s + " – " + e : s ? "Start " + s : e ? "End " + e : "");
 const bounds = (a, b) => (a === b ? a : [a, b].filter(Boolean).join(" to "));
 const fact = (date, org, title, note = "", urls = "") =>
   '<div class="fact"><div class="when">' +
@@ -104,7 +104,56 @@ const fact = (date, org, title, note = "", urls = "") =>
   "</div>" +
   sources(urls) +
   "</div></div>";
-const date = (v, basis) => (v && basis !== "source_explicit" ? v + " (est.)" : v);
+let newestFirst = false;
+function showCareer(records) {
+  const section = $("#career");
+  section.innerHTML = '<div class="career-heading"><h3>Extracted career records · ' + records.length + "</h3></div>";
+  if (!records.length) {
+    section.insertAdjacentHTML("beforeend", "<p>No extracted career records are available for this profile.</p>");
+    return;
+  }
+  const { dated, undated, conflicts } = arrangeCareer(records, newestFirst);
+  const item = (row) => fact(careerDates(row), row[0], row[1], "", row[6]);
+  if (dated.length) {
+    if (dated.length > 1) {
+      const order = document.createElement("select");
+      order.setAttribute("aria-label", "Career order");
+      order.add(new Option("Earliest first", "asc"));
+      order.add(new Option("Latest first", "desc"));
+      order.value = newestFirst ? "desc" : "asc";
+      order.onchange = () => {
+        newestFirst = order.value === "desc";
+        section.querySelector(".chronology").innerHTML = arrangeCareer(records, newestFirst).dated.map(item).join("");
+      };
+      section.querySelector(".career-heading").append(order);
+    }
+    const note = [];
+    if (dated.some((r) => !r[2])) note.push("Roles are sorted by start date, or by end date when the start is unknown.");
+    if (dated.some((r) => careerDates(r).includes("(est.)"))) note.push("Estimated dates are marked (est.).");
+    if (note.length) section.insertAdjacentHTML("beforeend", '<p class="sub">' + note.join(" ") + "</p>");
+    section.insertAdjacentHTML("beforeend", '<div class="chronology">' + dated.map(item).join("") + "</div>");
+  }
+  if (conflicts.length)
+    section.insertAdjacentHTML(
+      "beforeend",
+      '<div class="conflicts"><h4>Dates to check · ' +
+        conflicts.length +
+        '</h4><p class="sub">The reported end precedes the start. These records are excluded from the timeline.</p>' +
+        conflicts.map(item).join("") +
+        "</div>"
+    );
+  if (undated.length)
+    section.insertAdjacentHTML(
+      "beforeend",
+      '<div class="undated"><h4>Undated roles · ' +
+        undated.length +
+        "</h4>" +
+        undated
+          .map(([g, r, , , , , u]) => '<div class="fact"><div><b>' + esc([g, r].filter(Boolean).join(" · ")) + "</b>" + sources(u) + "</div></div>")
+          .join("") +
+        "</div>"
+    );
+}
 const org = $("#organizations");
 let returnHash = "",
   rosterScroll = 0;
@@ -191,14 +240,7 @@ async function route() {
           return info.length ? "<p><b>" + (j ? "Committee" : "Cadre") + " profile</b> &nbsp; " + esc(info.join(" · ")) + "</p>" : "";
         })
         .join("") +
-      '<section id="career"><h3>Extracted career records · ' +
-      c.length +
-      "</h3>" +
-      (c.length
-        ? '<p class="sub">Estimated dates are marked (est.).</p>' +
-          c.map(([g, r, s, e, sb, eb, u]) => fact(span(date(s, sb), date(e, eb)), g, r, "", u)).join("")
-        : "<p>No extracted career records are available for this profile.</p>") +
-      "</section>" +
+      '<section id="career"></section>' +
       "<h3>中管干部 status evidence</h3>" +
       (m.length
         ? '<p class="sub">Evidence dates may reflect retrospective reports. They do not establish when management began.</p>' +
@@ -232,6 +274,7 @@ async function route() {
       "<p>" +
       back +
       "</p>";
+    showCareer(c);
   } catch {
     a.innerHTML = back + "<p>Unable to open this record. Reload to try again.</p>";
   }
