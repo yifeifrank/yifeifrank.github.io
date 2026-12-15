@@ -1,0 +1,307 @@
+[
+  {
+    "name": "Lee Zeldin",
+    "start": "2025-01-29",
+    "end": "",
+    "acting": false,
+    "id": "2025-01-29",
+    "photo": "people/16.jpg",
+    "credit": "https://www.epa.gov/system/files/styles/thumbnail/private/images/2025-02/54306676554_6f732bdf9c_k.jpg?itok=iu4CcegE",
+    "section": "zeldin"
+  },
+  {
+    "name": "James (Jim) Payne",
+    "start": "2025-01-20",
+    "end": "2025-01-29",
+    "acting": true,
+    "id": "2025-01-20"
+  },
+  {
+    "name": "Jane Nishida",
+    "start": "2025-01-01",
+    "end": "2025-01-20",
+    "acting": true,
+    "id": "2025-01-01"
+  },
+  {
+    "name": "Michael S. Regan",
+    "start": "2021-03-11",
+    "end": "2024-12-31",
+    "acting": false,
+    "id": "2021-03-11",
+    "photo": "people/15.jpg",
+    "credit": "https://www.epa.gov/sites/default/files/styles/thumbnail/public/2021-06/michael_s._regan_official_photo.jpg?itok=FMsGik7k",
+    "section": "regan"
+  },
+  {
+    "name": "Jane Nishida",
+    "start": "2021-01-20",
+    "end": "2021-03-11",
+    "acting": true,
+    "id": "2021-01-20"
+  },
+  {
+    "name": "Andrew Wheeler",
+    "start": "2019-02-28",
+    "end": "2021-01-19",
+    "acting": false,
+    "id": "2019-02-28",
+    "photo": "people/14.jpg",
+    "credit": "https://www.epa.gov/sites/default/files/styles/thumbnail/public/2019-12/50th_wheeler.jpg?itok=ttYmxMPn",
+    "section": "wheeler"
+  },
+  {
+    "name": "Andrew Wheeler",
+    "start": "2018-07-07",
+    "end": "2019-02-28",
+    "acting": true,
+    "id": "2018-07-07"
+  },
+  {
+    "name": "Scott Pruitt",
+    "start": "2017-02-17",
+    "end": "2018-07-06",
+    "acting": false,
+    "id": "2017-02-17",
+    "photo": "people/13.jpg",
+    "credit": "https://www.epa.gov/sites/default/files/styles/thumbnail/public/2019-12/50th_pruitt.jpg?itok=5knNuwgJ",
+    "section": "pruitt"
+  },
+  {
+    "name": "Catherine McCabe",
+    "start": "2017-01-20",
+    "end": "2017-02-17",
+    "acting": true,
+    "id": "2017-01-20"
+  },
+  {
+    "name": "Gina McCarthy",
+    "start": "2013-07-19",
+    "end": "2017-01-20",
+    "acting": false,
+    "id": "2013-07-19",
+    "photo": "people/12.jpg",
+    "credit": "https://www.epa.gov/sites/default/files/styles/thumbnail/public/2019-12/50th_mccarthy.jpg?itok=cVn2jm18",
+    "section": "mccarthy",
+    "slug": "gina-mccarthy"
+  },
+  {
+    "name": "Bob Perciasepe",
+    "start": "2013-02-15",
+    "end": "2013-07-18",
+    "acting": true,
+    "id": "2013-02-15"
+  },
+  {
+    "name": "Lisa P. Jackson",
+    "start": "2009-01-26",
+    "end": "2013-02-14",
+    "acting": false,
+    "id": "2009-01-26",
+    "photo": "people/11.jpg",
+    "credit": "https://www.epa.gov/sites/default/files/styles/thumbnail/public/2019-12/50th_jackson.jpg?itok=bGtihlQi",
+    "section": "jackson"
+  },
+  {
+    "name": "Mike Shapiro",
+    "start": "2009-01-22",
+    "end": "2009-01-25",
+    "acting": true,
+    "id": "2009-01-22"
+  },
+  {
+    "name": "Granta Nakayama",
+    "start": "2009-01-20",
+    "end": "2009-01-21",
+    "acting": true,
+    "id": "2009-01-20"
+  },
+  {
+    "name": "Stephen L. Johnson",
+    "start": "2005-05-02",
+    "end": "2009-01-20",
+    "acting": false,
+    "id": "2005-05-02",
+    "photo": "people/10.jpg",
+    "credit": "https://www.epa.gov/sites/default/files/styles/thumbnail/public/2019-12/50th_johnson.jpg?itok=2dQqFVMl",
+    "section": "johnson"
+  },
+  {
+    "name": "Stephen L. Johnson",
+    "start": "2005-01-26",
+    "end": "2005-05-01",
+    "acting": true,
+    "id": "2005-01-26"
+  },
+  {
+    "name": "Michael O. Leavitt",
+    "start": "2003-11-06",
+    "end": "2005-01-25",
+    "acting": false,
+    "id": "2003-11-06",
+    "photo": "people/9.jpg",
+    "credit": "https://www.epa.gov/sites/default/files/styles/thumbnail/public/2019-12/50th_leavitt.jpg?itok=Dfdf2yvr",
+    "section": "leavitt"
+  },
+  {
+    "name": "Marianne L. Horinko",
+    "start": "2003-07-12",
+    "end": "2003-11-05",
+    "acting": true,
+    "id": "2003-07-12"
+  },
+  {
+    "name": "Linda J. Fisher",
+    "start": "2003-06-28",
+    "end": "2003-07-11",
+    "acting": true,
+    "id": "2003-06-28"
+  },
+  {
+    "name": "Christine Todd Whitman",
+    "start": "2001-01-31",
+    "end": "2003-06-27",
+    "acting": false,
+    "id": "2001-01-31",
+    "photo": "people/8.jpg",
+    "credit": "https://www.epa.gov/sites/default/files/styles/thumbnail/public/2019-12/50th_whitman.jpg?itok=YAxpmmmW",
+    "section": "whitman"
+  },
+  {
+    "name": "W. Michael McCabe",
+    "start": "2001-01-20",
+    "end": "2001-01-30",
+    "acting": true,
+    "id": "2001-01-20"
+  },
+  {
+    "name": "Carol M. Browner",
+    "start": "1993-01-22",
+    "end": "2001-01-19",
+    "acting": false,
+    "id": "1993-01-22",
+    "photo": "people/7.jpg",
+    "credit": "https://www.epa.gov/sites/default/files/styles/thumbnail/public/2019-12/50th_browner.jpg?itok=3XJXVt10",
+    "section": "browner",
+    "slug": "carol-browner"
+  },
+  {
+    "name": "William K. Reilly",
+    "start": "1989-02-06",
+    "end": "1993-01-20",
+    "acting": false,
+    "id": "1989-02-06",
+    "photo": "people/6.jpg",
+    "credit": "https://www.epa.gov/sites/default/files/styles/thumbnail/public/2019-12/50th_reilly.jpg?itok=LawrviDh",
+    "section": "reilly"
+  },
+  {
+    "name": "John Moore",
+    "start": "1989-01-21",
+    "end": "1989-02-05",
+    "acting": true,
+    "id": "1989-01-21"
+  },
+  {
+    "name": "Lee M. Thomas",
+    "start": "1985-02-08",
+    "end": "1989-01-20",
+    "acting": false,
+    "id": "1985-02-08",
+    "photo": "people/5.jpg",
+    "credit": "https://www.epa.gov/sites/default/files/styles/thumbnail/public/2019-12/50th_thomas.jpg?itok=bsfvi88c",
+    "section": "thomas"
+  },
+  {
+    "name": "Lee M. Thomas",
+    "start": "1985-01-04",
+    "end": "1985-02-07",
+    "acting": true,
+    "id": "1985-01-04"
+  },
+  {
+    "name": "William D. Ruckelshaus",
+    "start": "1983-05-18",
+    "end": "1985-01-04",
+    "acting": false,
+    "id": "1983-05-18",
+    "photo": "people/4.jpg",
+    "credit": "https://www.epa.gov/sites/default/files/styles/thumbnail/public/2019-12/50th_ruck2.jpg?itok=9ERo716-",
+    "section": "ruckelshaus2"
+  },
+  {
+    "name": "Lee Verstandig",
+    "start": "1983-03-10",
+    "end": "1983-05-17",
+    "acting": true,
+    "id": "1983-03-10"
+  },
+  {
+    "name": "Anne M. Gorsuch [Burford]",
+    "start": "1981-05-20",
+    "end": "1983-03-09",
+    "acting": false,
+    "id": "1981-05-20",
+    "photo": "people/3.gif",
+    "credit": "https://www.epa.gov/sites/default/files/styles/thumbnail/public/2019-12/50th_gorsuch.gif?itok=NHvDlKAh",
+    "section": "gorsuch"
+  },
+  {
+    "name": "Walter Barber, Jr.",
+    "start": "1981-01-26",
+    "end": "1981-05-19",
+    "acting": true,
+    "id": "1981-01-26"
+  },
+  {
+    "name": "Steve Jellinek",
+    "start": "1981-01-21",
+    "end": "1981-01-25",
+    "acting": true,
+    "id": "1981-01-21"
+  },
+  {
+    "name": "Douglas M. Costle",
+    "start": "1977-03-07",
+    "end": "1981-01-20",
+    "acting": false,
+    "id": "1977-03-07",
+    "photo": "people/2.jpg",
+    "credit": "https://www.epa.gov/sites/default/files/styles/thumbnail/public/2019-12/50th_costle.jpg?itok=bSHkP4y2",
+    "section": "costle"
+  },
+  {
+    "name": "John Quarles, Jr.",
+    "start": "1977-01-21",
+    "end": "1977-03-06",
+    "acting": true,
+    "id": "1977-01-21"
+  },
+  {
+    "name": "Russell E. Train",
+    "start": "1973-09-13",
+    "end": "1977-01-20",
+    "acting": false,
+    "id": "1973-09-13",
+    "photo": "people/1.jpg",
+    "credit": "https://www.epa.gov/sites/default/files/styles/thumbnail/public/2019-12/50th_train.jpg?itok=eXuWJe9O",
+    "section": "train"
+  },
+  {
+    "name": "Robert Fri",
+    "start": "1973-04-30",
+    "end": "1973-09-12",
+    "acting": true,
+    "id": "1973-04-30"
+  },
+  {
+    "name": "William D. Ruckelshaus",
+    "start": "1970-12-04",
+    "end": "1973-04-30",
+    "acting": false,
+    "id": "1970-12-04",
+    "photo": "people/0.jpg",
+    "credit": "https://www.epa.gov/sites/default/files/styles/thumbnail/public/2019-12/50th_ruck1.jpg?itok=p-eFAFeN",
+    "section": "ruckelshaus1"
+  }
+]
