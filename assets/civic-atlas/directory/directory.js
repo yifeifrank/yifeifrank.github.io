@@ -1,5 +1,16 @@
+import { showOffices, positions } from "./offices.js";
+let back = "WG/people",
+  officeScroll = 0;
+const officeHost = document.createElement("div");
+document.querySelector("#browse").before(officeHost);
+officeHost.onclick = (e) => {
+  if (e.target.closest(".holder")) {
+    back = location.hash.slice(1);
+    officeScroll = window.scrollY;
+  }
+};
 const $ = (s) => document.querySelector(s),
-  q = $("input"),
+  q = $("#browse input"),
   group = $("#group"),
   fields = $("#fields");
 const esc = (s) => String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
@@ -88,7 +99,7 @@ function profile(r, [edition, level, ...sections]) {
   document.title = r[1] + " · Civic Atlas";
   $("#profile").innerHTML =
     '<a href="#' +
-    source +
+    (source === "WG" ? esc(back) : source) +
     '">← Back to results</a><div class="flag">' +
     labels[source] +
     " &nbsp; / &nbsp; " +
@@ -129,19 +140,23 @@ function profile(r, [edition, level, ...sections]) {
       )
       .join("") +
     '<a href="#' +
-    source +
+    (source === "WG" ? esc(back) : source) +
     '">← Back to results</a>';
 }
 let current = "";
 async function route() {
   const token = ++version;
-  const [, g, id, section] = location.hash.match(/^#(US|WG)(?:\/([0-9a-f]{16})(?:\/([012]))?)?$/) || [null, "US"];
+  const offices = /^#WG(?:$|\/[A-Z]{3}(?:\/|$))/.test(location.hash);
+  const [, g, id, section] = (offices || location.hash === "#WG/people" ? "#WG" : location.hash).match(
+    /^#(US|WG)(?:\/([0-9a-f]{16})(?:\/([012]))?)?$/
+  ) || [null, "US"];
   if (id && current === id && source === g) {
     if (section) $("#section" + section).scrollIntoView();
     else window.scrollTo(0, 0);
     return;
   }
   current = "";
+  officeHost.hidden = true;
   $("#status").textContent = "Loading profiles…";
   $("#browse").hidden = $("#profile").hidden = true;
   try {
@@ -162,7 +177,7 @@ async function route() {
           .sort()
           .map((x) => "<option>" + esc(x) + "</option>")
           .join("");
-      for (const a of document.querySelectorAll(".tabs a")) a.toggleAttribute("aria-current", a.hash === "#" + g);
+      for (const a of document.querySelectorAll("#browse .tabs a")) a.toggleAttribute("aria-current", a.hash === "#" + g);
       $("#browse h1").textContent = g === "US" ? "American political elites" : "WhoGov cabinet members";
       $("#intro").textContent =
         (g === "US"
@@ -172,17 +187,33 @@ async function route() {
             " countries and territories. Earlier collections have partial coverage.") +
         " Profiles follow source records. One person may appear more than once.";
     }
-    if (id) {
+    if (offices) {
+      const returning = officeHost.dataset.route === location.hash && officeHost.childElementCount > 0;
+      if (!returning) {
+        await showOffices(officeHost, rows, esc, () => token === version);
+        if (token !== version) return;
+        officeHost.dataset.route = location.hash;
+      }
+      officeHost.hidden = false;
+      window.scrollTo(0, returning ? officeScroll : 0);
+    } else if (id) {
       const r = rows.find((r) => r[0] === id);
       if (!r) throw Error();
       const shard = await load(id.slice(0, 2));
       if (token !== version) return;
       profile(r, shard[id]);
+      if (g === "WG") {
+        const html = await positions(r, esc);
+        if (token !== version) return;
+        $("#profile .band").insertAdjacentHTML("beforebegin", html);
+      }
       current = id;
       $("#profile").hidden = false;
       window.scrollTo(0, 0);
       if (section) $("#section" + section).scrollIntoView();
     } else {
+      if (g === "WG") back = "WG/people";
+      $("#mode").hidden = g !== "WG";
       document.title = labels[g] + " · Civic Atlas";
       filter();
       $("#browse").hidden = false;

@@ -221,3 +221,153 @@
     font-size: 18px;
   }
 }
+.switch,
+.crumb {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-top: 22px;
+  font-size: 14px;
+}
+.switch b,
+.switch a {
+  padding: 7px 18px;
+  border-radius: 30px;
+}
+.switch b {
+  background: var(--green);
+  color: white;
+}
+.switch a {
+  background: var(--pale);
+}
+.units {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.unit {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 19px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  gap: 15px;
+}
+.unit strong,
+.holder strong {
+  font: 600 21px/1.23 var(--serif);
+}
+.unit span,
+.holder span,
+.post small {
+  display: block;
+  color: var(--mute);
+  font:
+    400 14px/1.5 DM,
+    sans-serif;
+  margin-top: 4px;
+}
+.unit:hover,
+.holder:hover {
+  background: var(--pale);
+}
+#matches {
+  color: var(--mute);
+  margin: 18px 0;
+  font-size: 14px;
+}
+.officeFilters {
+  grid-template-columns: 1fr 1.4fr 0.55fr;
+}
+.officeFilters input {
+  grid-column: 1/-1;
+}
+.officeFilters #title {
+  grid-column: 1/-1;
+}
+.officeFilters:has(#country + input) {
+  grid-template-columns: 1fr 2fr;
+}
+.officeFilters #country + input {
+  grid-column: auto;
+}
+.holder,
+.post {
+  display: grid;
+  grid-template-columns: minmax(125px, 23%) 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 4px;
+  border-top: 1px solid var(--border);
+}
+.holder time,
+.post time {
+  font-variant-numeric: tabular-nums;
+  color: var(--rust);
+  font-size: 14px;
+  font-weight: 600;
+}
+.appointments {
+  background: #f1f5ef;
+  border-radius: 14px;
+  padding: 18px 24px 4px;
+  margin: 24px 0;
+}
+.appointments b {
+  display: block;
+  margin-bottom: 12px;
+}
+@media (max-width: 720px) {
+  .units {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .unit {
+    padding: 14px;
+  }
+  .unit strong {
+    font-size: 18px;
+  }
+  .officeFilters,
+  .officeFilters:has(#country + input) {
+    grid-template-columns: 1fr;
+  }
+  .officeFilters > * {
+    grid-column: 1 !important;
+  }
+  .post,
+  .holder {
+    grid-template-columns: 1fr auto;
+    gap: 5px;
+  }
+  .post time,
+  .holder time {
+    grid-column: 1/-1;
+  }
+}
+.successionList {
+  margin: 26px 0 38px;
+}
+.frame .successionList h2 {
+  font:
+    600 16px/1.45 DM,
+    sans-serif;
+  padding: 13px 16px;
+  background: var(--pale);
+  border-radius: 9px 9px 0 0;
+}
+.successionList h2 a:hover {
+  text-decoration: underline;
+}
+.successionList .holder {
+  padding-inline: 16px;
+}
+.frame .switch {
+  width: fit-content;
+  padding: 3px;
+  border-radius: 30px;
+  gap: 0;
+}
