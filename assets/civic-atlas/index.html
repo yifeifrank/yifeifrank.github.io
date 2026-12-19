@@ -185,7 +185,7 @@
         return (
           '<form id="search">' +
           I("search", 23) +
-          '<input aria-label="Search the collection" maxlength="180" placeholder="Search by name or year…" value="' +
+          '<input aria-label="Search the collection" maxlength="180" placeholder="Search EPA by name or year…" value="' +
           esc(value) +
           '"><button aria-label="Search">' +
           I("right", 22) +
@@ -199,7 +199,10 @@
             : '<section class="hero"><div class="wrap"><div class="kicker"><span></span> Open research collection</div><h1>Explore public office</h1><p>Look up officials, trace their careers, or research a list of names.</p>' +
               search() +
               clips() +
-              '<a class="outline" style="margin-top:14px" href="cadres/">China · 中管干部 + PSC &nbsp; →</a>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">' +
+              '<a class="outline" href="directory/index.html#US">American political elites →</a>' +
+              '<a class="outline" href="directory/index.html#WG">WhoGov →</a>' +
+              '<a class="outline" href="cadres/">China · 中管干部 + PSC →</a></div>' +
               "</div></section>") +
           '<section class="wrap collection"><div class="row controls"><div><h2>' +
           (q ? "Search results" : "EPA administrators") +

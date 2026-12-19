@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <title>Political careers · Civic Atlas</title>
+    <link rel="stylesheet" href="../atlas.css" />
+    <link rel="stylesheet" href="directory.css" />
+  </head>
+  <body>
+    <div class="frame">
+      <div class="mast"><a href="../">← &nbsp; Civic Atlas</a><span>Political biographies</span></div>
+      <div id="browse">
+        <div class="tabs"><a href="#US">American political elites</a><a href="#WG">WhoGov</a></div>
+        <h1></h1>
+        <p id="intro"></p>
+        <div class="filters">
+          <input type="search" aria-label="Search by name" placeholder="Search by name…" maxlength="100" /><select
+            aria-label="Filter collection"
+            id="group"
+          ></select
+          ><select aria-label="Fields available" id="fields">
+            <option value="0">All profiles</option>
+            <option value="4">With education</option>
+            <option value="5">With party records</option>
+            <option value="6">With career history</option>
+            <option value="7">All three fields</option>
+          </select>
+        </div>
+        <div id="totals" aria-live="polite"></div>
+        <div id="list"></div>
+        <div id="pages"></div>
+      </div>
+      <div id="profile" hidden></div>
+      <div id="status" role="status"></div>
+    </div>
+    <script type="module" src="directory.js"></script>
+  </body>
+</html>
