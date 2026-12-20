@@ -534,8 +534,6 @@
           ' unresolved</p></div><div class="actions">' +
           (live ? btn("queue:" + b.id, I("plus") + "Research rows", "outline") : "") +
           (editing ? btn("store", I("book") + "Save to library", "outline") : btn("edit:" + b.id, "Edit list", "outline")) +
-          btn("csv:" + b.id, I("down") + "CSV", "primary") +
-          btn("json:" + b.id, "Evidence JSON", "outline") +
           "</div></div>" +
           '<div class="tablebox"><table><thead><tr><th>ID</th><th>Input name</th><th>Match</th>' +
           b.fields.map((k) => "<th>" + columns[k] + "</th>").join("") +
@@ -601,56 +599,6 @@
             })
         );
       }
-      function exportRows(b, format) {
-        const records = b.rows.map((r) => {
-          const t = find(r.term);
-          return {
-            id: r.id,
-            input: r.name,
-            requestedStart: r.start,
-            matched: t?.name || "",
-            appointment: r.term,
-            status: status(r, b),
-            values: Object.fromEntries(b.fields.map((k) => [k, t?.[k] || null])),
-            evidence: Object.fromEntries(
-              b.fields.map((k) => [
-                k,
-                !t?.[k]
-                  ? null
-                  : ["education", "prior"].includes(k)
-                    ? {
-                        kind: "unreviewed Grok v6",
-                        source: new URL("#record/" + t.id, document.baseURI).href,
-                        sha256: t.hash,
-                        method: k === "prior" ? "preceding career row" : "education_attainment",
-                      }
-                    : { source: chronology, row: [t.name, t.role, t.start, t.end] },
-              ])
-            ),
-          };
-        });
-        const text =
-          format === "json"
-            ? JSON.stringify({ snapshot: "2026-12-15", created: b.created, records }, null, 2)
-            : csv([
-                ["id", "name", "requested_start", "matched_name", "appointment_start", "status", ...b.fields, ...b.fields.map((k) => k + "_source")],
-                ...records.map((r) => [
-                  r.id,
-                  r.input,
-                  r.requestedStart,
-                  r.matched,
-                  r.appointment,
-                  r.status,
-                  ...Object.values(r.values),
-                  ...Object.values(r.evidence).map((e) => e?.source),
-                ]),
-              ]);
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(new Blob([text], { type: format === "json" ? "application/json" : "text/csv;charset=utf-8" }));
-        a.download = "civic-atlas-" + b.id.slice(0, 8) + "." + format;
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-      }
       function library() {
         refreshJobs();
         const saved = bookmarks.map(find).filter(Boolean);
@@ -708,7 +656,7 @@
                 '<p>This sends one name to the existing Codex and web search workflow. It uses your pilot quota and may incur provider charges. Only public career roles are shown here.</p><button class="primary">Start live search ' +
                 I("right") +
                 '</button><p role="alert"></p></form>'
-            : "<p>Live searches require an invitation. You can still match names, inspect sources and export the collection here.</p>"
+            : "<p>Live searches require an invitation. You can still match names and inspect sources here.</p>"
         );
         if (live)
           $("#launch").onsubmit = async (e) => {
@@ -887,10 +835,6 @@
                 put("batches", batches);
                 library();
               }
-              break;
-            case "csv":
-            case "json":
-              exportRows(b, a);
               break;
             case "searchlive":
               research(activeRows.length === 1 ? activeRows[0].name : "");

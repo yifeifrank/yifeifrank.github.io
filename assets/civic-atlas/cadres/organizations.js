@@ -11,16 +11,6 @@ const cache = new Map();
 const kind = (r) => (r.evidence_class === "个人身份明文" ? "Explicit evidence" : "Office and rule");
 const role = (r) => (r.role === "standing" ? "政治局常委" : r.title);
 const perPage = 25;
-function download(rows, cols, name) {
-  const csv = [cols, ...rows.map((r) => cols.map((k) => r[k]))]
-    .map((row) => row.map((x) => '"' + x.replaceAll('"', '""') + '"').join(","))
-    .join("\r\n");
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(new Blob(["\uFEFF" + csv + "\r\n"], { type: "text/csv;charset=utf-8" }));
-  link.download = name + ".csv";
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
-}
 export async function showOrganizations(root, hash, { read, esc, fmt, icon }) {
   const [path, query] = hash.slice(1).split("?"),
     id = path.split("/")[1],
@@ -97,10 +87,10 @@ export async function showOrganizations(root, hash, { read, esc, fmt, icon }) {
     const [cols, rows, roles] = await read("roster-" + key);
     const records = rows.map((values) => Object.fromEntries(cols.map((k, i) => [k, values[i]])));
     if (directory) for (const r of records) r.jobs = r.position_ids ? r.position_ids.split("|").map((k) => roles[k]) : [];
-    cache.set(key, { cols, records });
+    cache.set(key, { records });
   }
   if (location.hash !== hash) return;
-  const { cols, records } = cache.get(key);
+  const { records } = cache.get(key);
   const panel = root.querySelector("#roster");
   const info = directory
     ? "All profiles in the 中管干部 research collection, including 2,566 also in committee rosters. Only 322 have linked, dated evidence of central management. Each row shows one matching appointment when available. Evidence applies to the person and may concern a different role."
@@ -137,9 +127,8 @@ export async function showOrganizations(root, hash, { read, esc, fmt, icon }) {
     info +
     '</p><div class="orgtools"><input type="search" maxlength="120" aria-label="Search roster" placeholder="Search name, organization or role">' +
     keys.map((k) => '<select data-key="' + k + '" aria-label="' + labels[k] + '"></select>').join("") +
-    '<button class="reset">Reset</button></div><div class="orgline totals"><div aria-live="polite"></div><button class="export">' +
-    icon("down") +
-    ' Export CSV</button></div><div class="orgrows"></div><div class="pager"><button>← Previous</button><span></span><button>Next →</button></div>';
+    '<button class="reset">Reset</button></div><div class="orgline totals"><div aria-live="polite"></div>' +
+    '</div><div class="orgrows"></div><div class="pager"><button>← Previous</button><span></span><button>Next →</button></div>';
   const el = (s) => panel.querySelector(s),
     input = el("input"),
     select = (k) => el('[data-key="' + k + '"]');
@@ -307,7 +296,6 @@ export async function showOrganizations(root, hash, { read, esc, fmt, icon }) {
           " · " +
           fmt(ids.size) +
           (ids.size === 1 ? " linked profile" : " linked profiles");
-    el(".export").disabled = !total;
     el(".orgrows").innerHTML = total
       ? filtered
           .slice((page - 1) * perPage, page * perPage)
@@ -335,7 +323,6 @@ export async function showOrganizations(root, hash, { read, esc, fmt, icon }) {
     page = 1;
     draw();
   };
-  el(".export").onclick = () => download(filtered, cols, directory ? "cadre-profiles" : unlinked ? "unlinked-appointments" : id + "-records");
   panel.querySelectorAll(".pager button").forEach(
     (b, i) =>
       (b.onclick = () => {

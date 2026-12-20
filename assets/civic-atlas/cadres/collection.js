@@ -6,7 +6,6 @@ const $ = (s) => document.querySelector(s),
   filter = $("select"),
   size = 25;
 $(".logo").insertAdjacentHTML("afterbegin", icon("globe", 30));
-$(".primary").insertAdjacentHTML("afterbegin", icon("down"));
 search.parentElement.style.minWidth = 0;
 const esc = (v) =>
   String(v ?? "")
@@ -180,7 +179,7 @@ async function route() {
     a.hidden = true;
     window.scrollTo(0, 0);
     try {
-      const { showOrganizations } = await import("./organizations.js?v=2");
+      const { showOrganizations } = await import("./organizations.js?v=3");
       if (location.hash !== hash) return;
       await showOrganizations(org, hash, { read, esc, fmt, icon });
       if (hash === returnHash && hash === location.hash) window.scrollTo(0, rosterScroll);
@@ -285,7 +284,7 @@ async function loadProfiles() {
     window.addEventListener("hashchange", route);
     route();
   } catch {
-    $(".results").textContent = "Unable to load profiles. Reload or use the CSV download.";
+    $(".results").textContent = "Unable to load profiles. Please reload the page.";
   }
 }
 loadProfiles();
