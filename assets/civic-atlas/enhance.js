@@ -62,7 +62,7 @@ const button = (label, fn, cls = "") => {
 function page() {
   let hash = location.hash.slice(1);
   if (!hash && area === "directory") hash = "US";
-  if (area === "atlas") hash = /^record\/\d{4}-\d\d-\d\d$/.test(hash) ? hash : "EPA";
+  if (area === "atlas") hash = /^record\/\d{4}-\d\d-\d\d$/.test(hash) ? hash : ["epa", "search"].includes(hash.split("/")[0]) ? "EPA" : "collections";
   if (area === "directory") hash = hash.replace(/^(WG|US)\/([a-f0-9]{16})\/[012]$/, "$1/$2");
   if (area === "cadres") hash = hash.split("?")[0] || "people";
   if (!hash || /invite|token|secret/i.test(hash) || hash.length > 360) return null;
@@ -75,11 +75,13 @@ function openEditor(section = "", current = "", history = false) {
     [...document.querySelectorAll(".ae-tools")].find(visible)?.previousElementSibling ||
     [...document.querySelectorAll("article h2, h1")].find(visible);
   const subject =
-    area === "atlas" && key === "atlas:EPA"
-      ? "Civic Atlas · EPA"
-      : area === "directory" && key.match(/^directory:(WG|US)\/[a-f0-9]{16}$/)
-        ? text(document.querySelector("#profile h1")) + " · " + text(document.querySelector("#profile .flag"))
-        : text(h) || "Civic Atlas";
+    key === "atlas:collections"
+      ? "Civic Atlas collections"
+      : area === "atlas" && key === "atlas:EPA"
+        ? "Civic Atlas · EPA"
+        : area === "directory" && key.match(/^directory:(WG|US)\/[a-f0-9]{16}$/)
+          ? text(document.querySelector("#profile h1")) + " · " + text(document.querySelector("#profile .flag"))
+          : text(h) || "Civic Atlas";
   context = { page: key, subject: short(subject, 240), section: short(section, 170), current: short(current, 1700) };
   $("#edit-title").textContent = context.subject;
   form = document.createElement("form");
@@ -264,7 +266,9 @@ function attach() {
         ? "article h2,#organizations h1,.intro h1"
         : key === "atlas:EPA"
           ? ".hero h1"
-          : ".profile h1";
+          : key === "atlas:collections"
+            ? "#home-collections h2"
+            : ".profile h1";
   const title = [...document.querySelectorAll(selector)].find(visible);
   if (!title) return;
   if (!title.nextElementSibling?.classList.contains("ae-tools")) {

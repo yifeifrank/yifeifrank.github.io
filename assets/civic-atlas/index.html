@@ -8,6 +8,7 @@
     <base href="/assets/civic-atlas/" />
     <title>Civic Atlas</title>
     <link rel="stylesheet" href="atlas.css?v=3" />
+    <link rel="stylesheet" href="home.css" />
   </head>
   <body>
     <header></header>
@@ -15,6 +16,8 @@
     <dialog id="modal"></dialog>
     <div id="toast" role="status"></div>
     <script type="module">
+      import { home } from "./home.js";
+      const includeDirectory = true;
       import { showMethod } from "./method.js";
       import { icon as I } from "./icons.js";
       import { chronology, bios, columns, enrich, lookup, match, parseRows, csv } from "./model.js?v=2";
@@ -199,10 +202,6 @@
             : '<section class="hero"><div class="wrap"><div class="kicker"><span></span> Open research collection</div><h1>Explore public office</h1><p>Look up officials, trace their careers, or research a list of names.</p>' +
               search() +
               clips() +
-              '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">' +
-              '<a class="outline" href="directory/index.html#US">American political elites →</a>' +
-              '<a class="outline" href="directory/index.html#WG">WhoGov →</a>' +
-              '<a class="outline" href="cadres/">China · 中管干部 + PSC →</a></div>' +
               "</div></section>") +
           '<section class="wrap collection"><div class="row controls"><div><h2>' +
           (q ? "Search results" : "EPA administrators") +
@@ -228,7 +227,7 @@
         $("#search").onsubmit = (e) => {
           e.preventDefault();
           const text = $("#search input").value.trim();
-          go(text ? "search/" + encodeURIComponent(text) : "explore");
+          go(text ? "search/" + encodeURIComponent(text) : "epa");
         };
         if ($("#filter"))
           $("#filter").onchange = (e) => {
@@ -724,11 +723,25 @@
         }
       }
 
-      function render() {
+      let loadEPA,
+        revision = 0;
+      async function render() {
+        const version = ++revision;
         clearTimeout(pollTimer);
         modal.close();
         const [page, id] = hash();
         header(["batch", "saved", "how-it-works"].includes(page) ? page : ["job", "dataset"].includes(page) ? "saved" : "explore");
+        if (["epa", "search", "record", "batch", "saved", "dataset", "job", "how-it-works"].includes(page) && !all.length) {
+          main.innerHTML = '<div class="wrap page">Loading records…</div>';
+          try {
+            await (loadEPA ??= loadRecords());
+          } catch {
+            loadEPA = null;
+            if (version === revision) main.innerHTML = '<div class="wrap page">Records unavailable. <a href="#explore">Browse collections</a></div>';
+            return;
+          }
+          if (version !== revision) return;
+        }
         if (page === "how-it-works") showMethod({ main, icon: I, link, chronology, bios, term: find("2013-07-19") });
         else if (page === "batch") batch();
         else if (page === "saved") library();
@@ -738,7 +751,8 @@
           if (b) showTable(b, false);
           else go("saved");
         } else if (page === "record") record(find(id));
-        else explore(page === "search" && id ? decodeURIComponent(id) : "");
+        else if (page === "epa" || page === "search") explore(page === "search" && id ? decodeURIComponent(id) : "");
+        else home(main, I, esc, includeDirectory);
         document.title = ($("h1")?.innerText || "Explore") + " · Civic Atlas";
         window.scrollTo(0, 0);
       }
@@ -758,10 +772,10 @@
             case "host":
               popup(
                 "Civic Atlas preview",
-                "<p>EPA chronology · 36 appointments<br>Elite Search · 2 historical dossiers<br>S² Searcher · " +
+                "<p>S² Searcher · " +
                   (live ? "Invitation loaded" : "Invitation required") +
                   "</p><p>Files are processed in this browser. Only saved batches, bookmarks and research links persist here. A live search sends one name to the research host.</p>" +
-                  link(chronology, "EPA chronology")
+                  '<a href="#epa">EPA archive</a>'
               );
               break;
             case "close":
@@ -772,7 +786,7 @@
               break;
             case "home":
             case "back":
-              go("explore");
+              go("epa");
               break;
             case "mark": {
               const i = bookmarks.indexOf(id);
@@ -865,7 +879,7 @@
           if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) modal.close();
         }
       };
-      try {
+      async function loadRecords() {
         const terms = await request("terms.json");
         const archives = await Promise.all(terms.filter((t) => t.slug).map((t) => request(t.slug + ".json")));
         all = terms.map((t) =>
@@ -874,7 +888,9 @@
             archives.find((d) => d.slug === t.slug)
           )
         );
-        live = (await hostedRequest("/api/atlas")).live;
+      }
+      try {
+        live = (await hostedRequest("/api/atlas").catch(() => ({ live: false }))).live;
         window.onhashchange = render;
         render();
       } catch (error) {
@@ -977,6 +993,6 @@
         };
       }
     </script>
-    <script type="module" src="./enhance.js"></script>
+    <script type="module" src="./enhance.js?v=home"></script>
   </body>
 </html>

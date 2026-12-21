@@ -1,0 +1,116 @@
+.atlas-home {
+  padding-block: 34px 56px;
+}
+#home-collections {
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+#home-collections .ae-tools,
+#home-collections h2 {
+  margin: 0;
+}
+.catalogs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.catalog {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 25px;
+  color: var(--dark);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.catalog:hover,
+.catalog:focus-visible {
+  border-color: #6c9d8e;
+  box-shadow: 0 8px 26px #15493c10;
+}
+.catalog h3 {
+  font: 530 clamp(24px, 2.05vw, 30px) / 1.13 var(--serif);
+  letter-spacing: -0.035em;
+  margin: 22px 0 10px;
+}
+.catalog .kicker {
+  display: flex;
+  align-items: center;
+}
+.catalog p {
+  margin: 0 0 24px;
+  color: var(--mute);
+  line-height: 1.55;
+}
+.catalog .row {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin-top: auto;
+  color: var(--green);
+  font-size: 14px;
+}
+.scope {
+  font-size: 13px;
+  color: var(--mute);
+}
+#found {
+  margin-bottom: 32px;
+}
+.match-link {
+  padding: 15px 4px;
+  border-top: 1px solid var(--border);
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.match-link span {
+  margin-left: auto;
+  color: var(--mute);
+  font-size: 13px;
+}
+.match-link:hover {
+  background: var(--pale);
+}
+@media (max-width: 850px) {
+  .catalogs {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .catalog {
+    padding: 18px;
+  }
+  .catalog h3 {
+    margin: 12px 0 6px;
+  }
+  .catalog p {
+    margin-bottom: 14px;
+  }
+  .match-link {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px;
+  }
+  .match-link span {
+    margin: 0;
+    grid-row: 2;
+  }
+  .match-link svg {
+    grid-area: 1/2/3/3;
+  }
+  .atlas-home {
+    padding-top: 22px;
+  }
+  .landing .chips {
+    gap: 5px;
+  }
+  .landing .chip {
+    font-size: 12px;
+    padding: 6px 9px;
+  }
+}
+.landing .chips .chip:last-child {
+  display: inline-flex;
+}
