@@ -66,7 +66,7 @@ My dissertation examines how China’s Party institutions select officials and s
     </li>
     <li>
       <h3><a href="{{ '/projects/#chinese-politics' | relative_url }}">Political elites and institutions in China</a></h3>
-      <p>I use biographical data to study elite careers, authoritarian oversight, and party organization, connecting new measurement tools to questions about political selection and power.</p>
+      <p>I use biographical data to study elite careers, disciplinary oversight, and party organization, connecting new measurement tools to questions about political selection and power.</p>
     </li>
   </ol>
 </section>

@@ -64,7 +64,7 @@ nav_order: 1
     </div>
     <h2 id="chinese-politics">Political elites and institutions in China</h2>
     <p>
-      My substantive work examines <strong>elite selection, career mobility, and authoritarian institutions</strong>. Biographical datasets make it possible to connect officials' career histories to the organization of political power.
+      My substantive work examines <strong>elite selection, career mobility, and party institutions</strong>. Biographical datasets make it possible to connect officials' career histories to the organization of political power.
     </p>
     <p>
       Current projects study CCDI membership and elite promotion, and the selection of Party Organization Department heads. My published work with Leizhen Zang and Antoine Roth examines how China's poverty-alleviation campaign mobilized the state while preserving local knowledge.
